@@ -3,8 +3,10 @@ import { Link } from 'react-router-dom';
 import { Shield, ArrowRight, Compass, Sparkles } from 'lucide-react';
 import { Button } from '../common/Button';
 import { catalogService } from '../../services/catalogService';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 export const HeroSection: React.FC = () => {
+  const catalogVersion = useCatalogVersion();
   const stats = useMemo(() => {
     const allGames = catalogService.getAllGames();
     const totalTitles = allGames.length;
@@ -19,10 +21,10 @@ export const HeroSection: React.FC = () => {
       platformsCount: platforms.size,
       genresCount: genres.size,
     };
-  }, []);
+  }, [catalogVersion]);
 
   return (
-    <section className="relative overflow-hidden pt-12 pb-20 md:py-28 lg:py-36">
+    <section className="relative isolate overflow-hidden pt-12 pb-20 md:py-28 lg:py-36">
       {/* Background Cinematic Artwork & Gradients */}
       <div className="absolute inset-0 -z-10 overflow-hidden">
         <img

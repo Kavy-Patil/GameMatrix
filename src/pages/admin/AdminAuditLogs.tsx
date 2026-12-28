@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import {
   History,
   Search,
@@ -23,9 +23,11 @@ const ACTION_OPTIONS: AuditActionType[] = [
   'GAME_DELETE',
   'ENQUIRY_STATUS_CHANGE',
   'ENQUIRY_NOTE_UPDATE',
+  'ENQUIRY_DELETE',
   'CATALOG_BULK_IMPORT',
   'CATALOG_EXPORT',
   'ARTWORK_UPDATE',
+  'ADMIN_LOGIN',
 ];
 
 const ITEMS_PER_PAGE = 15;
@@ -40,7 +42,10 @@ export const AdminAuditLogs: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedLog, setSelectedLog] = useState<AuditLogRecord | null>(null);
 
+  const latestRequest = useRef(0);
+
   const fetchLogs = useCallback(async () => {
+    const request = ++latestRequest.current;
     setLoading(true);
     try {
       const result = await auditService.getAuditLogs({
@@ -50,10 +55,12 @@ export const AdminAuditLogs: React.FC = () => {
         entityType: entityFilter,
         search: searchQuery,
       });
+      // While typing, a slow answer to an older search can arrive after a newer one
+      if (request !== latestRequest.current) return;
       setLogs(result.logs);
       setTotal(result.total);
     } finally {
-      setLoading(false);
+      if (request === latestRequest.current) setLoading(false);
     }
   }, [currentPage, actionFilter, entityFilter, searchQuery]);
 
@@ -70,6 +77,7 @@ export const AdminAuditLogs: React.FC = () => {
       case 'GAME_UPDATE':
         return 'bg-cyan-500/15 text-cyan-300 border-cyan-500/30';
       case 'GAME_DELETE':
+      case 'ENQUIRY_DELETE':
         return 'bg-rose-500/15 text-rose-300 border-rose-500/30';
       case 'CATALOG_BULK_IMPORT':
         return 'bg-purple-500/15 text-purple-300 border-purple-500/30';
@@ -102,7 +110,7 @@ export const AdminAuditLogs: React.FC = () => {
 
           <button
             onClick={fetchLogs}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-750 text-slate-200 border border-slate-700 flex items-center gap-2 self-start sm:self-auto cursor-pointer transition-colors"
+            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 flex items-center gap-2 self-start sm:self-auto cursor-pointer transition-colors"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${loading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -141,7 +149,11 @@ export const AdminAuditLogs: React.FC = () => {
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery('')}
+                onClick={() => {
+                  setSearchQuery('');
+                  setCurrentPage(1);
+                }}
+                aria-label="Clear search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
@@ -181,6 +193,7 @@ export const AdminAuditLogs: React.FC = () => {
               <option value="enquiry">Enquiry</option>
               <option value="catalog">Catalog</option>
               <option value="artwork">Artwork</option>
+              <option value="session">Session</option>
             </select>
           </div>
         </div>
@@ -216,7 +229,7 @@ export const AdminAuditLogs: React.FC = () => {
                   </tr>
                 ) : (
                   logs.map((log) => (
-                    <tr key={log.id} className="hover:bg-slate-850/50 transition-colors">
+                    <tr key={log.id} className="hover:bg-slate-800/50 transition-colors">
                       <td className="py-3 px-4 text-slate-400 whitespace-nowrap">
                         <div className="flex items-center gap-1.5">
                           <Clock className="w-3.5 h-3.5 text-slate-500" />

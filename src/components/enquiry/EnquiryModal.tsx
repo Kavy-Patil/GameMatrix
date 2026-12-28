@@ -1,94 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useState } from 'react';
 import { X, Sparkles, HelpCircle } from 'lucide-react';
 import { Game, PlatformId } from '../../types/game';
 import { EnquirySubmissionResult } from '../../types/enquiry';
 import { EnquiryForm } from './EnquiryForm';
 import { EnquirySuccess } from './EnquirySuccess';
 import { ImageWithFallback } from '../common/ImageWithFallback';
+import { useDialog } from '../../hooks/useDialog';
 import { artworkService } from '../../services/artworkService';
 import { getPlatformName } from '../../data/platforms';
 
 interface EnquiryModalProps {
-  isOpen: boolean;
-  game: Game | null;
-  defaultPlatform?: string;
+  game: Game;
+  defaultPlatform: string;
   onClose: () => void;
-  triggerRef?: React.RefObject<HTMLElement>;
 }
 
 export const EnquiryModal: React.FC<EnquiryModalProps> = ({
-  isOpen,
   game,
   defaultPlatform,
   onClose,
-  triggerRef,
 }) => {
-  const [selectedPlatform, setSelectedPlatform] = useState<string>('');
+  const [selectedPlatform, setSelectedPlatform] = useState<string>(defaultPlatform);
   const [submissionResult, setSubmissionResult] = useState<EnquirySubmissionResult | null>(null);
-  const modalRef = useRef<HTMLDivElement>(null);
-  const closeButtonRef = useRef<HTMLButtonElement>(null);
-
-  // Sync default platform when game or defaultPlatform changes
-  useEffect(() => {
-    if (game) {
-      setSelectedPlatform(defaultPlatform || game.platform || (game.platforms && game.platforms[0]) || 'steam');
-      setSubmissionResult(null);
-    }
-  }, [game, defaultPlatform, isOpen]);
-
-  // Focus management & Escape key handling
-  useEffect(() => {
-    if (!isOpen) return;
-
-    // Save previous active element to restore focus on close
-    const prevActiveElement = (triggerRef?.current || document.activeElement) as HTMLElement;
-
-    // Lock body scroll
-    const originalStyle = window.getComputedStyle(document.body).overflow;
-    document.body.style.overflow = 'hidden';
-
-    // Focus modal
-    setTimeout(() => {
-      closeButtonRef.current?.focus();
-    }, 50);
-
-    const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') {
-        onClose();
-      }
-
-      // Trap focus inside modal
-      if (e.key === 'Tab' && modalRef.current) {
-        const focusableElements = modalRef.current.querySelectorAll<HTMLElement>(
-          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-        );
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-
-        if (e.shiftKey) {
-          if (document.activeElement === firstElement) {
-            e.preventDefault();
-            lastElement?.focus();
-          }
-        } else {
-          if (document.activeElement === lastElement) {
-            e.preventDefault();
-            firstElement?.focus();
-          }
-        }
-      }
-    };
-
-    window.addEventListener('keydown', handleKeyDown);
-
-    return () => {
-      document.body.style.overflow = originalStyle;
-      window.removeEventListener('keydown', handleKeyDown);
-      prevActiveElement?.focus();
-    };
-  }, [isOpen, onClose, triggerRef]);
-
-  if (!isOpen || !game) return null;
+  const modalRef = useDialog(true, onClose);
 
   return (
     <div
@@ -125,7 +59,6 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
             </div>
           </div>
           <button
-            ref={closeButtonRef}
             onClick={onClose}
             className="p-2 text-slate-400 hover:text-white hover:bg-slate-800/60 rounded-lg transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
             aria-label="Close enquiry modal"
@@ -156,7 +89,7 @@ export const EnquiryModal: React.FC<EnquiryModalProps> = ({
                   <div className="text-xs text-slate-400 mt-0.5 flex items-center gap-2">
                     <span>Platform:</span>
                     <span className="font-semibold text-slate-200">
-                      {getPlatformName((selectedPlatform || game.platform) as PlatformId)}
+                      {getPlatformName(selectedPlatform as PlatformId)}
                     </span>
                   </div>
                 </div>

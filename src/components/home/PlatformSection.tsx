@@ -12,10 +12,14 @@ import {
   ArrowRight,
   Info,
 } from 'lucide-react';
-import { PLATFORMS, PlatformInfo } from '../../data/platforms';
+import { PLATFORMS } from '../../data/platforms';
+import { catalogService } from '../../services/catalogService';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 export const PlatformSection: React.FC = () => {
   const navigate = useNavigate();
+  useCatalogVersion();
+  const { platformDistribution } = catalogService.getCatalogStats();
 
   const getIcon = (iconName: string) => {
     switch (iconName) {
@@ -68,11 +72,11 @@ export const PlatformSection: React.FC = () => {
 
         {/* Platform Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
-          {PLATFORMS.map((platform) => (
+          {PLATFORMS.filter((platform) => platformDistribution[platform.id] > 0).map((platform) => (
             <button
               key={platform.id}
               onClick={() => handlePlatformClick(platform.id)}
-              className="group flex flex-col items-start p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 hover:bg-slate-850/80 transition-all duration-300 hover:-translate-y-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+              className="group flex flex-col items-start p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 hover:border-cyan-500/40 hover:bg-slate-800/80 transition-all duration-300 hover:-translate-y-1 text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
             >
               <div className="w-12 h-12 rounded-xl bg-slate-800/80 border border-slate-700/60 flex items-center justify-center text-cyan-400 group-hover:scale-110 group-hover:bg-cyan-500/20 group-hover:border-cyan-500/40 transition-all mb-4">
                 {getIcon(platform.iconName)}

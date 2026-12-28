@@ -5,13 +5,16 @@ import { useEnquiry } from '../../context/EnquiryContext';
 import { Button } from '../common/Button';
 import { PlatformBadge, GenreBadge } from '../common/Badge';
 import { ImageWithFallback } from '../common/ImageWithFallback';
+import { useDialog } from '../../hooks/useDialog';
 import { artworkService } from '../../services/artworkService';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 
 export const WishlistDrawer: React.FC = () => {
   const { wishlistGames, isWishlistOpen, setIsWishlistOpen, removeFromWishlist, clearWishlist } =
     useWishlist();
   const { openEnquiry } = useEnquiry();
+  const navigate = useNavigate();
+  const panelRef = useDialog(isWishlistOpen, () => setIsWishlistOpen(false));
 
   if (!isWishlistOpen) return null;
 
@@ -29,7 +32,7 @@ export const WishlistDrawer: React.FC = () => {
       />
 
       {/* Slide-over panel */}
-      <div className="fixed inset-y-0 right-0 max-w-md w-full bg-[#0b0f19] border-l border-white/[0.08] shadow-2xl flex flex-col justify-between z-10 animate-in slide-in-from-right duration-300">
+      <div ref={panelRef} className="fixed inset-y-0 right-0 max-w-md w-full bg-[#0b0f19] border-l border-white/[0.08] shadow-2xl flex flex-col justify-between z-10 animate-in slide-in-from-right duration-300">
         {/* Header */}
         <div className="p-6 border-b border-slate-800 flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -68,7 +71,10 @@ export const WishlistDrawer: React.FC = () => {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={() => setIsWishlistOpen(false)}
+                onClick={() => {
+                  setIsWishlistOpen(false);
+                  navigate('/store');
+                }}
               >
                 Explore Games
               </Button>

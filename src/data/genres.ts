@@ -54,7 +54,7 @@ export const GENRES: GenreInfo[] = [
     id: 'sports',
     name: 'Sports',
     description: 'Authentic physics, world-class stadiums, and championship rivalries.',
-    image: 'https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=800&q=80',
+    image: 'https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=800&q=80',
     iconName: 'Trophy',
     accentColor: 'from-emerald-600/30 to-teal-600/30 border-emerald-500/40',
   },

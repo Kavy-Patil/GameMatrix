@@ -4,501 +4,409 @@ import {
   CompatibilityEvaluation,
   ComponentComparisonResult,
   ComponentStatus,
-  CompatibilityOutcome,
 } from '../types/compatibility';
+import { HardwareMatch, findCpus, findGpus, isBuiltInGpu, slowestScoreForCores } from '../data/hardware';
+
+/** Parts within this much of each other count as equal, because benchmark averages are not exact */
+const TOLERANCE = 0.92;
+
+/** Chrome never reports more than this, whatever the PC has */
+const BROWSER_MEMORY_LIMIT_GB = 8;
+
+const hasText = (spec?: SystemSpec) =>
+  Boolean(spec && Object.values(spec).some((value) => typeof value === 'string' && value.trim() !== ''));
+
+/** A requirement often lists alternatives, "GTX 1060 or RX 580". The slowest one is enough. */
+const slowest = (matches: HardwareMatch[]): HardwareMatch | undefined =>
+  matches.reduce<HardwareMatch | undefined>((low, match) => (!low || match.score < low.score ? match : low), undefined);
+
+const fastest = (matches: HardwareMatch[]): HardwareMatch | undefined =>
+  matches.reduce<HardwareMatch | undefined>((high, match) => (!high || match.score > high.score ? match : high), undefined);
+
+/** Compares two benchmark-style scores with the minimum and recommended ones. */
+function compareScores(score: number, minimum?: number, recommended?: number): ComponentStatus {
+  if (minimum !== undefined && score < minimum * TOLERANCE) return 'below_minimum';
+  if (recommended !== undefined && score < recommended * TOLERANCE) return minimum === undefined ? 'unknown' : 'below_recommended';
+  return minimum === undefined && recommended === undefined ? 'unknown' : 'meets';
+}
 
 /**
- * Curated reference database for GPU capability tiers.
- * Avoids alphabetical sorting and arbitrary guessing.
- * Tier 1: Legacy / Integrated
- * Tier 2: Low-end / Minimum for older titles
- * Tier 3: Mid-range 1080p (e.g. GTX 1060 / RX 580)
- * Tier 4: Modern Mainstream (e.g. RTX 2060 / RTX 3060 / RX 6600)
- * Tier 5: High Performance (e.g. RTX 3070 / RTX 4070 / RX 6800 XT)
- * Tier 6: Enthusiast Flagship (e.g. RTX 4080 / RTX 4090 / RX 7900 XTX)
- */
-const GPU_TIER_DATABASE: Array<{ pattern: RegExp; tier: number; name: string }> = [
-  // Tier 6: Enthusiast Flagship
-  { pattern: /rtx\s*4090/i, tier: 6, name: 'RTX 4090' },
-  { pattern: /rtx\s*4080/i, tier: 6, name: 'RTX 4080' },
-  { pattern: /rtx\s*3090/i, tier: 6, name: 'RTX 3090' },
-  { pattern: /rx\s*7900\s*(?:xtx|xt)/i, tier: 6, name: 'Radeon RX 7900' },
-
-  // Tier 5: High Performance
-  { pattern: /rtx\s*4070/i, tier: 5, name: 'RTX 4070' },
-  { pattern: /rtx\s*3080/i, tier: 5, name: 'RTX 3080' },
-  { pattern: /rtx\s*3070/i, tier: 5, name: 'RTX 3070' },
-  { pattern: /rx\s*6800\s*(?:xt)?/i, tier: 5, name: 'Radeon RX 6800 XT' },
-  { pattern: /rx\s*7800\s*(?:xt)?/i, tier: 5, name: 'Radeon RX 7800 XT' },
-
-  // Tier 4: Modern Mainstream 1080p/1440p
-  { pattern: /rtx\s*4060/i, tier: 4, name: 'RTX 4060' },
-  { pattern: /rtx\s*3060\s*(?:ti)?/i, tier: 4, name: 'RTX 3060' },
-  { pattern: /rtx\s*2070/i, tier: 4, name: 'RTX 2070' },
-  { pattern: /rtx\s*2060/i, tier: 4, name: 'RTX 2060' },
-  { pattern: /rx\s*6700\s*(?:xt)?/i, tier: 4, name: 'Radeon RX 6700 XT' },
-  { pattern: /rx\s*6600\s*(?:xt)?/i, tier: 4, name: 'Radeon RX 6600' },
-
-  // Tier 3: Mainstream 1080p Baseline
-  { pattern: /gtx\s*1060/i, tier: 3, name: 'GTX 1060' },
-  { pattern: /gtx\s*1660\s*(?:super|ti)?/i, tier: 3, name: 'GTX 1660' },
-  { pattern: /gtx\s*1070/i, tier: 3, name: 'GTX 1070' },
-  { pattern: /gtx\s*1080/i, tier: 3, name: 'GTX 1080' },
-  { pattern: /rtx\s*3050/i, tier: 3, name: 'RTX 3050' },
-  { pattern: /rx\s*580/i, tier: 3, name: 'Radeon RX 580' },
-  { pattern: /rx\s*590/i, tier: 3, name: 'Radeon RX 590' },
-  { pattern: /rx\s*5500\s*xt/i, tier: 3, name: 'Radeon RX 5500 XT' },
-
-  // Tier 2: Minimum Entry 720p / 1080p Low
-  { pattern: /gtx\s*1050\s*(?:ti)?/i, tier: 2, name: 'GTX 1050 Ti' },
-  { pattern: /gtx\s*960/i, tier: 2, name: 'GTX 960' },
-  { pattern: /gtx\s*970/i, tier: 2, name: 'GTX 970' },
-  { pattern: /rx\s*570/i, tier: 2, name: 'Radeon RX 570' },
-  { pattern: /rx\s*470/i, tier: 2, name: 'Radeon RX 470' },
-  { pattern: /rx\s*460/i, tier: 2, name: 'Radeon RX 460' },
-  { pattern: /gtx\s*750\s*(?:ti)?/i, tier: 2, name: 'GTX 750 Ti' },
-
-  // Tier 1: Integrated / Low-profile
-  { pattern: /intel.*(?:uhd|iris|hd\s*graphics)/i, tier: 1, name: 'Intel Integrated Graphics' },
-  { pattern: /vega\s*(?:3|6|7|8|11)/i, tier: 1, name: 'AMD Radeon Vega Integrated' },
-  { pattern: /gt\s*(?:710|730|1030)/i, tier: 1, name: 'GeForce GT Series' },
-  { pattern: /rx\s*550/i, tier: 1, name: 'Radeon RX 550' },
-];
-
-/**
- * GameVault Compatibility Engine
+ * Compares a PC with a game's published requirements.
+ *
+ * It never guesses in the game's favour: when the processor, graphics card or memory cannot be
+ * identified, it asks for them instead of saying the game should run.
  */
 export const compatibilityService = {
-  /**
-   * Evaluates user hardware against published game system specifications.
-   */
   evaluateCompatibility(
     requirements: SystemRequirements | undefined,
     profile: UserHardwareProfile
   ): CompatibilityEvaluation {
-    const comparisons: ComponentComparisonResult[] = [];
-    const minSpec = requirements?.minimum;
-    const recSpec = requirements?.recommended;
+    const min = requirements?.minimum;
+    const rec = requirements?.recommended;
 
-    // 1. Guard: Check if game specifications are published and complete
-    const hasMin = Boolean(minSpec && Object.values(minSpec).some((v) => typeof v === 'string' && v.trim() !== ''));
-    const hasRec = Boolean(recSpec && Object.values(recSpec).some((v) => typeof v === 'string' && v.trim() !== ''));
-
-    if (!hasMin && !hasRec) {
+    if (!hasText(min) && !hasText(rec)) {
       return {
         overallOutcome: 'INSUFFICIENT_DATA',
         headline: 'PC Requirements Unavailable',
-        summary: 'Compatibility check unavailable because published PC requirements are not available for this title.',
-        details: [
-          'The publisher has not published verified PC hardware specifications for this title.',
-          'Note: This check is unavailable because game requirements are missing from the publisher, NOT because your PC hardware detection failed.',
-          'GameVault strictly enforces the Zero-Fabrication rule and will never fabricate or guess hardware specifications.',
-        ],
+        summary: 'This game has no published PC requirements, so there is nothing to compare your PC with.',
+        details: ['This is not a problem with your PC. We do not guess requirements.'],
         comparisons: [],
         confidence: 'INSUFFICIENT',
         isComplete: false,
       };
     }
 
-    // --- Component 1: Memory (RAM) ---
-    if (minSpec?.memory || recSpec?.memory) {
-      const ramComp = this.compareMemory(profile, minSpec?.memory, recSpec?.memory);
-      comparisons.push(ramComp);
-    }
+    const comparisons: ComponentComparisonResult[] = [];
+    if (min?.processor || rec?.processor) comparisons.push(this.compareCPU(profile, min?.processor, rec?.processor));
+    if (min?.graphics || rec?.graphics) comparisons.push(this.compareGPU(profile, min?.graphics, rec?.graphics));
+    if (min?.memory || rec?.memory) comparisons.push(this.compareMemory(profile, min?.memory, rec?.memory));
+    if (min?.storage || rec?.storage) comparisons.push(this.compareStorage(profile, min?.storage, rec?.storage));
+    if (min?.os || rec?.os) comparisons.push(this.compareOS(profile, min?.os, rec?.os));
+    if (min?.directX || rec?.directX) comparisons.push(this.compareDirectX(profile, min?.directX, rec?.directX));
 
-    // --- Component 2: Operating System (OS) ---
-    if (minSpec?.os || recSpec?.os) {
-      const osComp = this.compareOS(profile, minSpec?.os, recSpec?.os);
-      comparisons.push(osComp);
-    }
-
-    // --- Component 3: Processor (CPU) ---
-    if (minSpec?.processor || recSpec?.processor) {
-      const cpuComp = this.compareCPU(profile, minSpec?.processor, recSpec?.processor);
-      comparisons.push(cpuComp);
-    }
-
-    // --- Component 4: Graphics (GPU) ---
-    if (minSpec?.graphics || recSpec?.graphics) {
-      const gpuComp = this.compareGPU(profile, minSpec?.graphics, recSpec?.graphics);
-      comparisons.push(gpuComp);
-    }
-
-    // --- Component 5: Storage ---
-    if (minSpec?.storage || recSpec?.storage) {
-      const storageComp = this.compareStorage(profile, minSpec?.storage, recSpec?.storage);
-      comparisons.push(storageComp);
-    }
-
-    // --- Component 6: DirectX ---
-    if (minSpec?.directX || recSpec?.directX) {
-      const dxComp = this.compareDirectX(profile, minSpec?.directX, recSpec?.directX);
-      comparisons.push(dxComp);
-    }
-
-    // --- Synthesize Overall Outcome & Explanations ---
-    return this.synthesizeEvaluation(comparisons, profile);
+    return this.synthesizeEvaluation(comparisons);
   },
 
-  /**
-   * Evaluates RAM requirements.
-   */
-  compareMemory(
-    profile: UserHardwareProfile,
-    minStr?: string,
-    recStr?: string
-  ): ComponentComparisonResult {
-    const minGb = this.extractGb(minStr);
-    const recGb = this.extractGb(recStr);
+  compareMemory(profile: UserHardwareProfile, minStr?: string, recStr?: string): ComponentComparisonResult {
+    const minGb = this.extractMemoryGb(minStr);
+    const recGb = this.extractMemoryGb(recStr);
+    const base = { component: 'RAM' as const, minimumValue: minStr, recommendedValue: recStr };
 
-    const userRamGb = profile.manualRamGb || profile.detected.deviceMemoryGb;
-    const isApproximated = !profile.manualRamGb && profile.detected.deviceMemoryApproximated;
-
-    let userValue = 'Not detected';
     if (profile.manualRamGb) {
-      userValue = `${profile.manualRamGb} GB (User entered)`;
-    } else if (profile.detected.deviceMemoryGb) {
-      userValue = isApproximated
-        ? `Approx. ${profile.detected.deviceMemoryGb} GB (Browser reported)`
-        : `${profile.detected.deviceMemoryGb} GB`;
-    }
-
-    if (!userRamGb) {
+      const ram = profile.manualRamGb;
+      const status: ComponentStatus =
+        minGb !== null && ram < minGb ? 'below_minimum' : recGb !== null && ram < recGb ? 'below_recommended' : 'meets';
       return {
-        component: 'RAM',
-        userValue,
-        minimumValue: minStr,
-        recommendedValue: recStr,
-        status: 'unknown',
-        notes: 'Memory was not exposed by browser API. Enter your RAM manually for an exact comparison.',
+        ...base,
+        userValue: `${ram} GB (you entered)`,
+        status,
+        notes:
+          status === 'below_minimum'
+            ? `The minimum is ${minGb} GB.`
+            : status === 'below_recommended'
+              ? `Enough for the minimum, but ${recGb} GB is recommended.`
+              : 'Enough memory.',
       };
     }
 
-    let status: ComponentStatus = 'unknown';
-    let notes: string | undefined;
-
-    if (minGb !== null && userRamGb < minGb) {
-      status = 'below_minimum';
-      notes = `Your available RAM (${userRamGb} GB) is below the published minimum of ${minGb} GB.`;
-    } else if (recGb !== null && userRamGb < recGb) {
-      status = 'below_recommended';
-      notes = `Meets minimum requirements (${minGb ?? '?'} GB), but falls below recommended memory (${recGb} GB).`;
-    } else if (minGb !== null && userRamGb >= minGb) {
-      status = 'meets';
-      notes = recGb ? `Meets both minimum and recommended RAM (${recGb} GB).` : `Meets minimum RAM requirement (${minGb} GB).`;
-    } else {
-      status = 'meets';
+    const reported = profile.detected.deviceMemoryGb;
+    if (!reported) {
+      return {
+        ...base,
+        userValue: 'Not shown by your browser',
+        status: 'unknown',
+        needsInput: true,
+        notes: 'Your browser does not show how much RAM you have. Enter it to compare.',
+      };
     }
 
-    if (isApproximated && userRamGb === 8 && minGb && minGb > 8) {
-      notes += ' Note: Browsers cap reported memory at 8 GB for privacy protection. If your PC has 16 GB or 32 GB, enter it manually.';
-    }
+    // Browsers round the amount and stop counting at 8 GB, so it is only good for saying "enough"
+    const userValue =
+      reported >= BROWSER_MEMORY_LIMIT_GB ? `${reported} GB or more (browser estimate)` : `About ${reported} GB (browser estimate)`;
+    const isApproximate = profile.detected.deviceMemoryApproximated;
 
-    return {
-      component: 'RAM',
-      userValue,
-      minimumValue: minStr,
-      recommendedValue: recStr,
-      status,
-      notes,
-    };
+    if (minGb !== null && reported < minGb) {
+      const couldBeMore = isApproximate && (reported >= BROWSER_MEMORY_LIMIT_GB || reported * 1.5 >= minGb);
+      return couldBeMore
+        ? {
+            ...base,
+            userValue,
+            status: 'unknown',
+            needsInput: true,
+            notes: `This game needs ${minGb} GB. Browsers do not report the exact amount, so please enter your RAM.`,
+          }
+        : { ...base, userValue, status: 'below_minimum', notes: `The minimum is ${minGb} GB.` };
+    }
+    if (recGb !== null && reported < recGb) {
+      return {
+        ...base,
+        userValue,
+        status: isApproximate ? 'likely' : 'below_recommended',
+        notes: `Enough for the minimum. ${recGb} GB is recommended${isApproximate ? '; enter your RAM to check that too' : ''}.`,
+      };
+    }
+    return { ...base, userValue, status: 'meets', notes: 'Enough memory.' };
   },
 
-  /**
-   * Evaluates OS compatibility.
-   */
-  compareOS(
-    profile: UserHardwareProfile,
-    minStr?: string,
-    recStr?: string
-  ): ComponentComparisonResult {
-    const userOs = profile.manualOs || profile.detected.os || 'Desktop OS';
-    const isWindows = /windows/i.test(userOs);
-    const minReqWindows = minStr ? /windows/i.test(minStr) : true;
-
-    let status: ComponentStatus = 'meets';
-    let notes: string | undefined;
-
-    if (minReqWindows && !isWindows && profile.detected.os) {
-      status = 'below_minimum';
-      notes = `Game specifies Windows, but your detected OS is ${userOs}. May require compatibility layers (e.g. Proton/Wine).`;
-    } else if (isWindows) {
-      status = 'meets';
-      notes = `Compatible operating system environment (${userOs}).`;
-    } else {
-      status = 'unknown';
-      notes = 'OS compatibility could not be definitively verified.';
-    }
-
-    return {
-      component: 'OS',
-      userValue: userOs,
-      minimumValue: minStr,
-      recommendedValue: recStr,
-      status,
-      notes,
-    };
-  },
-
-  /**
-   * Evaluates CPU capability.
-   */
-  compareCPU(
-    profile: UserHardwareProfile,
-    minStr?: string,
-    recStr?: string
-  ): ComponentComparisonResult {
+  compareCPU(profile: UserHardwareProfile, minStr?: string, recStr?: string): ComponentComparisonResult {
+    const minimum = slowest(findCpus(minStr ?? ''));
+    const recommended = slowest(findCpus(recStr ?? ''));
+    const base = { component: 'CPU' as const, minimumValue: minStr, recommendedValue: recStr };
     const manual = profile.manualCpu?.trim();
-    const cores = profile.detected.cpuCores;
+
+    if (!minimum && !recommended) {
+      return {
+        ...base,
+        userValue: manual || 'Not compared',
+        status: 'unknown',
+        notes: 'The published requirement does not name a processor we can compare.',
+      };
+    }
 
     if (manual) {
+      const cpu = fastest(findCpus(manual));
+      if (!cpu) {
+        return {
+          ...base,
+          userValue: `${manual} (you entered)`,
+          status: 'unknown',
+          needsInput: true,
+          notes: 'We do not recognise this processor. Try the full name, for example "Core i5-12400" or "Ryzen 5 5600".',
+        };
+      }
+      const status = compareScores(cpu.score, minimum?.score, recommended?.score);
       return {
-        component: 'CPU',
-        userValue: `${manual} (User entered)`,
-        minimumValue: minStr,
-        recommendedValue: recStr,
-        status: 'meets',
-        notes: 'CPU specified manually. Exact benchmark comparison depends on clock speed and generation.',
-      };
-    }
-
-    if (cores) {
-      const status: ComponentStatus = cores >= 4 ? 'meets' : 'below_recommended';
-      const notes = cores >= 4
-        ? `${cores} logical cores detected. Meets typical modern multi-threaded requirements, but exact CPU model cannot be read by browsers.`
-        : `${cores} logical cores detected. May bottleneck titles requiring 4 or more cores.`;
-
-      return {
-        component: 'CPU',
-        userValue: `${cores} Logical Cores`,
-        minimumValue: minStr,
-        recommendedValue: recStr,
+        ...base,
+        userValue: `${manual} (you entered)`,
         status,
-        notes,
+        notes: this.describePart(status, minimum, recommended),
       };
     }
 
+    const cores = profile.detected.cpuCores;
+    const target = minimum ?? recommended!;
+    if (cores && slowestScoreForCores(cores) >= target.score * TOLERANCE) {
+      return {
+        ...base,
+        userValue: `${cores} logical cores`,
+        status: 'likely',
+        notes: `Browsers hide the processor's name, but one with ${cores} logical cores is usually at least as fast as the ${target.name}. Enter yours to be sure.`,
+      };
+    }
     return {
-      component: 'CPU',
-      userValue: 'Not available',
-      minimumValue: minStr,
-      recommendedValue: recStr,
+      ...base,
+      userValue: cores ? `${cores} logical cores` : 'Not shown by your browser',
       status: 'unknown',
-      notes: 'Browser security controls prevent reading the exact CPU model. You can enter your processor manually.',
+      needsInput: true,
+      notes: 'Browsers hide the processor\'s name. Enter it to compare.',
     };
   },
 
-  /**
-   * Evaluates GPU capability using curated GPU capability database.
-   */
-  compareGPU(
-    profile: UserHardwareProfile,
-    minStr?: string,
-    recStr?: string
-  ): ComponentComparisonResult {
+  compareGPU(profile: UserHardwareProfile, minStr?: string, recStr?: string): ComponentComparisonResult {
+    const minimum = slowest(findGpus(minStr ?? ''));
+    const recommended = slowest(findGpus(recStr ?? ''));
+    const base = { component: 'GPU' as const, minimumValue: minStr, recommendedValue: recStr };
     const manual = profile.manualGpu?.trim();
-    const detectedRenderer = profile.detected.gpuRenderer;
-    const userGpuString = manual || detectedRenderer;
+    const detected = profile.detected.gpuRenderer;
+    const text = manual || detected;
+    const userValue = manual ? `${manual} (you entered)` : detected || 'Not shown by your browser';
+    const gpu = text ? fastest(findGpus(text)) : undefined;
 
-    if (!userGpuString) {
+    if (!minimum && !recommended) {
+      // For example "DirectX 9 compatible card with 512 MB": any card that runs a current browser's 3D graphics will do
+      const wanted = `${minStr ?? ''} ${recStr ?? ''}`;
+      const isBasic = /direct ?x|directx|\bdx ?\d|opengl|shader|\bsm ?\d|integrated|\b\d{2,4} ?mb\b/i.test(wanted);
+      const vramGb = /\b([2-9]|1\d) ?gb\b/i.exec(minStr ?? '')?.[1];
+      if (isBasic && !vramGb && (gpu || /webgl 2|webgpu/i.test(profile.detected.graphicsApi ?? ''))) {
+        return { ...base, userValue, status: 'meets', notes: 'Your graphics support the basic features this game asks for.' };
+      }
       return {
-        component: 'GPU',
-        userValue: 'Not available',
-        minimumValue: minStr,
-        recommendedValue: recStr,
+        ...base,
+        userValue,
         status: 'unknown',
-        notes: 'Detailed GPU was not exposed by browser APIs. Enter your graphics card manually.',
+        notes: 'The published requirement does not name a graphics card we can compare. Check it against your own card.',
       };
     }
 
-    const userTier = this.matchGpuTier(userGpuString);
-    const minTier = minStr ? this.matchGpuTier(minStr) : null;
-    const recTier = recStr ? this.matchGpuTier(recStr) : null;
-
-    let status: ComponentStatus = 'unknown';
-    let notes: string | undefined;
-
-    if (userTier && minTier) {
-      if (userTier.tier < minTier.tier) {
-        status = 'below_minimum';
-        notes = `Your graphics card appears below the performance tier of the published minimum (${minTier.name}).`;
-      } else if (recTier && userTier.tier < recTier.tier) {
-        status = 'below_recommended';
-        notes = `Meets minimum graphics tier (${minTier.name}), but falls below recommended tier (${recTier.name}).`;
-      } else {
-        status = 'meets';
-        notes = recTier
-          ? `Meets or exceeds recommended graphics tier (${recTier.name}).`
-          : `Meets minimum graphics tier (${minTier.name}).`;
-      }
-    } else {
-      status = 'unknown';
-      notes = `Detected GPU: "${userGpuString}". Exact comparison could not be mapped reliably. Manual verification recommended.`;
-    }
-
-    return {
-      component: 'GPU',
-      userValue: manual ? `${manual} (User entered)` : userGpuString,
-      minimumValue: minStr,
-      recommendedValue: recStr,
-      status,
-      notes,
-    };
-  },
-
-  /**
-   * Evaluates Storage.
-   */
-  compareStorage(
-    profile: UserHardwareProfile,
-    minStr?: string,
-    recStr?: string
-  ): ComponentComparisonResult {
-    const requiredGb = this.extractGb(minStr) || this.extractGb(recStr);
-    const userStorage = profile.manualStorageGb;
-
-    if (userStorage !== undefined && userStorage > 0) {
-      const status: ComponentStatus = requiredGb && userStorage < requiredGb ? 'below_minimum' : 'meets';
-      const notes = status === 'below_minimum'
-        ? `Entered free storage (${userStorage} GB) is less than the required ${requiredGb} GB.`
-        : `Sufficient free storage (${userStorage} GB available vs ${requiredGb ?? '?'} GB required).`;
-
+    if (!gpu) {
       return {
-        component: 'Storage',
-        userValue: `${userStorage} GB Free`,
-        minimumValue: minStr,
-        recommendedValue: recStr,
-        status,
-        notes,
+        ...base,
+        userValue,
+        status: 'unknown',
+        needsInput: true,
+        notes: text
+          ? 'We do not recognise this graphics card. Try the full name, for example "RTX 3060" or "RX 6600".'
+          : 'Your browser does not show your graphics card. Enter it to compare.',
       };
     }
 
+    const status = compareScores(gpu.score, minimum?.score, recommended?.score);
+    let notes = this.describePart(status, minimum, recommended);
+    if (!manual && /or similar/i.test(detected ?? '')) {
+      // Firefox only gives a family of cards
+      return { ...base, userValue, status: 'unknown', needsInput: true, notes: 'Your browser only gives an approximate card. Enter the exact one to compare.' };
+    }
+    if (!manual && status === 'below_minimum' && isBuiltInGpu(detected ?? '')) {
+      notes += ' Your browser is using the graphics built into the processor. If this PC also has a separate NVIDIA or AMD card, enter it.';
+    }
+    return { ...base, userValue, status, notes };
+  },
+
+  /** Explains the result for a processor or graphics card. */
+  describePart(status: ComponentStatus, minimum?: HardwareMatch, recommended?: HardwareMatch): string {
+    switch (status) {
+      case 'below_minimum':
+        return `Slower than the minimum (${minimum?.name}).`;
+      case 'below_recommended':
+        return `Fast enough for the minimum (${minimum?.name}), but slower than the recommended ${recommended?.name}.`;
+      case 'meets':
+        return recommended ? `At least as fast as the recommended ${recommended.name}.` : `At least as fast as the minimum (${minimum?.name}).`;
+      default:
+        return `Slower than the recommended ${recommended?.name}. No minimum is published.`;
+    }
+  },
+
+  compareStorage(profile: UserHardwareProfile, minStr?: string, recStr?: string): ComponentComparisonResult {
+    const requiredGb = this.extractGb(minStr) ?? this.extractGb(recStr);
+    const base = { component: 'Storage' as const, minimumValue: minStr, recommendedValue: recStr };
+    const free = profile.manualStorageGb;
+
+    if (free !== undefined && free > 0 && requiredGb !== null) {
+      const enough = free >= requiredGb;
+      return {
+        ...base,
+        userValue: `${free} GB free (you entered)`,
+        status: enough ? 'meets' : 'below_minimum',
+        notes: enough ? 'Enough free space.' : `This game needs ${requiredGb} GB of free space.`,
+      };
+    }
     return {
-      component: 'Storage',
-      userValue: 'Manual check required',
-      minimumValue: minStr,
-      recommendedValue: recStr,
+      ...base,
+      userValue: 'Please check yourself',
       status: 'unknown',
-      notes: 'Storage device space cannot be read by web browsers for privacy and security reasons.',
+      notes: `Browsers cannot see your disk.${requiredGb ? ` Make sure you have ${requiredGb >= 1 ? `${requiredGb} GB` : `${Math.round(requiredGb * 1024)} MB`} free.` : ''}`,
     };
   },
 
-  /**
-   * Evaluates DirectX.
-   */
-  compareDirectX(
-    profile: UserHardwareProfile,
-    minStr?: string,
-    recStr?: string
-  ): ComponentComparisonResult {
-    const api = profile.detected.graphicsApi || 'Standard Graphics API';
-    return {
-      component: 'DirectX',
-      userValue: api,
-      minimumValue: minStr,
-      recommendedValue: recStr,
-      status: 'meets',
-      notes: `Browser environment supports modern graphics acceleration (${api}).`,
-    };
-  },
+  compareOS(profile: UserHardwareProfile, minStr?: string, recStr?: string): ComponentComparisonResult {
+    const userOs = profile.manualOs || profile.detected.os;
+    const base = { component: 'OS' as const, minimumValue: minStr, recommendedValue: recStr };
 
-  /**
-   * Synthesizes component comparisons into an honest overall outcome.
-   */
-  synthesizeEvaluation(
-    comparisons: ComponentComparisonResult[],
-    profile: UserHardwareProfile
-  ): CompatibilityEvaluation {
-    const hasBelowMinimum = comparisons.some((c) => c.status === 'below_minimum');
-    const hasBelowRecommended = comparisons.some((c) => c.status === 'below_recommended');
-    const unknownCount = comparisons.filter((c) => c.status === 'unknown').length;
-    const meetsCount = comparisons.filter((c) => c.status === 'meets').length;
-
-    let overallOutcome: CompatibilityOutcome = 'SHOULD_RUN';
-    let headline = '';
-    let summary = '';
-    const details: string[] = [];
-    let confidence: 'HIGH' | 'ESTIMATE' | 'INSUFFICIENT' = 'ESTIMATE';
-
-    if (hasBelowMinimum) {
-      overallOutcome = 'DOES_NOT_MEET';
-      headline = 'Does Not Meet Requirements';
-      summary = 'Based on the available information, your PC does not meet one or more published minimum system requirements.';
-      confidence = 'HIGH';
-
-      comparisons
-        .filter((c) => c.status === 'below_minimum')
-        .forEach((c) => {
-          details.push(`${c.component}: Below minimum requirement (${c.notes || c.userValue})`);
-        });
-    } else if (hasBelowRecommended) {
-      overallOutcome = 'MAY_REQUIRE_LOWER_SETTINGS';
-      headline = 'May Require Lower Settings';
-      summary = 'Your PC appears capable of running this title at or near minimum requirements, but falls below recommended settings.';
-      confidence = 'ESTIMATE';
-
-      comparisons
-        .filter((c) => c.status === 'below_recommended')
-        .forEach((c) => {
-          details.push(`${c.component}: Below recommended specification (${c.notes || c.userValue})`);
-        });
-    } else if (meetsCount > 0 && unknownCount <= 2) {
-      overallOutcome = 'SHOULD_RUN';
-      headline = 'Should Run';
-      summary = 'Your detected and specified hardware appears sufficient to run this game based on published system requirements.';
-      confidence = unknownCount === 0 ? 'HIGH' : 'ESTIMATE';
-
-      details.push('All verified components meet or exceed published specifications.');
-      if (unknownCount > 0) {
-        details.push('Some hardware details could not be verified by browser APIs and remain an estimate.');
-      }
-    } else {
-      overallOutcome = 'INSUFFICIENT_DATA';
-      headline = 'Insufficient Hardware Information';
-      summary = 'We could not safely identify enough hardware parameters to make a trustworthy determination.';
-      confidence = 'INSUFFICIENT';
-
-      details.push('Automatic browser detection was limited by privacy controls.');
-      details.push('Enter your hardware manually in the options panel below to check compatibility.');
+    if (!userOs || profile.detected.isMobile) {
+      return { ...base, userValue: 'Not detected', status: 'unknown', notes: 'Check that the PC you will play on runs this version of Windows.' };
+    }
+    if (!/windows/i.test(userOs)) {
+      return {
+        ...base,
+        userValue: userOs,
+        status: 'below_minimum',
+        notes: /linux/i.test(userOs)
+          ? 'Published for Windows only. Some Windows games also run on Linux through Steam Play (Proton).'
+          : 'Published for Windows only.',
+      };
     }
 
+    // The oldest version listed is enough: "Windows 7 / 8.1 / 10"
+    const listed = [...(minStr ?? recStr ?? '').matchAll(/\b(xp|vista|7|8(?:\.1)?|10|11)\b/gi)].map(([, version]) =>
+      /xp|vista/i.test(version) ? 6 : Number(version)
+    );
+    const needed = listed.length > 0 ? Math.min(...listed) : 0;
+    const installed = Number(/windows (\d+(?:\.\d)?)/i.exec(userOs)?.[1] ?? 0);
+    if (installed && installed < needed) {
+      const mightBe11 = needed === 11 && /10 or 11/.test(userOs);
+      return {
+        ...base,
+        userValue: userOs,
+        status: mightBe11 ? 'unknown' : 'below_minimum',
+        notes: mightBe11 ? 'This game needs Windows 11. Your browser does not show which version you have.' : `This game needs Windows ${needed}.`,
+      };
+    }
+    return { ...base, userValue: userOs, status: 'meets', notes: 'Your version of Windows is supported.' };
+  },
+
+  compareDirectX(profile: UserHardwareProfile, minStr?: string, recStr?: string): ComponentComparisonResult {
+    const base = { component: 'DirectX' as const, minimumValue: minStr, recommendedValue: recStr };
+    const needed = Number(/\b(\d{1,2})(?:\.\d\w?)?\b/.exec(minStr ?? recStr ?? '')?.[1] ?? 0);
+    const api = profile.detected.graphicsApi ?? '';
+    const onWindows = /windows (?:10|11)/i.test(profile.detected.os ?? '') && !profile.detected.isMobile;
+
+    // On Windows 10 and 11, browsers draw through DirectX: WebGPU needs DirectX 12 and WebGL 2 needs DirectX 11
+    const supported = !onWindows ? 0 : /webgpu/i.test(api) ? 12 : /webgl 2/i.test(api) ? 11 : 0;
+    if (supported && needed <= supported) {
+      return { ...base, userValue: `DirectX ${supported} graphics`, status: 'meets', notes: 'Your graphics support this version.' };
+    }
     return {
-      overallOutcome,
-      headline,
-      summary,
-      details,
+      ...base,
+      userValue: onWindows ? 'Included with Windows' : 'Not detected',
+      status: onWindows ? 'likely' : 'unknown',
+      notes: onWindows
+        ? 'Windows 10 and 11 include DirectX 12. Very old graphics cards may not support all of it.'
+        : 'Windows 10 and 11 include DirectX 12.',
+    };
+  },
+
+  /**
+   * Turns the component results into one answer.
+   */
+  synthesizeEvaluation(comparisons: ComponentComparisonResult[]): CompatibilityEvaluation {
+    const withStatus = (status: ComponentStatus) => comparisons.filter((c) => c.status === status);
+    const describe = (c: ComponentComparisonResult) => `${c.component}: ${c.notes ?? c.userValue}`;
+    const missing = comparisons.filter((c) => c.needsInput);
+    const belowMinimum = withStatus('below_minimum');
+    const belowRecommended = withStatus('below_recommended');
+    const compared = comparisons.filter((c) => c.status !== 'unknown');
+
+    if (belowMinimum.length > 0) {
+      return {
+        overallOutcome: 'DOES_NOT_MEET',
+        headline: 'Does Not Meet Requirements',
+        summary: 'Your PC is below at least one of the published minimum requirements.',
+        details: belowMinimum.map(describe),
+        comparisons,
+        confidence: 'HIGH',
+        isComplete: true,
+      };
+    }
+
+    if (missing.length > 0 || compared.length === 0) {
+      const parts = missing.map((c) => ({ CPU: 'processor', GPU: 'graphics card', RAM: 'RAM' })[c.component as 'CPU' | 'GPU' | 'RAM']);
+      return {
+        overallOutcome: 'INSUFFICIENT_DATA',
+        headline: 'A Few More Details Needed',
+        summary: parts.length
+          ? `Nothing found so far rules this game out. Enter your ${parts.join(' and ').replace(/ and (?=.* and )/g, ', ')} to finish the check.`
+          : 'The published requirements are not specific enough to compare with your PC.',
+        details: missing.map(describe),
+        comparisons,
+        confidence: 'INSUFFICIENT',
+        isComplete: false,
+      };
+    }
+
+    if (belowRecommended.length > 0) {
+      return {
+        overallOutcome: 'MAY_REQUIRE_LOWER_SETTINGS',
+        headline: 'May Require Lower Settings',
+        summary: 'Your PC meets the published minimum, but is below what is recommended. Expect to use lower settings.',
+        details: belowRecommended.map(describe),
+        comparisons,
+        confidence: 'ESTIMATE',
+        isComplete: true,
+      };
+    }
+
+    const uncertain = comparisons.filter((c) => c.status === 'likely' || c.status === 'unknown');
+    return {
+      overallOutcome: 'SHOULD_RUN',
+      headline: 'Should Run',
+      summary: 'Your PC appears good enough for this game, going by the published requirements.',
+      details: uncertain.length > 0 ? uncertain.map(describe) : ['Everything we compared meets the published requirements.'],
       comparisons,
-      confidence,
+      confidence: uncertain.length > 0 ? 'ESTIMATE' : 'HIGH',
       isComplete: true,
     };
   },
 
   /**
-   * Helper: Matches string to GPU Tier Database.
+   * Reads the memory a requirement asks for. "1 GB (XP) / 2 GB (Vista or 7)" gives 2, because
+   * older versions of Windows no longer matter. "1 GB (2 GB recommended)" gives 1.
    */
-  matchGpuTier(str: string): { tier: number; name: string } | null {
+  extractMemoryGb(str?: string): number | null {
     if (!str) return null;
-    for (const entry of GPU_TIER_DATABASE) {
-      if (entry.pattern.test(str)) {
-        return { tier: entry.tier, name: entry.name };
-      }
-    }
-    return null;
+    const amounts = [...str.matchAll(/(\d+(?:\.\d+)?)\s*(GB|MB)/gi)].map(([, value, unit]) =>
+      /gb/i.test(unit) ? parseFloat(value) : parseFloat(value) / 1024
+    );
+    if (amounts.length === 0) return null;
+    return /vista|windows 7|64-bit/i.test(str) && !/recommended/i.test(str) ? Math.max(...amounts) : amounts[0];
   },
 
   /**
-   * Helper: Extracts GB number from strings like "16 GB RAM", "8GB", "512 MB".
+   * Extracts GB number from strings like "16 GB RAM", "8GB", "512 MB".
    */
   extractGb(str?: string): number | null {
-    if (!str) return null;
-    const gbMatch = str.match(/(\d+(?:\.\d+)?)\s*GB/i);
-    if (gbMatch) {
-      return parseFloat(gbMatch[1]);
-    }
-    const mbMatch = str.match(/(\d+(?:\.\d+)?)\s*MB/i);
-    if (mbMatch) {
-      return parseFloat(mbMatch[1]) / 1024;
-    }
-    return null;
+    const match = /(\d+(?:\.\d+)?)\s*(TB|GB|MB)/i.exec(str ?? '');
+    if (!match) return null;
+    const value = parseFloat(match[1]);
+    return /tb/i.test(match[2]) ? value * 1024 : /mb/i.test(match[2]) ? value / 1024 : value;
   },
 };

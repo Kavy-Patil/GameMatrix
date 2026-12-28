@@ -12,6 +12,8 @@ export interface DetectedHardware {
   browser?: string;
   os?: string;
   detectedAt?: string;
+  /** The page is open on a phone or tablet, so its hardware says nothing about the person's PC */
+  isMobile?: boolean;
 }
 
 export interface UserHardwareProfile {
@@ -23,7 +25,8 @@ export interface UserHardwareProfile {
   manualOs?: string;
 }
 
-export type ComponentStatus = 'meets' | 'below_recommended' | 'below_minimum' | 'unknown';
+/** "likely" means it should be fine, but the browser could not show enough to be sure. */
+export type ComponentStatus = 'meets' | 'likely' | 'below_recommended' | 'below_minimum' | 'unknown';
 
 export interface ComponentComparisonResult {
   component: 'RAM' | 'CPU' | 'GPU' | 'OS' | 'Storage' | 'DirectX';
@@ -32,6 +35,8 @@ export interface ComponentComparisonResult {
   recommendedValue?: string;
   status: ComponentStatus;
   notes?: string;
+  /** The person can settle this by typing the part in */
+  needsInput?: boolean;
 }
 
 export type CompatibilityOutcome = 

@@ -3,6 +3,14 @@ import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
 import { auditService } from './auditService';
 import { checkSubmissionRateLimit, sanitizeInput, validateEnquiryInput } from '../utils/security';
 
+/** Messages from the Support page are stored with the enquiries, under this game ID. */
+export const SUPPORT_GAME_ID = 'support';
+
+export const ENQUIRIES_CLOSED_MESSAGE =
+  'Online enquiries are not open yet, so your message was not sent. Please check back soon.';
+
+const NOT_SENT_MESSAGE = 'Your enquiry could not be sent. Nothing was saved, so please try again in a moment.';
+
 /**
  * Generates an unguessable, randomized enquiry reference code.
  * Format: GV-XXXXXX (alphanumeric characters, avoiding ambiguous 0/O, 1/I).
@@ -10,61 +18,10 @@ import { checkSubmissionRateLimit, sanitizeInput, validateEnquiryInput } from '.
  */
 export function generateEnquiryReference(): string {
   const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-  let code = '';
-  for (let i = 0; i < 6; i++) {
-    code += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return `GV-${code}`;
+  // 256 is a multiple of the 32 characters, so every character is equally likely
+  const bytes = crypto.getRandomValues(new Uint8Array(6));
+  return `GV-${Array.from(bytes, (byte) => chars[byte % chars.length]).join('')}`;
 }
-
-// Initial development seed records for offline fallback
-const initialSeedEnquiries: Enquiry[] = [
-  {
-    id: 'enq_init_001',
-    referenceNumber: 'GV-M7X2K9',
-    gameId: 'gv-cyberpunk-2077',
-    gameSlug: 'cyberpunk-2077',
-    gameTitle: 'Cyberpunk 2077',
-    platform: 'steam',
-    customerName: 'Marcus Vance',
-    contactMethod: 'whatsapp',
-    contactValue: '+1 555 234 8901',
-    message: 'Looking for the standard Steam edition for Windows 11. Can we verify launcher compatibility?',
-    createdAt: new Date(Date.now() - 3600000 * 5).toISOString(),
-    status: 'NEW',
-  },
-  {
-    id: 'enq_init_002',
-    referenceNumber: 'GV-R4W8T3',
-    gameId: 'gv-elden-ring',
-    gameSlug: 'elden-ring',
-    gameTitle: 'Elden Ring',
-    platform: 'steam',
-    customerName: 'Elena Rostova',
-    contactMethod: 'email',
-    contactValue: 'elena.rostova@example.com',
-    message: 'Interested in reserving a key. Please email me instructions for the direct activation voucher.',
-    createdAt: new Date(Date.now() - 3600000 * 26).toISOString(),
-    status: 'CONTACTED',
-  },
-  {
-    id: 'enq_init_003',
-    referenceNumber: 'GV-H9P5B4',
-    gameId: 'gv-portal-2',
-    gameSlug: 'portal-2',
-    gameTitle: 'Portal 2',
-    platform: 'steam',
-    customerName: 'David Chen',
-    contactMethod: 'phone',
-    contactValue: '+1 555 892 4110',
-    message: 'Confirming DRM-free GOG release compatibility with Linux Proton.',
-    createdAt: new Date(Date.now() - 3600000 * 72).toISOString(),
-    status: 'COMPLETED',
-  },
-];
-
-// In-memory fallback store
-const localEnquiries: Enquiry[] = [...initialSeedEnquiries];
 
 /**
  * Maps database row to Enquiry domain model.
@@ -87,19 +44,41 @@ function mapRowToEnquiry(row: any): Enquiry {
   };
 }
 
+/** Runs an administrator's change and reports whether a row was really changed. */
+async function changed(
+  request: PromiseLike<{ data: unknown[] | null; error: { message: string } | null }>
+): Promise<boolean> {
+  const { data, error } = await request;
+  if (error) console.error('[EnquiryService] Database error:', error.message);
+  return !error && Boolean(data?.length);
+}
+
 /**
- * Enquiry service abstraction.
- * Persists to PostgreSQL via Supabase when configured, with offline local fallback.
+ * Enquiry service. Enquiries are stored in PostgreSQL through Supabase.
+ * A customer is only told "received" after the database has accepted the enquiry.
  *
  * STRICT CREDENTIAL PRIVACY:
  * Passwords, OTPs, recovery codes, and payment credentials are never accepted, stored, or logged.
  */
 export const enquiryService = {
+  /** Whether enquiries can be received at the moment. */
+  isOpen(): boolean {
+    return isSupabaseConfigured();
+  },
+
   /**
-   * Submit a customer booking/enquiry request with server-boundary rate limiting and sanitization.
+   * Submit a customer booking/enquiry request with rate limiting and sanitization.
    */
   async submitEnquiry(input: EnquirySubmissionInput): Promise<EnquirySubmissionResult> {
-    // 1. Anti-abuse rate limiting check
+    if (!isSupabaseConfigured()) {
+      return { success: false, error: ENQUIRIES_CLOSED_MESSAGE };
+    }
+
+    const validation = validateEnquiryInput(input);
+    if (!validation.valid) {
+      return { success: false, error: validation.error || 'Invalid enquiry input.' };
+    }
+
     const rateCheck = checkSubmissionRateLimit();
     if (!rateCheck.allowed) {
       return {
@@ -108,87 +87,68 @@ export const enquiryService = {
       };
     }
 
-    // 2. Server-boundary validation
-    const validation = validateEnquiryInput({
-      customerName: input.customerName,
-      contactValue: input.contactValue,
-      contactMethod: input.contactMethod,
-      gameTitle: input.gameTitle,
-      gameId: input.gameId,
-      platform: input.platform,
-      message: input.message,
-    });
-    if (!validation.valid) {
-      return {
-        success: false,
-        error: validation.error || 'Invalid enquiry input.',
-      };
-    }
-
-    const referenceNumber = generateEnquiryReference();
-    const id = `enq_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-    const sanitizedName = sanitizeInput(input.customerName);
-    const sanitizedContact = sanitizeInput(input.contactValue);
-    const sanitizedTitle = sanitizeInput(input.gameTitle);
-    const sanitizedMsg = sanitizeInput(input.message || '');
     const createdAt = new Date().toISOString();
-
-    const newEnquiry: Enquiry = {
-      id,
-      referenceNumber,
+    const enquiry: Enquiry = {
+      id: `enq_${crypto.randomUUID()}`,
+      referenceNumber: generateEnquiryReference(),
       gameId: input.gameId,
       gameSlug: input.gameSlug,
-      gameTitle: sanitizedTitle,
+      gameTitle: sanitizeInput(input.gameTitle),
       platform: input.platform,
-      customerName: sanitizedName,
+      customerName: sanitizeInput(input.customerName),
       contactMethod: input.contactMethod,
-      contactValue: sanitizedContact,
-      message: sanitizedMsg,
+      contactValue: sanitizeInput(input.contactValue),
+      message: sanitizeInput(input.message || ''),
       createdAt,
       status: 'NEW',
     };
 
-    localEnquiries.unshift(newEnquiry);
+    try {
+      const { error } = await supabase.from('enquiries').insert({
+        id: enquiry.id,
+        reference_code: enquiry.referenceNumber,
+        game_id: enquiry.gameId,
+        game_slug: enquiry.gameSlug,
+        game_title: enquiry.gameTitle,
+        platform: enquiry.platform,
+        customer_name: enquiry.customerName,
+        contact_method: enquiry.contactMethod,
+        contact_value: enquiry.contactValue,
+        message: enquiry.message,
+        status: 'NEW',
+      });
 
-    // 3. Persist to PostgreSQL via Supabase if configured
-    if (isSupabaseConfigured()) {
-      try {
-        const { error } = await supabase.from('enquiries').insert({
-          id,
-          reference_code: referenceNumber,
-          game_id: input.gameId,
-          game_slug: input.gameSlug,
-          game_title: sanitizedTitle,
-          platform: input.platform,
-          customer_name: sanitizedName,
-          contact_method: input.contactMethod,
-          contact_value: sanitizedContact,
-          message: sanitizedMsg,
-          status: 'NEW',
-          created_at: createdAt,
-          updated_at: createdAt,
-        });
-
-        if (error) {
-          // If server rate-limit or RLS validation rejected the insert, surface safe feedback
-          if (error.code === 'P0001') {
-            return {
-              success: false,
-              error: error.message || 'Submission rate limit reached. Please wait before submitting again.',
-            };
-          }
-          console.warn('[EnquiryService] Database submission failed:', error.message);
-        }
-      } catch (err: any) {
-        console.warn('[EnquiryService] Connection error during submission');
+      if (error) {
+        console.error('[EnquiryService] Database submission failed:', error.message);
+        // P0001 is raised by our own rate-limit and duplicate checks, with a message meant for customers
+        return { success: false, error: error.code === 'P0001' ? error.message : NOT_SENT_MESSAGE };
       }
+    } catch {
+      return { success: false, error: NOT_SENT_MESSAGE };
     }
 
-    return {
-      success: true,
-      referenceNumber,
-      enquiry: newEnquiry,
-    };
+    return { success: true, referenceNumber: enquiry.referenceNumber, enquiry };
+  },
+
+  /**
+   * Submit a message from the Support page. It appears with the other enquiries in the admin area.
+   */
+  submitSupportMessage(input: {
+    name: string;
+    email: string;
+    subject: string;
+    message: string;
+  }): Promise<EnquirySubmissionResult> {
+    return this.submitEnquiry({
+      gameId: SUPPORT_GAME_ID,
+      gameSlug: SUPPORT_GAME_ID,
+      gameTitle: `Support: ${input.subject}`,
+      platform: SUPPORT_GAME_ID,
+      customerName: input.name,
+      contactMethod: 'email',
+      contactValue: input.email,
+      message: input.message,
+    });
   },
 
   /**
@@ -196,216 +156,81 @@ export const enquiryService = {
    * Public or unauthenticated queries receive zero records.
    */
   async getAllEnquiries(): Promise<Enquiry[]> {
-    if (!isSupabaseConfigured()) {
-      return [...localEnquiries];
-    }
+    if (!isSupabaseConfigured()) return [];
 
-    try {
-      const { data, error } = await supabase
-        .from('enquiries')
-        .select('*')
-        .order('created_at', { ascending: false });
+    const { data, error } = await supabase
+      .from('enquiries')
+      .select('*')
+      .order('created_at', { ascending: false });
 
-      if (error) {
-        // Strict isolation: unauthenticated users or non-admins receive zero enquiry records
-        return [];
-      }
-
-      if (data && data.length > 0) {
-        return data.map(mapRowToEnquiry);
-      }
-      return [];
-    } catch {
-      return [];
-    }
-  },
-
-  /**
-   * Retrieves a single enquiry record by ID for authorized administrators.
-   */
-  async getEnquiryById(id: string): Promise<Enquiry | undefined> {
-    if (!isSupabaseConfigured()) {
-      return localEnquiries.find((e) => e.id === id);
-    }
-
-    try {
-      const { data, error } = await supabase
-        .from('enquiries')
-        .select('*')
-        .eq('id', id)
-        .single();
-
-      if (error || !data) {
-        return undefined;
-      }
-      return mapRowToEnquiry(data);
-    } catch {
-      return undefined;
-    }
+    // An empty list would look like "no enquiries", so a failure is reported instead
+    if (error) throw new Error(error.message);
+    // Strict isolation: unauthenticated users or non-admins receive zero enquiry records
+    return (data ?? []).map(mapRowToEnquiry);
   },
 
   /**
    * Updates the workflow status of an enquiry (NEW, CONTACTED, COMPLETED, CANCELLED).
    */
   async updateEnquiryStatus(id: string, status: EnquiryStatus): Promise<boolean> {
-    // 1. Update local state
-    const target = localEnquiries.find((e) => e.id === id);
-    if (target) {
-      target.status = status;
+    if (!isSupabaseConfigured()) return false;
+
+    const saved = await changed(
+      supabase
+        .from('enquiries')
+        .update({ status, updated_at: new Date().toISOString() })
+        .eq('id', id)
+        .select('id')
+    );
+    if (saved) {
+      await auditService.logAction({
+        action: 'ENQUIRY_STATUS_CHANGE',
+        entityType: 'enquiry',
+        entityId: id,
+        details: { newStatus: status },
+      });
     }
-
-    // 2. Log admin mutation
-    auditService.logAction({
-      action: 'ENQUIRY_STATUS_CHANGE',
-      entityType: 'enquiry',
-      entityId: id,
-      details: { newStatus: status },
-    });
-
-    // 3. Persist to Supabase if configured
-    if (isSupabaseConfigured()) {
-      try {
-        const { error } = await supabase
-          .from('enquiries')
-          .update({
-            status,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', id);
-
-        if (error) {
-          console.error('[EnquiryService] Supabase update status error:', error.message);
-          return false;
-        }
-      } catch (err: any) {
-        console.warn('[EnquiryService] Supabase update error:', err.message);
-      }
-    }
-
-    return true;
+    return saved;
   },
 
   /**
    * Updates internal administrator follow-up notes for an enquiry.
    */
   async updateEnquiryNotes(id: string, notes: string): Promise<boolean> {
-    const target = localEnquiries.find((e) => e.id === id);
-    if (target) {
-      target.adminNotes = notes;
+    if (!isSupabaseConfigured()) return false;
+
+    const saved = await changed(
+      supabase
+        .from('enquiries')
+        .update({ admin_notes: notes, updated_at: new Date().toISOString() })
+        .eq('id', id)
+        .select('id')
+    );
+    if (saved) {
+      await auditService.logAction({
+        action: 'ENQUIRY_NOTE_UPDATE',
+        entityType: 'enquiry',
+        entityId: id,
+        details: { notesLength: notes.length },
+      });
     }
-
-    auditService.logAction({
-      action: 'ENQUIRY_NOTE_UPDATE',
-      entityType: 'enquiry',
-      entityId: id,
-      details: { notesLength: notes.length },
-    });
-
-    if (isSupabaseConfigured()) {
-      try {
-        const { error } = await supabase
-          .from('enquiries')
-          .update({
-            admin_notes: notes,
-            updated_at: new Date().toISOString(),
-          })
-          .eq('id', id);
-
-        if (error) {
-          console.error('[EnquiryService] Supabase update notes error:', error.message);
-          return false;
-        }
-      } catch (err: any) {
-        console.warn('[EnquiryService] Supabase update notes exception:', err.message);
-      }
-    }
-
-    return true;
+    return saved;
   },
 
   /**
-   * Retrieves paginated enquiries with search, contact method, and status filtering.
+   * Permanently deletes an enquiry, for example when a customer asks for their details to be removed.
    */
-  async getEnquiries(filters: {
-    page?: number;
-    pageSize?: number;
-    status?: string;
-    search?: string;
-    contactMethod?: string;
-  } = {}): Promise<{ enquiries: Enquiry[]; total: number }> {
-    const page = filters.page && filters.page > 0 ? filters.page : 1;
-    const pageSize = filters.pageSize && filters.pageSize > 0 ? filters.pageSize : 15;
-    const from = (page - 1) * pageSize;
-    const to = from + pageSize - 1;
+  async deleteEnquiry(id: string): Promise<boolean> {
+    if (!isSupabaseConfigured()) return false;
 
-    if (!isSupabaseConfigured()) {
-      let list = [...localEnquiries];
-      if (filters.status && filters.status !== 'ALL') {
-        list = list.filter((e) => e.status === filters.status);
-      }
-      if (filters.contactMethod && filters.contactMethod !== 'ALL') {
-        list = list.filter((e) => e.contactMethod === filters.contactMethod);
-      }
-      if (filters.search && filters.search.trim()) {
-        const q = filters.search.toLowerCase().trim();
-        list = list.filter(
-          (e) =>
-            e.referenceNumber.toLowerCase().includes(q) ||
-            e.customerName.toLowerCase().includes(q) ||
-            e.gameTitle.toLowerCase().includes(q) ||
-            e.contactValue.toLowerCase().includes(q)
-        );
-      }
-      return {
-        enquiries: list.slice(from, from + pageSize),
-        total: list.length,
-      };
+    const deleted = await changed(supabase.from('enquiries').delete().eq('id', id).select('id'));
+    if (deleted) {
+      await auditService.logAction({
+        action: 'ENQUIRY_DELETE',
+        entityType: 'enquiry',
+        entityId: id,
+      });
     }
-
-    try {
-      let query = supabase.from('enquiries').select('*', { count: 'exact' });
-
-      if (filters.status && filters.status !== 'ALL') {
-        query = query.eq('status', filters.status);
-      }
-      if (filters.contactMethod && filters.contactMethod !== 'ALL') {
-        query = query.eq('contact_method', filters.contactMethod);
-      }
-      if (filters.search && filters.search.trim()) {
-        const q = filters.search.trim();
-        query = query.or(
-          `reference_code.ilike.%${q}%,customer_name.ilike.%${q}%,game_title.ilike.%${q}%,contact_value.ilike.%${q}%`
-        );
-      }
-
-      const { data, error, count } = await query
-        .order('created_at', { ascending: false })
-        .range(from, to);
-
-      if (error) {
-        return {
-          enquiries: localEnquiries.slice(from, from + pageSize),
-          total: localEnquiries.length,
-        };
-      }
-
-      const mapped = (data || []).map(mapRowToEnquiry);
-      return {
-        enquiries: mapped,
-        total: count ?? mapped.length,
-      };
-    } catch {
-      return {
-        enquiries: localEnquiries.slice(from, from + pageSize),
-        total: localEnquiries.length,
-      };
-    }
-  },
-
-  /**
-   * Retrieves the count of submitted enquiries in this session.
-   */
-  getSessionEnquiriesCount(): number {
-    return localEnquiries.length;
+    return deleted;
   },
 };

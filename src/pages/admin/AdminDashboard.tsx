@@ -29,26 +29,26 @@ import { calculateSystemRequirementsHealth } from '../../services/systemRequirem
 import { Enquiry } from '../../types/enquiry';
 import { PLATFORMS } from '../../data/platforms';
 import { GENRES } from '../../data/genres';
-import { validateCatalog } from '../../utils/catalogValidator';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 export const AdminDashboard: React.FC = () => {
-  const allGames = catalogService.getAllGames();
-  const stats = catalogService.getCatalogStats();
-  const artworkHealth = artworkService.getArtworkHealthBreakdown(allGames);
-  const reqsHealth = React.useMemo(() => calculateSystemRequirementsHealth(allGames), [allGames]);
+  const catalogVersion = useCatalogVersion();
+  const { stats, artworkHealth, reqsHealth } = React.useMemo(() => {
+    const allGames = catalogService.getAllGames();
+    return {
+      stats: catalogService.getCatalogStats(),
+      artworkHealth: artworkService.getArtworkHealthBreakdown(allGames),
+      reqsHealth: calculateSystemRequirementsHealth(allGames),
+    };
+  }, [catalogVersion]);
 
   const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [enquiriesFailed, setEnquiriesFailed] = useState(false);
   const [recentLogs, setRecentLogs] = useState<AuditLogRecord[]>([]);
   const [exporting, setExporting] = useState(false);
 
-  const validationReport = React.useMemo(() => {
-    return validateCatalog(allGames);
-  }, [allGames]);
-
   useEffect(() => {
-    enquiryService.getAllEnquiries().then((items) => {
-      setEnquiries(items);
-    });
+    enquiryService.getAllEnquiries().then(setEnquiries, () => setEnquiriesFailed(true));
 
     auditService.getRecentLogs(5).then((logs) => {
       setRecentLogs(logs);
@@ -279,9 +279,9 @@ export const AdminDashboard: React.FC = () => {
 
           <div className="w-full bg-slate-950 rounded-full h-2 overflow-hidden flex border border-slate-800">
             <div
-              style={{ width: `${(reqsHealth.minimumComplete / (reqsHealth.total || 1)) * 100}%` }}
+              style={{ width: `${((reqsHealth.withRequirements - reqsHealth.partial) / (reqsHealth.total || 1)) * 100}%` }}
               className="bg-emerald-500 h-full"
-              title={`Complete: ${reqsHealth.minimumComplete}`}
+              title={`Complete: ${reqsHealth.withRequirements - reqsHealth.partial}`}
             />
             <div
               style={{ width: `${(reqsHealth.partial / (reqsHealth.total || 1)) * 100}%` }}
@@ -419,7 +419,9 @@ export const AdminDashboard: React.FC = () => {
 
             {enquiries.length === 0 ? (
               <div className="p-8 text-center text-slate-500 text-xs font-mono">
-                No customer enquiries recorded yet.
+                {enquiriesFailed
+                  ? 'The enquiries could not be loaded. Reload the page to try again.'
+                  : 'No customer enquiries recorded yet.'}
               </div>
             ) : (
               <div className="divide-y divide-slate-800/80 text-xs">

@@ -39,8 +39,8 @@ export function checkSubmissionRateLimit(sessionId: string = 'global_client'): {
 }
 
 /**
- * Robust string sanitization to neutralize XSS, script injections, and HTML markup.
- * Strips script tags, HTML tags, javascript: schemes, and null characters.
+ * Removes scripts and HTML markup from customer text.
+ * Ordinary text is kept as typed, including things like "I <3 this game" or "a < b".
  */
 export function sanitizeInput(str: string): string {
   if (!str) return '';
@@ -48,10 +48,9 @@ export function sanitizeInput(str: string): string {
     .replace(/\0/g, '') // Null byte protection
     .replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '') // Strip complete <script>...</script> blocks
     .replace(/<style\b[^<]*(?:(?!<\/style>)<[^<]*)*<\/style>/gi, '') // Strip complete <style>...</style> blocks
-    .replace(/<[^>]*>?/gm, '') // Strip all remaining HTML tags
+    .replace(/<[/!?]?[a-z][^>]*>?/gi, '') // Strip all remaining HTML tags, with their event handlers
     .replace(/javascript:/gi, '') // Strip inline javascript: schemes
     .replace(/vbscript:/gi, '') // Strip inline vbscript: schemes
-    .replace(/on\w+\s*=/gi, '') // Strip event handlers like onclick=, onerror=
     .trim();
 }
 
@@ -122,7 +121,7 @@ export function validateEnquiryInput(input: {
 
   // 3. Contact method enum validation
   if (input.contactMethod) {
-    const validMethods = ['whatsapp', 'email', 'discord', 'telegram'];
+    const validMethods = ['whatsapp', 'email', 'phone', 'discord', 'telegram'];
     if (!validMethods.includes(input.contactMethod.toLowerCase())) {
       return { valid: false, error: 'Invalid contact method selected.' };
     }
@@ -153,10 +152,27 @@ interface LoginThrottle {
   lockedUntil: number;
 }
 
-const loginThrottle: LoginThrottle = {
-  attempts: 0,
-  lockedUntil: 0,
-};
+const LOGIN_THROTTLE_KEY = 'gamevault_admin_login_throttle';
+
+// Kept in localStorage, so refreshing the page does not clear the lockout
+function readLoginThrottle(): LoginThrottle {
+  try {
+    const saved = JSON.parse(localStorage.getItem(LOGIN_THROTTLE_KEY) || '{}');
+    return { attempts: Number(saved.attempts) || 0, lockedUntil: Number(saved.lockedUntil) || 0 };
+  } catch {
+    return { attempts: 0, lockedUntil: 0 };
+  }
+}
+
+const loginThrottle: LoginThrottle = readLoginThrottle();
+
+function saveLoginThrottle(): void {
+  try {
+    localStorage.setItem(LOGIN_THROTTLE_KEY, JSON.stringify(loginThrottle));
+  } catch {
+    // Storage is unavailable: the lockout still applies until the page is closed
+  }
+}
 
 export function checkAdminLoginThrottle(): {
   allowed: boolean;
@@ -181,15 +197,18 @@ export function recordFailedAdminLogin(): { locked: boolean; remainingLockSecond
   if (loginThrottle.attempts >= 5) {
     loginThrottle.lockedUntil = now + 60 * 1000; // 60 seconds lockout
     loginThrottle.attempts = 0;
+    saveLoginThrottle();
     return { locked: true, remainingLockSeconds: 60 };
   }
 
+  saveLoginThrottle();
   return { locked: false };
 }
 
 export function resetAdminLoginThrottle(): void {
   loginThrottle.attempts = 0;
   loginThrottle.lockedUntil = 0;
+  saveLoginThrottle();
 }
 
 /**

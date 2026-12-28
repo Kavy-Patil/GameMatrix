@@ -2,6 +2,7 @@ import React, { createContext, useContext, useState, useEffect, ReactNode, useMe
 import { Game } from '../types/game';
 import { WishlistContextType } from '../types/cart';
 import { catalogService } from '../services/catalogService';
+import { useCatalogVersion } from '../hooks/useCatalogVersion';
 import { useToast } from './ToastContext';
 
 const WishlistContext = createContext<WishlistContextType | undefined>(undefined);
@@ -11,15 +12,16 @@ const WISHLIST_STORAGE_KEY = 'gamevault_wishlist_ids';
 export const WishlistProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [wishlistIds, setWishlistIds] = useState<string[]>(() => {
     try {
-      const saved = localStorage.getItem(WISHLIST_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : ['gv-rpg-001', 'gv-act-001'];
+      const saved = JSON.parse(localStorage.getItem(WISHLIST_STORAGE_KEY) || '[]');
+      return Array.isArray(saved) ? saved.filter((id) => typeof id === 'string') : [];
     } catch {
-      return ['gv-rpg-001', 'gv-act-001'];
+      return [];
     }
   });
 
   const [isWishlistOpen, setIsWishlistOpen] = useState<boolean>(false);
   const { showToast } = useToast();
+  const catalogVersion = useCatalogVersion();
 
   useEffect(() => {
     try {
@@ -29,37 +31,29 @@ export const WishlistProvider: React.FC<{ children: ReactNode }> = ({ children }
     }
   }, [wishlistIds]);
 
-  // Dynamically hydrate full game details through catalogService
-  const wishlistGames = useMemo(() => {
-    const games: Game[] = [];
-    for (const id of wishlistIds) {
-      const game = catalogService.getGameById(id);
-      if (game) games.push(game);
-    }
-    return games;
-  }, [wishlistIds]);
+  // Look up the saved games. IDs that are no longer in the catalog are not shown or counted.
+  const wishlistGames = useMemo(
+    () => wishlistIds.map((id) => catalogService.getGameById(id)).filter((game): game is Game => Boolean(game)),
+    [wishlistIds, catalogVersion]
+  );
 
   const isWishlisted = (gameId: string) => {
     return wishlistIds.includes(gameId);
   };
 
-  const toggleWishlist = (game: Game) => {
-    setWishlistIds((prev) => {
-      const exists = prev.includes(game.id);
-      if (exists) {
-        showToast('Removed from Wishlist', `${game.title} was removed.`, 'info');
-        return prev.filter((id) => id !== game.id);
-      } else {
-        showToast('Added to Wishlist', `${game.title} was added to your wishlist.`, 'success');
-        return [...prev, game.id];
-      }
-    });
-  };
-
   const removeFromWishlist = (gameId: string) => {
     const game = catalogService.getGameById(gameId);
     setWishlistIds((prev) => prev.filter((id) => id !== gameId));
-    showToast('Removed from Wishlist', `${game?.title || 'Game'} removed from your wishlist.`, 'info');
+    showToast('Removed from Wishlist', `${game?.title || 'Game'} was removed.`, 'info');
+  };
+
+  const toggleWishlist = (game: Game) => {
+    if (isWishlisted(game.id)) {
+      removeFromWishlist(game.id);
+      return;
+    }
+    setWishlistIds((prev) => (prev.includes(game.id) ? prev : [...prev, game.id]));
+    showToast('Added to Wishlist', `${game.title} was added to your wishlist.`, 'success');
   };
 
   const clearWishlist = () => {

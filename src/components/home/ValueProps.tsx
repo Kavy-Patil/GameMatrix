@@ -1,27 +1,27 @@
 import React from 'react';
-import { Zap, ShieldCheck, Gamepad2, RefreshCw } from 'lucide-react';
+import { UserCheck, Cpu, Gamepad2, Heart } from 'lucide-react';
 
 export const ValueProps: React.FC = () => {
   const props = [
     {
-      icon: <Zap className="w-6 h-6 text-cyan-400" />,
-      title: 'Instant Digital Access',
-      description: 'Streamlined activation workflow directly mapped to your target platform launcher.',
+      icon: <UserCheck className="w-6 h-6 text-cyan-400" />,
+      title: 'Handled by a Person',
+      description: 'Every enquiry is read and answered by hand. There is no automatic checkout and nothing is charged on this site.',
     },
     {
-      icon: <ShieldCheck className="w-6 h-6 text-emerald-400" />,
-      title: 'Curated Catalog Quality',
-      description: 'Strict verification standards ensure every release is high-fidelity, tested, and authentic.',
+      icon: <Cpu className="w-6 h-6 text-emerald-400" />,
+      title: 'Can Your PC Run It?',
+      description: 'Compare your own PC with the published system requirements before you enquire. The check runs in your browser.',
     },
     {
       icon: <Gamepad2 className="w-6 h-6 text-purple-400" />,
-      title: 'Cross-Ecosystem Simplicity',
-      description: 'Find Steam, Epic Games, Rockstar, and DRM-free titles organized seamlessly in one place.',
+      title: 'Every Launcher in One Place',
+      description: 'Steam, Epic Games, EA, Ubisoft, Rockstar and Battle.net titles, together in one searchable catalog.',
     },
     {
-      icon: <RefreshCw className="w-6 h-6 text-amber-400" />,
-      title: 'Active Library Tracking',
-      description: 'Personalized local wishlist lets you save titles and organize your PC gaming backlog for enquiry.',
+      icon: <Heart className="w-6 h-6 text-amber-400" />,
+      title: 'A Wishlist Without an Account',
+      description: 'Save the games you like and come back to them later. Your list stays in your own browser.',
     },
   ];
 

@@ -1,11 +1,11 @@
 import { SystemRequirements } from '../../types/game';
 
 /**
- * Authentic, published PC system requirements for canonical titles in the GameVault catalog.
- * ZERO FABRICATION RULE: Only games with official, verified developer/publisher/Steam requirements are included here.
- * If requirements are unverified or unknown, games remain unpopulated.
- * Total populated records: 702 / 805
- * Generated: 2026-09-13T14:59:40.776Z
+ * Published PC system requirements for titles in the GameVault catalogue.
+ * ZERO FABRICATION RULE: only requirements published by Steam or the publisher are included.
+ * Titles without published requirements are left out.
+ * Total: 758 / 805
+ * Last updated: 2026-12-24
  */
 export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = {
   "grand-theft-auto-v": {
@@ -698,39 +698,43 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "assassins-creed-mirage": {
     "minimum": {
-      "os": "Windows (64-bit) 10-11",
-      "processor": "Ryzen 5 2600x or Intel equivalent",
+      "os": "Windows 10/11",
+      "processor": "INTEL Core i7-4790K (INTEL Core i5-8400 for Intel ARC with Rebar) / Ryzen 5 1600",
       "memory": "8 GB RAM",
-      "graphics": "NVIDIA GTX 1060 / AMD RX 480",
+      "graphics": "Intel Arc A380 (6 GB) / NVIDIA GeForce GTX 1060 (6 GB) / AMD Radeon RX 570 (4 GB)",
       "directX": "Version 12",
-      "storage": "20 GB available space"
+      "storage": "40 GB available space",
+      "additionalNotes": "Video Preset: Low / Target: 30 fps"
     },
     "recommended": {
-      "os": "Windows (64-bit) 10-11",
-      "processor": "Ryzen 7 3700X or Intel equivalent",
+      "os": "Windows 10/11",
+      "processor": "Intel Core i7-8700K / AMD Ryzen 5 3600",
       "memory": "16 GB RAM",
-      "graphics": "GeForce RTX 3060 / Radeon RX 6600 XT",
+      "graphics": "Intel Arc A750 (8 GB) / NVIDIA GeForce GTX 1660 Ti (6 GB) / AMD Radeon RX 5600 XT (6 GB)",
       "directX": "Version 12",
-      "storage": "20 GB available space"
+      "storage": "40 GB available space",
+      "additionalNotes": "Video Preset: High / Target: 60 fps"
     },
     "requirementsSource": "Steam"
   },
   "assassins-creed-shadows": {
     "minimum": {
-      "os": "Windows 10",
-      "processor": "Intel Core i5",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1060",
+      "os": "Windows 10/11",
+      "processor": "INTEL Core TM i7 8700K AMD RYZEN 5 3600",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GEFORCE GTX 1650 4GB / AMD RX-5500 XT 8GB / INTEL ARC TM A380 6GB (REBAR ON)\"",
       "directX": "Version 12",
-      "storage": "1 GB available space"
+      "storage": "115 GB available space",
+      "additionalNotes": "The game must be installed on a SSD."
     },
     "recommended": {
-      "os": "Windows 10",
-      "processor": "Intel Core i7",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 2060",
+      "os": "Windows 10/11",
+      "processor": "Intel Core i5 11600k/AMD Ryzen 5 5600x",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GeForce RTX 3060Ti 8GB/AMD Radeon RX 6700 XT 12GB/Intel Arc B580 12GB (REBAR ON)",
       "directX": "Version 12",
-      "storage": "1 GB available space"
+      "storage": "115 GB available space",
+      "additionalNotes": "The game must be installed on a SSD."
     },
     "requirementsSource": "Steam"
   },
@@ -790,20 +794,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "assassins-creed-ii": {
     "minimum": {
-      "os": "Windows 10 (64-bit versions only)",
-      "processor": "Intel Core i5 2400 @ 3.1 GHz, AMD FX 6350 @ 3.9 GHz",
-      "memory": "8 GB RAM",
-      "graphics": "Nvidia GeForce GTX 660, AMD Radeon R9 270X (2GB VRAM with Shader Model 5.0)",
-      "directX": "Version 11",
-      "storage": "45 GB available space"
+      "os": "Windows XP (32-64 bits) /Windows Vista(32-64 bits) *",
+      "processor": "Intel Core 2 Duo 1.8 GHZ or AMD Athlon X2 64 2.4GHZ",
+      "memory": "1.5 GB Windows XP / 2 GB Windows Vista - Windows 7",
+      "graphics": "256 MB DirectX 9.0–compliant card with Shader Model 3.0 or higher (see supported list)",
+      "directX": "DirectX 9.0",
+      "storage": "8 GB free space"
     },
     "recommended": {
-      "os": "Windows 10 (64-bit versions only)",
-      "processor": "Intel Core i5 3470 @ 3.2 GHz, AMD FX 8350 @ 4.0 GHz",
-      "memory": "8 GB RAM",
-      "graphics": "Nvidia GeForce GTX 770 (4GB) or AMD Radeon R9 280X (3GB) or better",
-      "directX": "Version 11",
-      "storage": "45 GB available space"
+      "os": "Windows XP (32-64 bits) /Windows Vista(32-64 bits) *",
+      "processor": "Intel Core 2 Duo E6700 2.6 GHz or AMD Athlon 64 X2 6000+ or better",
+      "memory": "1.5 GB Windows XP / 2 GB Windows Vista - Windows 7",
+      "graphics": "GeForce 8800 GT or ATI Radeon HD 4700 or better",
+      "directX": "DirectX 9.0",
+      "storage": "8 GB free space"
     },
     "requirementsSource": "Steam"
   },
@@ -1737,6 +1741,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "escape-from-tarkov": {
+    "minimum": {
+      "os": "Windows 10",
+      "processor": "AMD Ryzen 5 3600 or similar",
+      "memory": "16 GB RAM",
+      "graphics": "GTX 1660 or similar",
+      "directX": "Version 11",
+      "storage": "80 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 11",
+      "processor": "Intel Core i7-14700F or better",
+      "memory": "64 GB RAM",
+      "graphics": "RTX 4070 or better",
+      "directX": "Version 11",
+      "storage": "80 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
   "the-finals": {
     "minimum": {
       "os": "Windows 10 or later 64-bit (latest update)",
@@ -1773,6 +1796,63 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "call-of-duty-modern-warfare-iii": {
+    "minimum": {
+      "os": "Windows 10 64 Bit (latest update)",
+      "processor": "Intel Core i5-6600 or AMD Ryzen 5 1400",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 960 / GTX 1650 or AMD Radeon RX 470",
+      "directX": "Version 12",
+      "additionalNotes": "SSD with 102 GB available space at launch"
+    },
+    "recommended": {
+      "os": "Windows 10 64 Bit (latest update) or Windows 11 64 Bit (latest update)",
+      "processor": "Intel Core i7-6700K or AMD Ryzen 5 1600X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1080Ti / RTX 3060 or AMD Radeon RX 6600XT or Intel Arc A770",
+      "directX": "Version 12",
+      "additionalNotes": "SSD with 102 GB available space at launch"
+    },
+    "requirementsSource": "Steam"
+  },
+  "call-of-duty-black-ops-6": {
+    "minimum": {
+      "os": "Windows 10 64 Bit (latest update)",
+      "processor": "AMD Ryzen 5 1400 or Intel Core i5-6600",
+      "memory": "8 GB RAM",
+      "graphics": "AMD Radeon RX 470, NVIDIA GeForce GTX 960 or Intel Arc A580",
+      "directX": "Version 12",
+      "additionalNotes": "SSD with 128 GB available space at launch"
+    },
+    "recommended": {
+      "os": "Windows 10 64 Bit (latest update) or Windows 11 64 Bit (latest update)",
+      "processor": "AMD Ryzen 5 1600X or Intel Core i7-6700K",
+      "memory": "12 GB RAM",
+      "graphics": "AMD Radeon RX 6600XT or NVIDIA GeForce GTX 1080Ti / RTX 3060",
+      "directX": "Version 12",
+      "additionalNotes": "SSD with 128 GB available space at launch"
+    },
+    "requirementsSource": "Steam"
+  },
+  "call-of-duty-black-ops-7": {
+    "minimum": {
+      "os": "Windows 10 64 Bit (latest update)",
+      "processor": "AMD Ryzen 5 1400 or Intel Core i5-6600",
+      "memory": "8 GB RAM",
+      "graphics": "AMD Radeon RX 470, NVIDIA GeForce GTX 970 / 1060 or Intel Arc A580",
+      "directX": "Version 12",
+      "additionalNotes": "SSD with 161 GB available space at launch"
+    },
+    "recommended": {
+      "os": "Windows 11 64 Bit (latest update)",
+      "processor": "AMD Ryzen 5 1600X or Intel Core i7-6700K",
+      "memory": "12 GB RAM",
+      "graphics": "AMD Radeon RX 6600XT, NVIDIA GeForce RTX 3060 or Intel Arc B580",
+      "directX": "Version 12",
+      "additionalNotes": "SSD with 161 GB available space at launch"
+    },
+    "requirementsSource": "Steam"
+  },
   "call-of-duty-warzone": {
     "minimum": {
       "os": "Windows 10 64 Bit (latest update)",
@@ -1787,6 +1867,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "processor": "Intel Core i5-6600K / Core i7-4770 or AMD Ryzen 5 1400",
       "memory": "12 GB RAM",
       "graphics": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580 - DirectX 12.0 compatible system",
+      "directX": "Version 12",
+      "storage": "125 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "call-of-duty-modern-warfare-ii": {
+    "minimum": {
+      "os": "Windows 10 64 Bit (latest update)",
+      "processor": "Intel Core i3-6100 / Core i5-2500K or AMD Ryzen 3 1200",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 960 or AMD Radeon RX 470 - DirectX 12.0 compatible system",
+      "directX": "Version 12",
+      "storage": "125 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 64 Bit (latest update) or Windows 11 64 Bit (latest update)",
+      "processor": "Intel Core i5-6600K / Core i7-4770 or AMD Ryzen 5 1400",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580 - DirectX 12.0 compatible system or Intel Arc A770",
       "directX": "Version 12",
       "storage": "125 GB available space"
     },
@@ -2868,20 +2967,62 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "days-gone": {
     "minimum": {
-      "os": "Windows 10",
-      "processor": "Intel i5-4460 | AMD Ryzen 3 1200",
+      "os": "Windows 10 64-bits",
+      "processor": "Intel Core i5-2500K@3.3GHz or AMD FX 6300@3.5GHz",
       "memory": "8 GB RAM",
-      "graphics": "NVIDIA GTX 770 | AMD Radeon RX 570",
+      "graphics": "Nvidia GeForce GTX 780 (3 GB) or AMD Radeon R9 290 (4 GB)",
       "directX": "Version 11",
-      "storage": "150 GB available space"
+      "storage": "70 GB available space",
+      "additionalNotes": "Though not required, SSD for storage and 16 GB of memory is recommended"
+    },
+    "recommended": {
+      "os": "Windows 10 64-bits",
+      "processor": "Intel Core i7-4770K@3.5GHz or Ryzen 5 1500X@3.5GHz",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GeForce GTX 1060 (6 GB) or AMD Radeon RX 580 (8 GB)",
+      "directX": "Version 11",
+      "storage": "70 GB available space",
+      "additionalNotes": "Though not required, SSD for storage is recommended"
+    },
+    "requirementsSource": "Steam"
+  },
+  "death-stranding": {
+    "minimum": {
+      "os": "Windows 10",
+      "processor": "Intel Core i5-3470 or AMD Ryzen 3 1200",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1050 4 GB or AMD Radeon RX 560 4 GB",
+      "directX": "Version 12",
+      "storage": "80 GB available space",
+      "additionalNotes": "AVX instruction set required"
     },
     "recommended": {
       "os": "Windows 10",
-      "processor": "Intel i5-8400 | AMD Ryzen 5 1500X",
+      "processor": "Intel Core i7-3770 or AMD Ryzen 5 1600",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1060 6 GB or AMD Radeon RX 590",
+      "directX": "Version 12",
+      "storage": "80 GB available space",
+      "additionalNotes": "AVX instruction set required"
+    },
+    "requirementsSource": "Steam"
+  },
+  "death-stranding-2-on-the-beach": {
+    "minimum": {
+      "os": "Windows 10/11 Version 1909 or newer",
+      "processor": "Intel Core i3-10100, AMD Ryzen 3 3100",
       "memory": "16 GB RAM",
-      "graphics": "NVIDIA GTX 970 | AMD Radeon RX 590",
-      "directX": "Version 11",
-      "storage": "150 GB available space"
+      "graphics": "NVIDIA GeForce GTX 1660, AMD Radeon RX 5500 XT 8GB",
+      "storage": "150 GB available space",
+      "additionalNotes": "SSD Required"
+    },
+    "recommended": {
+      "os": "Windows 10/11 Version 1909 or newer",
+      "processor": "Intel Core i7-11700, AMD Ryzen 7 5700X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce RTX 3070, AMD Radeon RX 6800",
+      "storage": "150 GB available space",
+      "additionalNotes": "SSD Required"
     },
     "requirementsSource": "Steam"
   },
@@ -3019,20 +3160,22 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "dead-island": {
     "minimum": {
-      "os": "Windows 10",
-      "processor": "AMD FX-9590 / Intel Core i7-7700HQ",
-      "memory": "10 GB RAM",
-      "graphics": "Radeon R9 390X (8192 VRAM) / GeForce GTX 1060 (6144 VRAM)",
-      "directX": "Version 12",
-      "storage": "70 GB GB available space"
+      "os": "Windows 7 64-bit / Windows 8 64-bit / Windows 8.1 64-bit / Windows 10 64-bit",
+      "processor": "Intel Core i5-2500 @3.3 GHz / AMD FX-8320 @3.5 GHz",
+      "memory": "4 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 560 Ti / AMD Radeon HD 6870 (1GB VRAM)",
+      "directX": "Version 11",
+      "storage": "10 GB available space",
+      "additionalNotes": "Laptop versions of graphics cards may work but are NOT officially supported. Windows-compatible keyboards, mouse, optional controller (Xbox 360 Controller for Windows recommended)"
     },
     "recommended": {
-      "os": "Windows 10",
-      "processor": "Ryzen 5 5600X / Intel Core i9-9900k",
-      "memory": "10 GB RAM",
-      "graphics": "Radeon RX 6800 XT (16384 VRAM) / GeForce RTX 2070 Super (8192 MB)",
-      "directX": "Version 12",
-      "storage": "70 GB GB available space"
+      "os": "Windows 7 64-bit / Windows 8 64-bit / Windows 8.1 64-bit / Windows 10 64-bit",
+      "processor": "Intel Core i5-4670K @3.4 GHz / AMD FX-8350 @4.0 GHz",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 780 / AMD Radeon R9 290 (2GB VRAM)",
+      "directX": "Version 11",
+      "storage": "10 GB available space",
+      "additionalNotes": "Laptop versions of graphics cards may work but are NOT officially supported. Windows-compatible keyboards, mouse, optional controller (Xbox 360 Controller for Windows recommended)"
     },
     "requirementsSource": "Steam"
   },
@@ -3285,6 +3428,17 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "the-elder-scrolls-iv-oblivion": {
+    "minimum": {
+      "os": "Windows XP, Windows 2000, Windows XP 64-Bit",
+      "processor": "2 Ghz Intel Pentium 4 or equivalent",
+      "memory": "512 MB",
+      "graphics": "128 MB Direct3D compatible video card and DirectX 9.0 compatible driver",
+      "directX": "DirectX 9.0c",
+      "storage": "4.6 GB"
+    },
+    "requirementsSource": "Steam"
+  },
   "the-elder-scrolls-online": {
     "minimum": {
       "os": "Windows 10 64-bit",
@@ -3531,6 +3685,61 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "directX": "Version 12",
       "storage": "98 GB available space",
       "additionalNotes": "1080p High @ 60 FPS w/o FSR, requires a CPU which supports the AVX and SSE4.2 instruction set. Microsoft no longer supports Windows 10 or older versions."
+    },
+    "requirementsSource": "Steam"
+  },
+  "yakuza-0": {
+    "minimum": {
+      "os": "Windows 7 64Bit",
+      "processor": "Intel Core i5-3470 | AMD FX-6300",
+      "memory": "4 GB RAM",
+      "graphics": "Nvidia GeForce GTX 560 | AMD Radeon HD 6870",
+      "additionalNotes": "GPU with a gpumark of : 2600 to 3100, CPU with a cpumark of 4500 to 6300. Microsoft no longer supports Windows 10 or older versions."
+    },
+    "recommended": {
+      "os": "Windows 10 64bit",
+      "processor": "Intel Core i7-6700, 3.4 GHz / AMD Ryzen 7 1700, 3.7 GHz",
+      "memory": "16 GB RAM",
+      "graphics": "GeForce GTX 1070, 8 GB / Radeon RX Vega 56, 8GB",
+      "additionalNotes": "Pre-set Graphics Setting: High - Target FPS: 60FPS @1080p. Microsoft no longer supports Windows 10 or older versions."
+    },
+    "requirementsSource": "Steam"
+  },
+  "yakuza-kiwami": {
+    "minimum": {
+      "os": "Windows 7 64Bit",
+      "processor": "Intel Core i5-3470 | AMD FX-6300",
+      "memory": "4 GB RAM",
+      "graphics": "Nvidia GeForce GTX 560 | AMD Radeon HD 6870",
+      "additionalNotes": "PU with a gpumark of : 2600 to 3100, CPU with a cpumark of 4500 to 6300. Microsoft no longer supports Windows 10 or older versions"
+    },
+    "recommended": {
+      "os": "Windows 10 64bit",
+      "processor": "Intel Core i7-6700, 3.4 GHz / AMD Ryzen 7 1700, 3.7 GHz",
+      "memory": "16 GB RAM",
+      "graphics": "GeForce GTX 1070, 8 GB / Radeon RX Vega 56, 8GB",
+      "additionalNotes": "Pre-set Graphics Setting: High - Target FPS: 60FPS @1080p. Microsoft no longer supports Windows 10 or older versions"
+    },
+    "requirementsSource": "Steam"
+  },
+  "yakuza-kiwami-2": {
+    "minimum": {
+      "os": "Windows 7 (64-Bit Required)",
+      "processor": "Intel Core i5-3470, 3.2 GHz / AMD Ryzen 3 1200, 3.1 GHz",
+      "memory": "4 GB RAM",
+      "graphics": "GeForce GTX 660, 2 GB / Radeon HD 7870, 2 GB",
+      "directX": "Version 11",
+      "storage": "42 GB available space",
+      "additionalNotes": "Pre-set Graphics Setting: Low, Target FPS: 30FPS (1080p at 75% render scale) Microsoft no longer supports Windows 10 or older versions."
+    },
+    "recommended": {
+      "os": "Windows 10 (64-Bit Required)",
+      "processor": "Intel Core i7-6700, 3.4 GHz / AMD Ryzen 7 1700, 3.7 GHz",
+      "memory": "16 GB RAM",
+      "graphics": "GeForce GTX 1070, 8 GB / Radeon RX Vega 56, 8GB",
+      "directX": "Version 11",
+      "storage": "42 GB available space",
+      "additionalNotes": "Pre-set Graphics Setting: High, Target FPS: 60FPS @1080p. Microsoft no longer supports Windows 10 or older versions."
     },
     "requirementsSource": "Steam"
   },
@@ -3798,6 +4007,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "NVIDIA GeForce GTX 1060 VRAM 6GB or over AMD Radeon R9 380X VRAM 4GB or over",
       "directX": "Version 11",
       "storage": "80 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "nioh-2-the-complete-edition": {
+    "minimum": {
+      "os": "Windows 10 64bit",
+      "processor": "Intel Core i5 4460 or over",
+      "memory": "6 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 970 or over, VRAM 4GB or over",
+      "directX": "Version 11",
+      "storage": "85 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 64bit",
+      "processor": "Intel Core i7 6700K or over",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1660 SUPER or over, VRAM 6GB or over",
+      "directX": "Version 11",
+      "storage": "85 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -4561,6 +4789,44 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "hitman": {
     "minimum": {
+      "os": "OS 64-bit Windows 7",
+      "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 660 / Radeon HD 7870",
+      "directX": "Version 11",
+      "storage": "50 GB available space"
+    },
+    "recommended": {
+      "os": "OS 64-bit Windows 7 / 64-bit Windows 8 (8.1) or Windows 10",
+      "processor": "Intel CPU Core i7 3770 3,4 GHz / AMD CPU AMD FX-8350 4 GHz",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GPU GeForce GTX 770 / AMD GPU Radeon R9 290",
+      "directX": "Version 11",
+      "storage": "50 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "hitman-2": {
+    "minimum": {
+      "os": "OS 64-bit Windows 7",
+      "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 660 / Radeon HD 7870",
+      "directX": "Version 11",
+      "storage": "60 GB available space"
+    },
+    "recommended": {
+      "os": "OS 64-bit Windows 10",
+      "processor": "Intel CPU Core i7 4790 4 GHz",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GPU GeForce GTX 1070 / AMD GPU Radeon RX Vega 56 8GB",
+      "directX": "Version 11",
+      "storage": "60 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "hitman-3": {
+    "minimum": {
       "os": "OS 64-bit Windows 10",
       "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940",
       "memory": "8 GB RAM",
@@ -4575,19 +4841,6 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "Nvidia GPU GeForce GTX 1070 / AMD GPU Radeon RX Vega 56 8GB",
       "directX": "Version 12",
       "storage": "60 GB available space"
-    },
-    "requirementsSource": "Steam"
-  },
-  "hitman-3": {
-    "minimum": {
-      "os": "OS 64-bit Windows 7",
-      "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940",
-      "graphics": "NVIDIA GeForce GTX 660 / Radeon HD 7870"
-    },
-    "recommended": {
-      "os": "OS 64-bit Windows 10",
-      "processor": "Intel CPU Core i7 4790 4 GHz",
-      "graphics": "Nvidia GPU GeForce GTX 1070 / AMD GPU Radeon RX Vega 56 8GB"
     },
     "requirementsSource": "Steam"
   },
@@ -4727,6 +4980,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "NVIDIA GeForce GTX 760 (DirectX 11 graphics card required)",
       "directX": "Version 11",
       "storage": "4 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "metal-gear-solid-delta-snake-eater": {
+    "minimum": {
+      "os": "Windows 10, Windows 11 (64-bit OS required)",
+      "processor": "Intel i5-8600 or AMD Ryzen 5 3600",
+      "memory": "16 GB RAM",
+      "graphics": "RTX 2060 Super (8GB)",
+      "directX": "Version 12",
+      "storage": "118 GB available space",
+      "additionalNotes": "SSD Recommend"
+    },
+    "recommended": {
+      "os": "Windows 10, Windows 11 (64-bit OS required)",
+      "processor": "Intel i7-8700K or AMD Ryzen 5 3600",
+      "memory": "16 GB RAM",
+      "graphics": "RTX 3080",
+      "directX": "Version 12",
+      "storage": "118 GB available space",
+      "additionalNotes": "SSD Recommend"
     },
     "requirementsSource": "Steam"
   },
@@ -4886,6 +5160,23 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "wolfenstein-the-new-colossus": {
+    "minimum": {
+      "os": "Win7, 8.1, or 10 (64-Bit versions)",
+      "processor": "AMD FX-8350/Ryzen 5 1400 or Intel Core i5-3570/i7-3770",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GTX 770 4GB/AMD Radeon R9 290 4GB or better",
+      "storage": "55 GB available space"
+    },
+    "recommended": {
+      "os": "Win7, 8.1, or 10 64-Bit",
+      "processor": "AMD FX-9370/Ryzen 5 1600X or Intel Core i7-4770",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GTX 1060 6GB/AMD Radeon RX 470 4GB or better",
+      "storage": "55 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
   "wolfenstein-youngblood": {
     "minimum": {
       "os": "Win7, 8.1, or 10 (64-Bit versions)",
@@ -5013,20 +5304,11 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "borderlands": {
     "minimum": {
-      "os": "Windows 10 / Windows 11",
-      "processor": "Intel Core i7-9700 / AMD Ryzen 7 2700X",
-      "memory": "16 GB RAM",
-      "graphics": "NVIDIA GeForce RTX 2070 / AMD Radeon RX 5700 XT / Intel Arc A580",
-      "storage": "100 GB available space",
-      "additionalNotes": "Requires a 64-bit processor and operating system. Requires 8 CPU Cores for processor. Requires 8 GB VRAM for graphics. SSD storage required"
-    },
-    "recommended": {
-      "os": "Windows 10 / Windows 11",
-      "processor": "Intel Core i7-12700 / AMD Ryzen 7 5800X",
-      "memory": "32 GB RAM",
-      "graphics": "NVIDIA GeForce RTX 3080 / AMD Radeon RX 6800 XT / Intel Arc B580",
-      "storage": "100 GB available space",
-      "additionalNotes": "Requires a 64-bit processor and operating system. SSD storage required"
+      "os": "Windows XP/Vista",
+      "processor": "2.4 Ghz or equivalent processor with SSE2 support",
+      "memory": "1GB System RAM (2GB recommended with Vista)",
+      "graphics": "256mb video ram or better (GeForce 7 series or higher/Radeon HD3000 series or higher)",
+      "storage": "8 GB or more free space"
     },
     "requirementsSource": "Steam"
   },
@@ -5115,22 +5397,18 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "the-outer-worlds": {
     "minimum": {
-      "os": "Windows 10/11 with updates",
-      "processor": "AMD Ryzen 5 2600 / Intel i5-8400",
-      "memory": "16 GB RAM",
-      "graphics": "AMD RX 5700 / Nvidia GTX 1070 / Intel Arc A580",
-      "directX": "Version 12",
-      "storage": "110 GB available space",
-      "additionalNotes": "SSD required. Performance scales with higher-end systems."
+      "os": "Windows 7 (SP1) 64bit",
+      "processor": "Intel Core i3-3225 or AMD Phenom II X6 1100T",
+      "memory": "4 GB RAM",
+      "graphics": "Nvidia GTX 650 Ti or AMD HD 7850",
+      "storage": "40 GB available space"
     },
     "recommended": {
-      "os": "Windows 10/11 with updates",
-      "processor": "AMD Ryzen 5 5600X / Intel Core i7-10700K",
-      "memory": "16 GB RAM",
-      "graphics": "AMD Radeon RX 6800 XT / Nvidia RTX 3080",
-      "directX": "Version 12",
-      "storage": "110 GB available space",
-      "additionalNotes": "SSD required. Performance scales with higher-end systems."
+      "os": "Windows 10 64bit",
+      "processor": "Intel Core i7-7700K or Ryzen 5 1600",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1060 6GB or Radeon RX 470",
+      "storage": "40 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -5306,6 +5584,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "resident-evil-1": {
+    "minimum": {
+      "os": "Windows10",
+      "processor": "Intel Core 2 Duo 2.4 GHz, AMD Athlon X2 2.8 GHz, or better",
+      "memory": "2 GB RAM",
+      "graphics": "NVIDIA GeForce GTX260, ATI Radeon HD 6790, or better Monitor Resolution: 1024×768 or higher",
+      "directX": "Version 9.0c",
+      "storage": "20 GB available space",
+      "additionalNotes": "Controller: Supports Keyboard +Mouse. Genuine Xbox 360 PC compatible controller or comparable XInput-based gamepad recommended. Note: Some high end integrated graphics chips and modern gaming laptops with a discrete GPU may work but have not been tested, nor are they officially supported by Capcom."
+    },
+    "recommended": {
+      "os": "Windows10 / Windows11",
+      "processor": "Intel Core 2 Quad 2.7 GHz, AMD Phenom II X4 3.0 GHz or better / 11th Gen Intel(R) Core(TM) i9-11900 @ 2.50GHz (16 CPUs), ~2.5GHz,AMD Ryzen 7 2700X Eight-Core Processor (16 CPUs), ~3.7GHz",
+      "memory": "4 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 560, ATI Radeon HD 6950, or better Monitor Resolution: 1280×720 or higher / NVIDIA GeForce RTX 2080 SUPER,AMD Radeon RX 6800",
+      "directX": "Version 12",
+      "storage": "20 GB available space",
+      "additionalNotes": "Controller: Supports Keyboard +Mouse. Genuine Xbox 360 PC compatible controller or comparable XInput-based gamepad recommended. Note: Some high end integrated graphics chips and modern gaming laptops with a discrete GPU may work but have not been tested, nor are they officially supported by Capcom."
+    },
+    "requirementsSource": "Steam"
+  },
   "resident-evil-resistance": {
     "minimum": {
       "os": "WINDOWS 7, 8.1, 10 (64-BIT Required)",
@@ -5317,13 +5616,49 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "additionalNotes": "Anticipated performance at these specifications is 1080p/30FPS for Resident Evil 3 and 720p/30FPS for Resident Evil Resistance. If you don't have enough graphics memory to run the game at your selected texture quality, you must go to Options > Graphics and lower the texture quality or shadow quality, or decrease the resolution. An internet connection is required for product activation. In addition, an internet connection is required at all times when playing Resident Evil Resistance. (Network connectivity uses Steam developed by Valve Corporation.)"
     },
     "recommended": {
-      "os": "WINDOWS 10 (64-BIT Required)",
-      "processor": "Intel Core i7-3770 or AMD FX-9590 or better",
+      "os": "WINDOWS 10 (64-BIT Required) / Windows 11",
+      "processor": "Intel Core i7-3770 or AMD FX-9590 or better / Intel(R) Core(TM) i7-9700, AMD Ryzen 7 7800X3D or higher",
       "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 480 with 3GB VRAM",
+      "graphics": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 480 with 3GB VRAM / NVIDIA GeForce RTX 2070 SUPER, MD Radeon RX 7900 XT or higher",
       "directX": "Version 12",
       "storage": "45 GB available space",
-      "additionalNotes": "Anticipated performance at these specifications is 1080p/60FPS. An internet connection is required for product activation. In addition, an internet connection is required at all times when playing Resident Evil Resistance. (Network connectivity uses Steam developed by Valve Corporation.)"
+      "additionalNotes": "Anticipated performance at these specifications is 1080p/60FPS. An internet connection is required for product activation. In addition, an internet connection is required at all times when playing Resident Evil Resistance. (Network connectivity uses Steam developed by Valve Corporation.) *For Windows 11, we have confirmed the specified equipment/combinations, and these are some of the examples."
+    },
+    "requirementsSource": "Steam"
+  },
+  "resident-evil-re-verse": {
+    "minimum": {
+      "os": "Windows 10 (64 bit)",
+      "processor": "AMD Ryzen 3 1200 ／ Intel Core i5-7500",
+      "memory": "8 GB RAM",
+      "graphics": "AMD Radeon RX 560 with 4GB VRAM ／ NVIDIA GeForce GTX 1050 Ti with 4GB VRAM",
+      "directX": "Version 12"
+    },
+    "recommended": {
+      "os": "Windows 10 (64 bit)",
+      "processor": "AMD Ryzen 5 3600 ／ Intel Core i7 8700",
+      "memory": "16 GB RAM",
+      "graphics": "AMD Radeon RX 5700 ／ NVIDIA GeForce GTX 1070",
+      "directX": "Version 12"
+    },
+    "requirementsSource": "Steam"
+  },
+  "resident-evil-4-chainsaw-demo": {
+    "minimum": {
+      "os": "Windows 10 (64 bit)",
+      "processor": "AMD Ryzen 3 1200 ／ Intel Core i5-7500",
+      "memory": "8 GB RAM",
+      "graphics": "AMD Radeon RX 560 with 4GB VRAM ／ NVIDIA GeForce GTX 1050 Ti with 4GB VRAM",
+      "directX": "Version 12",
+      "additionalNotes": "Estimated performance (when set to Prioritize Performance): 1080p/45fps. ・Framerate might drop in graphics-intensive scenes. ・AMD Radeon RX 6700 XT or NVIDIA GeForce RTX 2060 required to support ray tracing."
+    },
+    "recommended": {
+      "os": "Windows 10 (64 bit)/Windows 11 (64 bit)",
+      "processor": "AMD Ryzen 5 3600 ／ Intel Core i7 8700",
+      "memory": "16 GB RAM",
+      "graphics": "AMD Radeon RX 5700 ／ NVIDIA GeForce GTX 1070",
+      "directX": "Version 12",
+      "additionalNotes": "Estimated performance: 1080p/60fps ・Framerate might drop in graphics-intensive scenes. ・AMD Radeon RX 6700 XT or NVIDIA GeForce RTX 2070 required to support ray tracing."
     },
     "requirementsSource": "Steam"
   },
@@ -5749,6 +6084,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "tomb-raider": {
+    "minimum": {
+      "os": "Windows XP Service Pack 3, Windows Vista,7,8 (32bit/64bit)",
+      "processor": "Dual core CPU: AMD Athlon64 X2 2.1 Ghz (4050+), Intel Core2 Duo 1.86 Ghz (E6300)",
+      "memory": "1GB Memory (2GB on Vista)",
+      "graphics": "DirectX 9 graphics card with 512Mb Video RAM: AMD Radeon HD 2600 XT, nVidia 8600",
+      "directX": "9.0c",
+      "storage": "12 GB HD space"
+    },
+    "recommended": {
+      "os": "Windows Vista, Windows 7 or Windows 8",
+      "processor": "Quad core CPU: AMD Phenom II X4 955, Intel Core i5-750",
+      "memory": "4 GB RAM",
+      "graphics": "DirectX 11 graphics card with 1GB Video RAM: AMD Radeon HD 5870, nVidia GTX 480",
+      "directX": "11",
+      "storage": "12 GB HD space"
+    },
+    "requirementsSource": "Steam"
+  },
   "rise-of-the-tomb-raider": {
     "minimum": {
       "os": "Windows 7 64bit",
@@ -5877,6 +6231,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "32 MB DirectX 9.0c compliant (128 MB recommended) (see supported list*)",
       "directX": "DirectX 9.0c",
       "storage": "1.5 GB"
+    },
+    "requirementsSource": "Steam"
+  },
+  "ninja-gaiden-master-collection": {
+    "minimum": {
+      "os": "Windows 10, 64bit",
+      "processor": "Intel Core i3 4130 or over",
+      "memory": "4 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 970 VRAM 4GB or over, AMD R7 370 VRAM 4GB or over",
+      "directX": "Version 11",
+      "storage": "20 GB available space",
+      "additionalNotes": "Resolution & Frame rate: 1920 x 1080, 60fps This game does not support playing by using a Direct input device."
+    },
+    "recommended": {
+      "os": "Windows 10, 64bit",
+      "processor": "Intel Core i5 4460 or over, AMD Ryzen5 1400 or over",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060 VRAM 6GB or over, AMD RX 580 VRAM 8GB or over",
+      "directX": "Version 11",
+      "storage": "20 GB available space",
+      "additionalNotes": "Resolution & Frame rate: 3840 x 2160, 60fps This game does not support playing by using a Direct input device."
     },
     "requirementsSource": "Steam"
   },
@@ -6111,9 +6486,41 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "senuas-saga-hellblade-ii": {
+    "minimum": {
+      "os": "Windows 10/11 64 Bit",
+      "processor": "Intel i5-8400 | AMD Ryzen 5 2600",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GTX 1070 | AMD RX 5700 | Intel Arc A580",
+      "storage": "70 GB available space",
+      "additionalNotes": "SSD Required"
+    },
+    "recommended": {
+      "os": "Windows 10/11 64 Bit",
+      "processor": "Intel i7-10700K | AMD Ryzen 5 5600X",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia RTX 3080 | AMD RX 6800 XT | Intel Arc A770",
+      "storage": "70 GB available space",
+      "additionalNotes": "SSD Required"
+    },
+    "requirementsSource": "Steam"
+  },
   "f1-23": {
     "minimum": {
-      "os": "Windows 7+"
+      "os": "Windows 10 64-bit (Version 21H1 or higher)",
+      "processor": "Intel Core i3-2130 or AMD FX 4300 | For VR: Intel Core i5-9600k or AMD Ryzen 5 2600X",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 1050 Ti or AMD RX 470 | For Ray Tracing: GeForce RTX 2060 or Radeon RX 6700 XT | For VR: NVIDIA GTX 1660 Ti or AMD RX 590 | Driver NVIDIA 522.25 or AMD 23.2.1",
+      "directX": "Version 12",
+      "storage": "80 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 64-bit (Version 21H1 or higher)",
+      "processor": "Intel Core i5 9600K or AMD Ryzen 5 2600X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GTX 1660 Ti or AMD RX 590 | For Ray Tracing: GeForce RTX 3070 or Radeon RX 6800 | For VR: NVIDIA RTX 2070 or AMD RX 6700 XT | Driver NVIDIA 528.49 or AMD 23.2.1",
+      "directX": "Version 12",
+      "storage": "80 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -6135,6 +6542,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "directX": "Version 12",
       "storage": "100 GB available space",
       "additionalNotes": "GPU must support D3D_SHADER_MODEL_6_6."
+    },
+    "requirementsSource": "Steam"
+  },
+  "f1-25": {
+    "minimum": {
+      "os": "Windows 10 64-bit Version 21H1 or newer",
+      "processor": "Intel Core i5-6400 | Core i5-9600k (VR) or AMD Ryzen 3 1200 | Ryzen 5 2600X (VR)",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 1060 (6GB) | GTX 1660Ti (VR) | RTX 2060 (RT) // AMD RX 570 (8GB) | RX 590 (VR) | 6700XT (RT) // Intel Arc A380 (VR/RT)",
+      "directX": "Version 12",
+      "storage": "100 GB available space",
+      "additionalNotes": "CPU: AVX2, 4 cores @ 2.2Ghz or greater // GPU: Shader Model 6.6 or newer // Network: 1Mbps up with < 60ms ping"
+    },
+    "recommended": {
+      "os": "Windows 10 64-bit Version 21H1 or newer",
+      "processor": "Intel Core i5-9600k or AMD Ryzen 5 2600X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA RTX 2070 (+VR) | RTX 3070 (RT) // AMD RX 6600XT | RX 6700XT (VR) | RX 6800 (RT) // Intel Arc A580 (VR/RT)",
+      "directX": "Version 12",
+      "storage": "100 GB available space",
+      "additionalNotes": "CPU: AVX2, 4 cores @ 2.2Ghz or greater // GPU: Shader Model 6.6 or newer // Network: 3Mbps up with < 30ms ping"
     },
     "requirementsSource": "Steam"
   },
@@ -6161,9 +6589,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "wrc-generations": {
     "minimum": {
-      "os": "TBD",
-      "processor": "TBD",
-      "graphics": "TBD"
+      "os": "Windows 10",
+      "processor": "Intel Core i5-2300 or AMD FX-6300",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GT 1030, 2 GB or AMD Radeon R7 360, 2 GB",
+      "directX": "Version 12",
+      "storage": "47 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10",
+      "processor": "Intel Core i7-4790K or AMD Ryzen 5 2600",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1660 Ti, 6 GB or AMD Radeon RX Vega 64, 8 GB",
+      "directX": "Version 12",
+      "storage": "47 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -6181,6 +6620,42 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "memory": "6 GB RAM",
       "graphics": "NVIDIA GeForce GTX 1070, 8 GB or AMD Radeon RX Vega 56, 8 GB",
       "directX": "Version 12"
+    },
+    "requirementsSource": "Steam"
+  },
+  "motogp-24": {
+    "minimum": {
+      "os": "Windows 10 x64",
+      "processor": "Intel Core i5-4590 (4 * 3300) | AMD FX-8350 (4 * 4000) or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 960 (4096 MB) | Radeon R9 285 (2048 MB)",
+      "storage": "24 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 x64",
+      "processor": "Intel Core i3-10100 (4 * 3600) | AMD Ryzen 5 1500X (4 * 3500) or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce RTX 2070 (8192 MB) | Radeon RX 5700 (8192 MB)",
+      "storage": "24 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "motogp-25": {
+    "minimum": {
+      "os": "Windows 10 x64",
+      "processor": "Intel Core i5-9600K (6 * 3700) | AMD Ryzen 5 1600 (6 * 3200) or equivalent",
+      "memory": "12 GB RAM",
+      "graphics": "GeForce GTX 970 (4096 MB) | Radeon RX 580 (8192 MB)",
+      "directX": "Version 11",
+      "storage": "24 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 x64",
+      "processor": "Intel Core i9-9900k (8 * 3600) | AMD Ryzen 7 2700X (8 * 3700) or equivalent",
+      "memory": "16 GB RAM",
+      "graphics": "GeForce RTX 2080 (8192 MB) | Radeon RX 5700 (8192 MB)",
+      "directX": "Version 11",
+      "storage": "24 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -6225,17 +6700,19 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   "the-crew": {
     "minimum": {
       "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
-      "processor": "Intel Core i5-2400s @ 2.5 GHz or AMD FX-6100 @ 3.3 GHz or equivalent",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 660 or AMD HD 7870 (2GB VRAM with Shader Model 5.0 or better)",
-      "additionalNotes": "Game contains BattlEye anti-cheat technology and VMProtect anti-piracy technology."
+      "processor": "Intel Core2Quad Q9300 @ 2.5 GHz or better AMD Phenom II X4 945 @ 3 GHz or better",
+      "memory": "4 GB RAM",
+      "graphics": "nVidia GeForce GTX 460 or AMD Radeon HD5870 (1024MB VRAM with Shader Model 5.0 or higher)",
+      "storage": "30 GB available space",
+      "additionalNotes": "Keyboard required, XBOX 360 controller optional (or compatible controller). Game contains VMProtect anti-piracy technology."
     },
     "recommended": {
       "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
-      "processor": "Intel Core i5-4690k @ 3.5 GHz or AMD Ryzen 5 1600 @ 3.2 GHz or equivalent",
+      "processor": "Intel Core2Quad Q9300 @ 2.5 GHz or better AMD Phenom II X4 945 @ 3 GHz or better",
       "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1060 (6GB) or GTX 970 (4GB) or AMD RX 470 (8GB) or better",
-      "additionalNotes": "Game contains BattlEye anti-cheat technology and VMProtect anti-piracy technology."
+      "graphics": "NVIDIA GeForce GTX580 or AMD Radeon HD6950 (1024MB VRAM with Shader Model 5.0 or higher)",
+      "storage": "30 GB available space",
+      "additionalNotes": "Peripherals Supported: Windows-compatible keyboard, mouse, racing wheel, headset, optional controller (Xbox One Controller or Xbox 360 Controller for Windows recommended) Multiplayer: 1024 kbps or faster broadband connection *Supported Video Cards at Time of Release: AMD Radeon HD 4870 / 5000 / 6000 / 7000 / R7 / R9 series, NVIDIA GeForce GTX 260 / 400 / 500 / 600 / 700 / TITAN series. Game contains VMProtect anti-piracy technology."
     },
     "requirementsSource": "Steam"
   },
@@ -6372,6 +6849,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "ea-sports-fc-24": {
+    "minimum": {
+      "os": "Windows 10 - 64-Bit (Latest Update)",
+      "processor": "Intel Core i5-6600K @ 3.50GHz or AMD Ryzen 5 1600 @ 3.2 GHZ",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1050 Ti 4GB or AMD Radeon RX 570 4GB",
+      "directX": "Version 12",
+      "storage": "100 GB available space",
+      "additionalNotes": "DirectX: 12 Compatible video card or equivalent (feature level 12_0)"
+    },
+    "recommended": {
+      "os": "Windows 10 - 64-Bit (Latest Update)",
+      "processor": "Intel Core i7-6700 @ 3.40GHz or AMD Ryzen 7 2700X @ 3.7 GHZ",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1660 or AMD RX 5600 XT",
+      "directX": "Version 12",
+      "storage": "100 GB available space",
+      "additionalNotes": "DirectX: 12 Compatible video card or equivalent (feature level 12_0)"
+    },
+    "requirementsSource": "Steam"
+  },
   "ea-sports-fc-25": {
     "minimum": {
       "os": "Windows 10 - 64-Bit (Latest Update)",
@@ -6386,6 +6884,44 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "processor": "AMD Ryzen 7 2700X or Intel Core i7 6700",
       "memory": "12 GB RAM",
       "graphics": "AMD RX 5600 XT or Nvidia GTX 1660",
+      "directX": "Version 12",
+      "storage": "100 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "ea-sports-fc-26": {
+    "minimum": {
+      "os": "Windows 10/11 - 64-Bit (Latest Update).",
+      "processor": "AMD Ryzen 5 1600 or Intel Core i5 6600k",
+      "memory": "8 GB RAM",
+      "graphics": "AMD RX 570 or Nvidia GTX 1050 Ti",
+      "directX": "Version 12",
+      "storage": "100 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10/11 - 64-Bit (Latest Update).",
+      "processor": "AMD Ryzen 7 2700X or Intel Core i7 6700",
+      "memory": "12 GB RAM",
+      "graphics": "AMD RX 5600 XT or Nvidia GTX 1660",
+      "directX": "Version 12",
+      "storage": "100 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "fifa-23": {
+    "minimum": {
+      "os": "Windows 10 - 64-Bit (Latest Update)",
+      "processor": "Intel Core i5 6600k or AMD Ryzen 5 1600",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 570",
+      "directX": "Version 12",
+      "storage": "100 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 - 64-Bit (Latest Update)",
+      "processor": "Intel Core i7 6700 or AMD Ryzen 7 2700X",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1660 or AMD Radeon RX 5600 XT",
       "directX": "Version 12",
       "storage": "100 GB available space"
     },
@@ -6408,6 +6944,44 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "fifa-21": {
+    "minimum": {
+      "os": "Windows 10 - 64-Bit",
+      "processor": "Intel Core i3-6100 @ 3.7GHz or AMD Athlon X4 880K @4GHz",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 660 2GB or AMD Radeon HD 7850 2GB",
+      "storage": "50 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 - 64-Bit",
+      "processor": "Intel i5-3550 @ 3.40GHz or AMD FX 8150 @ 3.6GHz",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 670 or AMD Radeon R9 270X",
+      "storage": "50 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "nba-2k24": {
+    "minimum": {
+      "os": "Windows 10 64-bit or Windows 11 64-bit",
+      "processor": "Intel Core i3-2100 @ 3.10 GHz/ AMD FX-6200 @ 3.80 GHz or better",
+      "memory": "6 GB RAM",
+      "graphics": "NVIDIA GeForce GT 450 1GB/ ATI Radeon HD 7770 1 GB or better",
+      "directX": "Version 11",
+      "storage": "150 GB available space",
+      "additionalNotes": "Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2012. In order to play NBA 2K24 on PC, you need a processor capable of supporting SSE 4.2 and AVX."
+    },
+    "recommended": {
+      "os": "Windows 10 64-bit or Windows 11 64-bit",
+      "processor": "Intel Core i5-4430 @ 3 GHz/ AMD FX-8370 @ 3.4 GHz or better",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 770 2GB/ ATI Radeon R9 270 2GB or better",
+      "directX": "Version 11",
+      "storage": "150 GB available space",
+      "additionalNotes": "Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2012. In order to play NBA 2K24 on PC, you need a processor capable of supporting SSE 4.2 and AVX."
+    },
+    "requirementsSource": "Steam"
+  },
   "nba-2k25": {
     "minimum": {
       "os": "Windows 10 64-Bit (latest update)",
@@ -6426,6 +7000,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "directX": "Version 12",
       "storage": "150 GB available space",
       "additionalNotes": "SSD Required. Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2019. In order to play NBA 2K25 on PC, you need a processor capable of supporting AVX2 and a graphics card capable of supporting DirectX feature level 12.0."
+    },
+    "requirementsSource": "Steam"
+  },
+  "nba-2k26": {
+    "minimum": {
+      "os": "Windows 10 64-Bit (latest update)",
+      "processor": "Intel Core i3-9100 or AMD Ryzen 3 1200",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060 5 GB or AMD Radeon RX 5500 XT 4 GB or Intel Arc A580",
+      "directX": "Version 12",
+      "storage": "110 GB available space",
+      "additionalNotes": "SSD Required. Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2019. In order to play NBA 2K26 on PC, you need a processor capable of supporting AVX2 and a graphics card capable of supporting DirectX feature level 12.0."
+    },
+    "recommended": {
+      "os": "Windows 11 64-Bit (latest update)",
+      "processor": "Intel Core i5-10600 or AMD Ryzen 5 3600X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce RTX 2070 8 GB or AMD Radeon RX 5700 8 GB or Intel Arc A770",
+      "directX": "Version 12",
+      "storage": "110 GB available space",
+      "additionalNotes": "SSD Required. Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2019. In order to play NBA 2K26 on PC, you need a processor capable of supporting AVX2 and a graphics card capable of supporting DirectX feature level 12.0."
     },
     "requirementsSource": "Steam"
   },
@@ -6468,6 +7063,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "directX": "Version 12",
       "storage": "103 GB available space",
       "additionalNotes": "At least 6 GB Video Memory, SSD recommended, CPU must support AVX2 & F16C"
+    },
+    "requirementsSource": "Steam"
+  },
+  "madden-nfl-24": {
+    "minimum": {
+      "os": "Windows 10 - 64-Bit (Latest Update)",
+      "processor": "Intel Core i5 6700k*(4-cores; 8-threads) or AMD Ryzen 5 1600",
+      "memory": "10 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1050 Ti or AMD Radeon RX 570",
+      "directX": "Version 12",
+      "storage": "50 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 - 64-Bit (Latest Update)",
+      "processor": "Intel Core i7 8700(6-core; 12-thread) or AMD Ryzen 7 2700X",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1660 or AMD Radeon RX 5600 XT",
+      "directX": "Version 12",
+      "storage": "50 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -6517,10 +7131,7 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "Intel GMA X4500, NVIDIA GeForce 9600M GT, AMD/ATI Mobility Radeon HD 3650 - requires 256MB VRAM and DirectX 11",
       "directX": "Version 11",
       "storage": "7 GB available space",
-      "additionalNotes": "Display: 1024x768. Performance scales with higher-end systems. Microsoft no longer supports Windows 10 or older versions"
-    },
-    "recommended": {
-      "additionalNotes": "Microsoft no longer supports Windows 10 or older versions"
+      "additionalNotes": "Display: 1024x768. Performance scales with higher-end systems. Microsoft no longer supports Windows 10 or older versions."
     },
     "requirementsSource": "Steam"
   },
@@ -6546,22 +7157,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "civilization-vii": {
     "minimum": {
-      "os": "Windows 10 64-bit",
-      "processor": "Quad-Core Processor (Intel Core i5 / AMD Ryzen 2x00)",
+      "os": "Win 10 64 Bit",
+      "processor": "Intel i5-4690 / Intel i3-10100 / AMD Ryzen 3 1200",
       "memory": "8 GB RAM",
-      "graphics": "1GB VRAM Video Card",
-      "directX": "Version 11",
-      "storage": "22 GB available space",
-      "additionalNotes": "720p Minimum Screen Resolution Required"
+      "graphics": "NVIDIA GTX 1050 / AMD RX 460 / Intel Arc A380",
+      "directX": "Version 12",
+      "storage": "20 GB available space"
     },
     "recommended": {
-      "os": "Windows 10 / Windows 11 (64-bit)",
-      "processor": "Quad-Core Processor (Intel Core i5 / AMD Ryzen 2x00)",
+      "os": "Win 10 64 Bit",
+      "processor": "Intel Core i5-10400 / AMD Ryzen 5 3600X",
       "memory": "16 GB RAM",
-      "graphics": "1GB VRAM Video Card",
-      "directX": "Version 11",
-      "storage": "22 GB available space",
-      "additionalNotes": "720p Minimum Screen Resolution Required"
+      "graphics": "NVIDIA RTX 2060 / AMD RX 6600 / Intel Arc A750",
+      "directX": "Version 12",
+      "storage": "20 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -7043,21 +7652,19 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   "microsoft-flight-simulator": {
     "minimum": {
       "os": "Windows 10",
-      "processor": "AMD Ryzen 5 2600X or Intel Core i7-6800K",
-      "memory": "16 GB RAM",
-      "graphics": "Radeon RX 5700 or GeForce GTX 970",
-      "directX": "Version 12",
-      "storage": "50 GB available space",
-      "additionalNotes": "Network Speed of 10 Mbps Bandwidth"
+      "processor": "Intel i5-4460 | AMD Ryzen 3 1200",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 770 | AMD Radeon RX 570",
+      "directX": "Version 11",
+      "storage": "150 GB available space"
     },
     "recommended": {
       "os": "Windows 10",
-      "processor": "AMD Ryzen 7 2700X or Intel Core i7-10700K",
-      "memory": "32 GB RAM",
-      "graphics": "Radeon RX 5700 XT or GeForce RTX 2080",
-      "directX": "Version 12",
-      "storage": "50 GB available space",
-      "additionalNotes": "Network Speed of 50 Mbps Bandwidth"
+      "processor": "Intel i5-8400 | AMD Ryzen 5 1500X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GTX 970 | AMD Radeon RX 590",
+      "directX": "Version 11",
+      "storage": "150 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -7509,19 +8116,19 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   "armored-core-vi-fires-of-rubicon": {
     "minimum": {
       "os": "Windows 10",
-      "processor": "2 GHz",
-      "memory": "8 GB RAM",
-      "graphics": "OpenGL 4-compliant onboard graphics",
+      "processor": "Intel Core i7-4790K | Intel Core i5-8400 or AMD Ryzen 7 1800X | AMD Ryzen 5 2600",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1650, 4 GB or AMD Radeon RX 480, 4 GB",
       "directX": "Version 12",
-      "storage": "250 MB available space"
+      "storage": "60 GB available space"
     },
     "recommended": {
-      "os": "Windows 10",
-      "processor": "3 GHz",
-      "memory": "8 GB RAM",
-      "graphics": "Dedicated onboard graphics",
+      "os": "Windows 10/11",
+      "processor": "Intel Core i7-7700 | Intel Core i5-10400 or AMD Ryzen 7 2700X | AMD Ryzen 5 3600",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060, 6GB or AMD Radeon RX 590, 8GB or Intel Arc A750, 8GB",
       "directX": "Version 12",
-      "storage": "250 MB available space"
+      "storage": "60 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -7871,17 +8478,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "the-division-2": {
     "minimum": {
-      "os": "Windows 10",
-      "processor": "2.2 GHz Intel or AMD CPU",
-      "memory": "1 GB RAM",
-      "graphics": "GeForce 4+/ Radeon 8500",
-      "storage": "2 GB available space"
+      "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+      "processor": "AMD FX 6350, Intel Core i5-2500K, or better (SSE 4.2 and AVX support required)",
+      "memory": "8 GB RAM",
+      "graphics": "AMD R9 280X (3 GB), NVIDIA GeForce GTX 780 (3 GB with Shader Model 5.0+), or better",
+      "directX": "Version 11",
+      "storage": "77 GB available space"
     },
     "recommended": {
-      "os": "Windows 10",
-      "processor": "2.2 GHz Intel or AMD CPU",
-      "memory": "1 GB RAM",
-      "storage": "2 GB available space"
+      "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+      "processor": "AMD Ryzen 5 1500x, Intel Core i7-4790, or better (SSE 4.2 and AVX support required)",
+      "memory": "8 GB RAM",
+      "graphics": "AMD RX 480 (4 GB), NVIDIA GeForce GTX 970 (4 GB with Shader Model 6.0+), or better",
+      "directX": "Version 12",
+      "storage": "77 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -8030,27 +8640,6 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
-  "plants-vs-zombies-garden-warfare": {
-    "minimum": {
-      "os": "Windows 7 64-bit / Windows 8.1 64-bit / Windows 10 64-bit",
-      "processor": "Phenom X4 9850 or better, i5 650 or better",
-      "memory": "4 GB RAM",
-      "graphics": "Radeon HD 7730 or better, GeForce GT 640 or better",
-      "directX": "Version 11",
-      "storage": "40 GB available space",
-      "additionalNotes": "192 KBPS or faster internet connection"
-    },
-    "recommended": {
-      "os": "64-bit Windows 10 or later",
-      "processor": "Intel i5 6600 or equivalent, i5 6600 or better",
-      "memory": "16 GB RAM",
-      "graphics": "Radeon R9 290 or better, GeForce GTX 97 or better",
-      "directX": "Version 11",
-      "storage": "40 GB available space",
-      "additionalNotes": "512 KBPS or faster internet connection"
-    },
-    "requirementsSource": "Steam"
-  },
   "plants-vs-zombies-garden-warfare-2": {
     "minimum": {
       "os": "Windows 7 64-bit / Windows 8.1 64-bit / Windows 10 64-bit",
@@ -8109,6 +8698,23 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "diablo-ii-resurrected": {
+    "minimum": {
+      "os": "Windows 10",
+      "processor": "Intel Core i3-3250/AMD FX-4350",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GTX 660/AMD Radeon HD 7850",
+      "storage": "43 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10",
+      "processor": "Intel Core i5-9600k/AMD Ryzen 5 2600",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GTX 1060/AMD Radeon RX 5500 XT",
+      "storage": "43 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
   "diablo-iv": {
     "minimum": {
       "os": "64-bit Windows 10 version 1909 or newer",
@@ -8161,6 +8767,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "memory": "8 GB RAM",
       "graphics": "GeForce GTX 1060 6GB or Radeon RX 470",
       "storage": "8 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "grounded-2": {
+    "minimum": {
+      "os": "Windows 10/11 with updates",
+      "processor": "AMD Ryzen 5 2600 / Intel i5-8400",
+      "memory": "16 GB RAM",
+      "graphics": "AMD RX 5700 / Nvidia GTX 1070 / Intel Arc A580",
+      "directX": "Version 12",
+      "storage": "40 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10/11 with updates",
+      "processor": "AMD Ryzen 5 5600X / Intel i7-10700K",
+      "memory": "16 GB RAM",
+      "graphics": "AMD RX 6800 XT / Nvidia RTX 3080",
+      "directX": "Version 12",
+      "storage": "40 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -8357,6 +8982,25 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "helldivers": {
+    "minimum": {
+      "os": "Windows Vista / Windows 7",
+      "processor": "2.4GHz Dual Core",
+      "memory": "4 GB RAM",
+      "graphics": "512 MB NVIDIA GeForce 9800 / ATI Radeon HD 2600 XT",
+      "directX": "Version 10",
+      "storage": "7 GB available space"
+    },
+    "recommended": {
+      "os": "Windows Vista / Windows 7",
+      "processor": "2.4GHz Dual Core",
+      "memory": "4 GB RAM",
+      "graphics": "1 GB NVIDIA 460 / AMD Radeon 5870",
+      "directX": "Version 10",
+      "storage": "7 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
   "gtfo": {
     "minimum": {
       "os": "Windows 7 64-Bit or later",
@@ -8516,22 +9160,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "warhammer-40-000-space-marine": {
     "minimum": {
-      "os": "Windows 10 (1903 min)/11 64-bit",
-      "processor": "AMD Ryzen 5 2600X / Intel Core i5-8600K",
-      "memory": "8 GB RAM",
-      "graphics": "6 GB VRAM, AMD Radeon RX 580 / Nvidia GeForce GTX 1060",
-      "directX": "Version 12",
-      "storage": "75 GB available space",
-      "additionalNotes": "SSD required. 30 FPS in 1920x1080 with \"Low\" preset."
+      "os": "Windows XP SP3, Windows Vista SP1, Windows 7",
+      "processor": "2.0Ghz Dual core CPU (any Core 2 Duo or AMD X2 or better)",
+      "memory": "1GB (XP), 2GB (Vista), 2GB (Windows 7)",
+      "graphics": "256MB Video Card using Shader Model 3 (Nvidia GeForce 8800GT, AMD Radeon 3850 and above)",
+      "directX": "9.0c",
+      "storage": "20 GB space free (10 GB free after install)"
     },
     "recommended": {
-      "os": "Windows 10 (1903 min)/11 64-bit",
-      "processor": "AMD Ryzen 7 5800X / Intel Core i7-12700",
-      "memory": "16 GB RAM",
-      "graphics": "8 GB VRAM, AMD Radeon RX 6800 XT / Nvidia GeForce RTX 3070",
-      "directX": "Version 12",
-      "storage": "75 GB available space",
-      "additionalNotes": "SSD required. 60 FPS in 1920x1080 with the \"Ultra\" preset."
+      "os": "Windows 7",
+      "processor": "Any Quad-core Intel or AMD Processor",
+      "memory": "1GB (XP), 2GB (Vista), 2GB (Windows 7)",
+      "graphics": "512MB Video Card using Shader Model 3 (Performance equivalent to an AMD Radeon 5750 or better)",
+      "directX": "9.0c",
+      "storage": "20 GB space free (10 GB free after install)"
     },
     "requirementsSource": "Steam"
   },
@@ -8822,6 +9464,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "memory": "8 GB RAM",
       "graphics": "6GB VRAM",
       "storage": "4 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "empyrion-galactic-survival": {
+    "minimum": {
+      "os": "Windows 10 / 11, 64-bit system required",
+      "processor": "Dual-Core Processor 2.5 GHz or better",
+      "memory": "10 GB RAM",
+      "graphics": "AMD RX 550 / NVIDIA GTX 1050 (min. 2 GB VRAM)",
+      "directX": "Version 11",
+      "storage": "10 GB available space",
+      "additionalNotes": "SSD is highly recommended"
+    },
+    "recommended": {
+      "os": "Windows 10 / 11, 64-bit system required",
+      "processor": "Quad-Core 3 GHz or better",
+      "memory": "16 GB RAM",
+      "graphics": "AMD Vega 56 / NVIDIA GTX 1660 Ti (min. 4 GB VRAM)",
+      "directX": "Version 11",
+      "storage": "15 GB available space",
+      "additionalNotes": "SSD is highly recommended"
     },
     "requirementsSource": "Steam"
   },
@@ -9319,7 +9982,7 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "civilization-v": {
     "minimum": {
-      "os": "Windows XP SP3/ Windows Vista SP2/ Windows 7",
+      "os": "Windows Vista SP2/ Windows 7",
       "processor": "Intel Core 2 Duo 1.8 GHz or AMD Athlon X2 64 2.0 GHz",
       "memory": "2GB RAM",
       "graphics": "256 MB ATI HD2600 XT or better, 256 MB nVidia 7900 GS or better, or Core i3 or better integrated graphics",
@@ -9618,6 +10281,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "the-division": {
+    "minimum": {
+      "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+      "processor": "Intel Core i5-2400 | AMD FX-6100, or better",
+      "memory": "6 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 560 with 2 GB VRAM (current equivalent NVIDIA GeForce GTX 760) | AMD Radeon HD 7770 with 2 GB VRAM, or better - See supported List*",
+      "directX": "Version 11",
+      "storage": "40 GB available space",
+      "additionalNotes": "Laptop models of these desktop cards may work as long as they are on-par in terms of performance with at least the minimum configuration. For an up-to-date list of supported hardware, please visit the FAQ for this game on our website: NVIDIA cards at time of release: GeForce GTX500 series: GeForce GTX560 (2 GB VRAM) or better • GeForce GTX600 series: GeForce GTX660 or better • GeForce GTX700 series: GeForce GTX760 or better • GeForce GTX900 Titan series: GeForce GTX960 or better • Supported AMD cards at time of release: Radeon HD7000 series: Radeon HD7770 (2 GB VRAM) or better • Radeon 200 series: Radeon R7 270 or better • Radeon 300/Fury X series: Radeon R7 370 or better."
+    },
+    "recommended": {
+      "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
+      "processor": "Intel Core i7-3770 | AMD FX-8350, or better",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 970 | AMD Radeon R9 290, or better - See supported List*",
+      "directX": "Version 11",
+      "storage": "40 GB available space",
+      "additionalNotes": "Laptop models of these desktop cards may work as long as they are on-par in terms of performance with at least the minimum configuration. For an up-to-date list of supported hardware, please visit the FAQ for this game on our website: NVIDIA cards at time of release: GeForce GTX500 series: GeForce GTX560 (2 GB VRAM) or better • GeForce GTX600 series: GeForce GTX660 or better • GeForce GTX700 series: GeForce GTX760 or better • GeForce GTX900 Titan series: GeForce GTX960 or better • Supported AMD cards at time of release: Radeon HD7000 series: Radeon HD7770 (2 GB VRAM) or better • Radeon 200 series: Radeon R7 270 or better • Radeon 300/Fury X series: Radeon R7 370 or better."
+    },
+    "requirementsSource": "Steam"
+  },
   "ghost-recon-future-soldier": {
     "minimum": {
       "os": "Originally released for Windows 7, the game can be played on Windows 10 and Windows 11 OS",
@@ -9639,10 +10323,10 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "rainbow-six-vegas": {
     "minimum": {
-      "processor": "3 GHz Pentium 4 or AMD Athlon 3000 (3.5 GHz Pentium 4 or AMD Athlon 3500 recommended)",
-      "memory": "1 GB of RAM",
-      "graphics": "128 MB DirectX 9.0c-compliant, Shader 3.0-enabled video card (256 MB recommended) (see supported list*)",
-      "directX": "DirectX 9.0c",
+      "processor": "3 GHz Pentium 4 or AMD Athlon 3000 (3.5 GHz Pentium 4 or Athlon 3500 recommended)",
+      "memory": "1 GB (2 GB recommended)",
+      "graphics": "128 MB DirectX 9.0c-compliant, Shader 3.0-enabled video card (256MB recommended) (see supported list*)",
+      "directX": "DirectX 9 or higher",
       "storage": "7 GB free"
     },
     "requirementsSource": "Steam"
@@ -9812,18 +10496,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "ashen": {
     "minimum": {
-      "os": "Windows 7",
-      "processor": "1.0 GHz",
+      "os": "Windows 10 (64 Bit)",
+      "processor": "Intel Core i3 @ 3.5GHz or AMD FX-4170",
       "memory": "4 GB RAM",
-      "directX": "Version 9.0",
-      "storage": "1 GB available space"
+      "graphics": "Nvidia GeForce GTX 760 or AMD R7 270X (2GB VRAM)",
+      "directX": "Version 11",
+      "storage": "15 GB available space"
     },
     "recommended": {
-      "os": "Windows 10",
-      "processor": "2.4 GHz",
-      "memory": "4 GB RAM",
-      "directX": "Version 9.0",
-      "storage": "2 GB available space"
+      "os": "Windows 10 (64 Bit)",
+      "processor": "Intel Core i5 @ 3.5GHz or AMD FX 6 Core",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GeForce GTX 970 or AMD R9 290X (4GB VRAM)",
+      "directX": "Version 11",
+      "storage": "15 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -9885,6 +10571,23 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "GeForce GTX 1050",
       "directX": "Version 11",
       "storage": "6 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "mortal-shell-enhanced-edition": {
+    "minimum": {
+      "os": "Windows 7 SP1 or newer",
+      "processor": "Intel Core i5-4590 or AMD FX 8350",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 970 or AMD Radeon R9 290",
+      "storage": "12 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10",
+      "processor": "Intel Core i7 or AMD Ryzen 7",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GTX 1070 or AMD Radeon RX Vega 56",
+      "storage": "12 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -10034,13 +10737,16 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "star-wars-the-force-unleashed": {
     "minimum": {
-      "os": "Windows XP SP3, Windows Vista SP2, or Windows 7",
+      "os": "Win XP SP3, Windows Vista SP2 or Windows 7",
       "processor": "Intel Core 2 Duo 2.4 GHz or AMD Athlon X2 5200+",
-      "memory": "2 GB RAM (XP, Vista, or 7)",
-      "storage": "10GB + 1GB Swapfile"
+      "memory": "2 GB",
+      "graphics": "3D Hardware Accelerator Card Required - 100% DirectX 9.0c compatible 256 MB Video Memory with Shader 2.0 support (Radeon HD 2900 or Geforce 8600)",
+      "directX": "Directx 9.0c compatible",
+      "storage": "30GB"
     },
     "recommended": {
-      "processor": "Intel Core 2 Duo 2.8 GHz or AMD Athlon X2 6000+"
+      "processor": "Intel Core 2 Duo 2.8 GHz or AMD Athlon X2 Dual-Core 6000+",
+      "graphics": "512 MB 3D Hardware Accelerator Card (GeForce 9800 GT)"
     },
     "requirementsSource": "Steam"
   },
@@ -10249,86 +10955,68 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "crysis": {
     "minimum": {
-      "os": "Windows 10 64 bit",
-      "processor": "Intel(R) Core(TM) i5-3450 / AMD Ryzen 3",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1050 TI /AMD Radeon 470",
-      "storage": "20 GB available space"
+      "processor": "2.8 GHz or faster (XP) or 3.2 GHz or faster* (Vista)",
+      "memory": "1.0 GB RAM (XP) or 1.5 GB RAM (Vista)",
+      "graphics": "256 MB**",
+      "directX": "DirectX 9.0c (included)",
+      "storage": "12GB"
     },
     "recommended": {
-      "os": "Windows 10 64-Bit latest update",
-      "processor": "Intel(R) Core(TM) i5-7600k or higher / AMD Ryzen 5 or higher",
-      "memory": "12 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1660 TI / AMD Radeon Vega 56",
-      "storage": "20 GB available space"
+      "processor": "Intel Core 2 DUO @ 2.2GHz or AMD Athlon 64 X2 4400+",
+      "memory": "2.0 GB RAM",
+      "graphics": "NVIDIA GeForce 8800 GTS/640 or similar"
     },
     "requirementsSource": "Steam"
   },
   "crysis-2": {
     "minimum": {
-      "os": "Windows 10 64 bit",
-      "processor": "Intel(R) Core(TM) i5-3470",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1060",
-      "directX": "Version 11",
-      "storage": "54 GB available space"
-    },
-    "recommended": {
-      "os": "Windows 10 64-Bit latest update",
-      "processor": "Intel(R) Core(TM) i5-8600 or higher",
-      "memory": "16 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1660 TI",
-      "directX": "Version 11",
-      "storage": "54 GB available space"
+      "os": "Windows XP, Vista or Windows 7, with the latest Service Pack",
+      "processor": "Intel Core 2 Duo at 2Ghz, or AMD Athlon 64 x2 2Ghz, or better",
+      "memory": "2GB",
+      "storage": "9Gb",
+      "graphics": "NVidia 8800GT with 512Mb RAM or better, ATI 3850HD with 512Mb RAM or better",
+      "directX": "9.0c"
     },
     "requirementsSource": "Steam"
   },
   "crysis-3": {
     "minimum": {
-      "os": "Windows 10 64 bit",
-      "processor": "Intel(R) Core(TM) i5-3470",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1060",
+      "os": "Windows 7 or Windows 8",
+      "processor": "2.4 GHz Intel Core 2 Duo / 2.7 GHz AMD Athlon 64X2",
+      "memory": "3 GB RAM",
+      "graphics": "1 GB Video RAM or better / NVidia GTS 450 or AMD Radeon HD5770",
       "directX": "Version 11",
-      "storage": "18 GB available space"
+      "storage": "17 GB available space"
     },
     "recommended": {
-      "os": "Windows 10 64-Bit latest update",
-      "processor": "Intel(R) Core(TM) i5-8600",
-      "memory": "16 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 1660 TI",
+      "os": "Windows 7 or Windows 8",
+      "processor": "2.4 GHz Intel Core i5-750 / 2.7 GHz AMD Phenom II X4 805",
+      "memory": "4 GB RAM",
+      "graphics": "1 GB Video RAM or better / NVidia GTX560 or AMD Radeon HD5870",
       "directX": "Version 11",
-      "storage": "18 GB available space"
+      "storage": "17 GB available space"
     },
     "requirementsSource": "Steam"
   },
   "need-for-speed-hot-pursuit": {
     "minimum": {
-      "os": "WIndows 10, 64 Bit",
-      "processor": "(AMD) Phenom II X4 965 or equivalent (Intel) Corei3-2120 or equivalent",
-      "memory": "8 GB RAM",
-      "graphics": "(AMD) Radeon HD 5870 or equivalent (Nvidia) GeForce GT 640 or equivalent",
-      "directX": "Version 11",
-      "storage": "45 GB available space"
-    },
-    "recommended": {
-      "os": "WIndows 10, 64 Bit",
-      "processor": "(AMD) FX-8350 or equivalent (Intel) Core i5-350K or equivalent",
-      "memory": "8 GB RAM",
-      "graphics": "(AMD) Radeon R9 270x or equivalent (Nvidia) GeForce GTX 660 or Equivalent",
-      "directX": "Version 11",
-      "storage": "45 GB available space"
+      "os": "Windows XP SP3, Windows XP 64-bit SP2, Windows Vista SP2 (32- or 64-bit), or Windows 7 (32- or 64-bit). (Not Supported - Windows 95, Windows 98, Windows ME, Windows NT 4.0, and Windows 2000 are not supported.)",
+      "processor": "Intel Core 2 Duo 2.0 GHZ or AMD Athlon X2 64 2.4GHZ; 1.5 GB Windows XP / 2 GB Windows Vista - Windows 7",
+      "memory": "1GB (XP), 1.5GB (Vista), 1.5 GB (Windows 7)",
+      "storage": "8 GB free hard disk space. Additional space required for DirectX 9.0c installation and for saved games",
+      "graphics": "DirectX 9.0c Compatible 3D-accelerated 256 MB video card with Shader Model 3.0* or higher",
+      "directX": "DirectX 9.0c"
     },
     "requirementsSource": "Steam"
   },
-  "simcity": {
+  "need-for-speed-shift": {
     "minimum": {
-      "os": "Windows XP",
-      "processor": "PIII 500 or equivalent",
-      "memory": "256MB",
-      "graphics": "32MB supported Direct3D capable video card with DirectX 7.0 or greater compatible driver",
-      "directX": "DirectX 8.1",
-      "storage": "1.6GB"
+      "os": "Windows XP (Service Pack 3) / Windows Vista (Service Pack 2) / Windows 7",
+      "processor": "1.6GHz Intel Core2 or faster/AMD X2 3800+ or faster",
+      "memory": "(Windows XP) 1 GB RAM; (Windows Vista/Windows 7) 1.5 GB RAM",
+      "graphics": "256 MB Video Card, with support for Pixel Shader 3.0*",
+      "directX": "DirectX 9.0c compatible",
+      "storage": "6 GB"
     },
     "requirementsSource": "Steam"
   },
@@ -10366,39 +11054,29 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "mafia": {
     "minimum": {
-      "os": "Windows 10 / 11",
-      "processor": "AMD Ryzen 7 2700X / Intel Core i7-9700K",
-      "memory": "16 GB RAM",
-      "graphics": "AMD Radeon RX 5700 XT / NVIDIA RTX 2070",
-      "directX": "Version 12",
-      "storage": "55 GB available space",
-      "additionalNotes": "Requires a 64-bit processor and operating system. Requires SSD ; Graphic Preset: Medium ; Resolution: 1080p"
-    },
-    "recommended": {
-      "os": "Windows 10 / 11",
-      "processor": "AMD Ryzen 7 5800X / Intel Core i7-12700K",
-      "memory": "32 GB RAM",
-      "graphics": "AMD Radeon RX 6950 XT / NVIDIA RTX 3080 Ti",
-      "directX": "Version 12",
-      "storage": "55 GB available space",
-      "additionalNotes": "Requires a 64-bit processor and operating system. Requires SSD ; Graphic Preset: High ; Resolution: 1440p"
+      "os": "Windows XP / Vista / 7 / 8 / 10",
+      "processor": "1.4 GHz or faster",
+      "memory": "2 GB RAM",
+      "graphics": "3D Graphics card compatible with DirectX 9.0",
+      "directX": "Version 9.0",
+      "storage": "3 GB available space"
     },
     "requirementsSource": "Steam"
   },
   "mafia-ii": {
     "minimum": {
-      "os": "Windows 8.1 64-bit",
-      "processor": "Intel i5-2500K or AMD FX-8120",
-      "memory": "6 GB RAM",
-      "graphics": "2GB NVIDIA GeForce GTX 660 or 2GB AMD Radeon HD7870",
-      "storage": "50 GB available space"
+      "os": "Microsoft Windows XP (SP2 or later) / Windows Vista / Windows 7",
+      "processor": "Pentium D 3Ghz or AMD Athlon 64 X2 3600+ (Dual core) or higher",
+      "memory": "1.5 GB RAM",
+      "storage": "8GB",
+      "graphics": "nVidia GeForce 8600 / ATI HD2600 Pro or better"
     },
     "recommended": {
-      "os": "Windows 8.1 64-bit",
-      "processor": "Intel i7-3770 or AMD FX 8350",
-      "memory": "8 GB RAM",
-      "graphics": "4GB NVIDIA GeForce GTX 780 or 4GB AMD Radeon R9 290X",
-      "storage": "50 GB available space"
+      "os": "Microsoft Windows XP (SP2 or later) / Windows Vista / Windows 7",
+      "processor": "2.4 GHz Quad Core processor",
+      "memory": "2GB",
+      "storage": "10GB",
+      "graphics": "nVidia GeForce 9800 GTX / ATI Radeon HD 3870 or better"
     },
     "requirementsSource": "Steam"
   },
@@ -10560,6 +11238,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "control": {
+    "minimum": {
+      "os": "Windows 7, 64-bit",
+      "processor": "Intel Core i5-4690 / AMD FX 4350",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 780 / AMD Radeon R9 280X",
+      "directX": "Version 11",
+      "storage": "42 GB available space",
+      "additionalNotes": "Additional Features: Widescreen support 21:9 / Remappable controls / Uncapped frame-rate / G-Sync / Freesync support"
+    },
+    "recommended": {
+      "os": "Windows 10, 64-bit",
+      "processor": "Intel Core i5-7600K / AMD Ryzen 5 1600X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1660/1060 / AMD Radeon RX 580 AMD | For Ray Tracing: GeForce RTX 2060",
+      "directX": "Version 12",
+      "storage": "42 GB available space",
+      "additionalNotes": "Additional Features: Widescreen support 21:9 / Remappable controls / Uncapped frame-rate / G-Sync / Freesync support"
+    },
+    "requirementsSource": "Steam"
+  },
   "alan-wake": {
     "minimum": {
       "os": "Windows XP SP2",
@@ -10655,6 +11354,72 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "storage": "2GB HDD",
       "graphics": "3D graphics card compatible with DirectX 7 (compatible with DirectX 9 recommended)",
       "directX": "7"
+    },
+    "requirementsSource": "Steam"
+  },
+  "metro-exodus-enhanced-edition": {
+    "minimum": {
+      "os": "Windows 7/8/10",
+      "processor": "Intel Core i5-4440 or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 670 / GeForce GTX 1050 / AMD Radeon HD 7870",
+      "directX": "Version 11",
+      "storage": "59 GB available space",
+      "additionalNotes": "Enhanced Edition requires Nvidia RTX or AMD RX GPU"
+    },
+    "recommended": {
+      "os": "Windows 10",
+      "processor": "Intel Core i7-4770k or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1070 / GeForce RTX 2060 / AMD RX VEGA 56",
+      "directX": "Version 12",
+      "storage": "59 GB available space",
+      "additionalNotes": "Enhanced Edition requires Nvidia RTX or AMD RX GPU"
+    },
+    "requirementsSource": "Steam"
+  },
+  "s-t-a-l-k-e-r-shadow-of-chernobyl": {
+    "minimum": {
+      "processor": "Intel Pentium 4 2.0 Ghz / AMD XP 2200+",
+      "graphics": "128 MB DirectX 8.0 compatible card / nVIDIA GeForce 5700 / ATI Radeon 9600",
+      "memory": "512 MB RAM",
+      "storage": "6 GB free hard disc space"
+    },
+    "recommended": {
+      "processor": "Intel Core 2 Duo E6400 / AMD 64 X2 4200+",
+      "graphics": "256 MB DirectX 9.0c compatible card* / nVIDIA GeForce 8800 GT / ATI Radeon HD 2900 XT",
+      "memory": "2 GB RAM",
+      "storage": "10 GB free hard disc space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "s-t-a-l-k-e-r-clear-sky": {
+    "minimum": {
+      "processor": "Intel Pentium 4 2.0 Ghz / AMD XP 2200+",
+      "graphics": "128 MB DirectX 8.0 compatible card / nVIDIA GeForce 5700 / ATI Radeon 9600",
+      "memory": "512 MB RAM",
+      "storage": "6 GB free hard disc space"
+    },
+    "recommended": {
+      "processor": "Intel Core 2 Duo E6400 / AMD 64 X2 4200+",
+      "graphics": "256 MB DirectX 9.0c compatible card* / nVIDIA GeForce 8800 GT / ATI Radeon HD 2900 XT",
+      "memory": "2 GB RAM",
+      "storage": "10 GB free hard disc space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "s-t-a-l-k-e-r-call-of-pripyat": {
+    "minimum": {
+      "processor": "Intel Pentium 4 2.0 Ghz / AMD XP 2200+",
+      "graphics": "128 MB DirectX 8.0 compatible card / nVIDIA GeForce 5700 / ATI Radeon 9600",
+      "memory": "768 MB RAM",
+      "storage": "6 GB free hard disc space"
+    },
+    "recommended": {
+      "processor": "Intel Core 2 Duo E6400 / AMD 64 X2 4200+",
+      "graphics": "256 MB DirectX 9.0c compatible card* / nVIDIA GeForce 8800 GT / ATI Radeon HD 2900 XT",
+      "memory": "2 GB RAM",
+      "storage": "10 GB free hard disc space"
     },
     "requirementsSource": "Steam"
   },
@@ -10766,6 +11531,26 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "greedfall-2": {
+    "minimum": {
+      "os": "Windows 10",
+      "processor": "Intel Core i7-4790 or AMD Ryzen 5 1500X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060, 6GB or AMD Radeon RX 5500 XT, 8GB",
+      "directX": "Version 12",
+      "storage": "30 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10",
+      "processor": "Intel Core i7-10700K or AMD Ryzen 5 5600x",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDA GeForce RTX 3060 Ti, 8GB or AMD Radeon 6700XT, 12GB",
+      "directX": "Version 12",
+      "storage": "30 GB available space",
+      "additionalNotes": "High 1080p @ 60 FPS"
+    },
+    "requirementsSource": "Steam"
+  },
   "elex": {
     "minimum": {
       "os": "64-bit Windows 7, Windows 8.1, Windows 10",
@@ -10806,19 +11591,18 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "outward": {
     "minimum": {
-      "os": "WINDOWS 10",
-      "processor": "Ryzen 3 1300X",
-      "memory": "8 GB RAM",
-      "graphics": "GeForce GTX 960",
-      "storage": "25 GB available space",
-      "additionalNotes": "You can also go below Minimum and play our Potato mode. We don't guarantee a 100% gameplay parity but it should be playable"
+      "os": "Windows 7 (64 Bit) / 8 (64 Bit) / 10 (64 Bit)",
+      "processor": "Intel Core i5-750 or equivalent",
+      "memory": "6 GB RAM",
+      "graphics": "Nvidia GTX 660 or equivalent",
+      "storage": "51 GB available space"
     },
     "recommended": {
-      "os": "Windows 11",
-      "processor": "Ryzen 5 5600X",
-      "memory": "16 GB RAM",
-      "graphics": "GeForce RTX 3060",
-      "storage": "25 GB available space"
+      "os": "Windows 7 (64 Bit) / 8 (64 Bit) / 10 (64 Bit)",
+      "processor": "Intel Core i5-2400 or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GTX 960 or equivalent",
+      "storage": "51 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -10843,21 +11627,19 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   "divinity-original-sin": {
     "minimum": {
       "os": "Windows 7 SP1 64-bit or Windows 8.1 64-bit or Windows 10 64-bit",
-      "processor": "Intel Core i5 or equivalent",
-      "memory": "4 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 550 or ATI Radeon HD 6XXX or higher",
+      "processor": "Intel Core2 Duo E6600 or equivalent",
+      "memory": "2048 MB RAM",
+      "graphics": "DirectX 11 Compatible GPU",
       "directX": "Version 11",
-      "storage": "60 GB available space",
-      "additionalNotes": "Minimum requirements may change during development."
+      "storage": "10000 MB available space"
     },
     "recommended": {
       "os": "Windows 7 SP1 64-bit or Windows 8.1 64-bit or Windows 10 64-bit",
-      "processor": "Intel Core i7 or equivalent",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GeForce GTX 770 or AMD R9 280",
+      "processor": "Intel i5 2400 or higher",
+      "memory": "4096 MB RAM",
+      "graphics": "NVIDIA GeForce GTX 550 or ATI Radeon HD 6XXX or higher",
       "directX": "Version 11",
-      "storage": "60 GB available space",
-      "additionalNotes": "Recommended requirements may change during development."
+      "storage": "10000 MB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -10908,6 +11690,50 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "the-witcher": {
+    "minimum": {
+      "directX": "DirectX 9.0c (included) or higher",
+      "processor": "Intel Pentium 4 2.4 GHz or Athlon 64 +2800 (Intel Pentium 4 3.0 GHz or AMD Athlon 64 +3000 recommended). Athlon XP series, such as the Athlon XP +2400, is not supported",
+      "graphics": "NVIDIA GeForce 6600 or ATI Radeon 9800 or better (NVIDIA GeForce 7800 GTX or ATI Radeon X1950 XT or better recommended)",
+      "memory": "1 GB RAM (2 GB RAM recommended)",
+      "storage": "15 GB Free"
+    },
+    "requirementsSource": "Steam"
+  },
+  "the-witcher-3-wild-hunt-blood-and-wine": {
+    "minimum": {
+      "os": "64-bit Windows 7, 64-bit Windows 8 (8.1) or 64-bit Windows 10",
+      "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940",
+      "memory": "6 GB RAM",
+      "graphics": "Nvidia GPU GeForce GTX 660 / AMD GPU Radeon HD 7870",
+      "storage": "35 GB available space"
+    },
+    "recommended": {
+      "os": "64-bit Windows 7, 64-bit Windows 8 (8.1) or 64-bit Windows 10",
+      "processor": "Intel CPU Core i7 3770 3.4 GHz / AMD CPU AMD FX-8350 4 GHz",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GPU GeForce GTX 770 / AMD GPU Radeon R9 290",
+      "storage": "35 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "the-witcher-3-wild-hunt-hearts-of-stone": {
+    "minimum": {
+      "os": "64-bit Windows 7 or 64-bit Windows 8 (8.1)",
+      "processor": "Intel CPU Core i5-2500K 3.3GHz / AMD CPU Phenom II X4 940",
+      "memory": "6 GB RAM",
+      "graphics": "Nvidia GPU GeForce GTX 660 / AMD GPU Radeon HD 7870",
+      "storage": "10 GB available space"
+    },
+    "recommended": {
+      "os": "64-bit Windows 7 or 64-bit Windows 8 (8.1)",
+      "processor": "Intel CPU Core i7 3770 3.4 GHz / AMD CPU AMD FX-8350 4 GHz",
+      "memory": "8 GB RAM",
+      "graphics": "Nvidia GPU GeForce GTX 770 / AMD GPU Radeon R9 290",
+      "storage": "10 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
   "thronebreaker-the-witcher-tales": {
     "minimum": {
       "os": "7 / 8 / 8.1 /10 (64bit)",
@@ -10944,18 +11770,16 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "the-elder-scrolls-v-skyrim": {
     "minimum": {
-      "os": "Windows 7/8.1/10 (64-bit Version)",
-      "processor": "Intel i5-750/AMD Phenom II X4-945",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GTX 470 1GB /AMD HD 7870 2GB",
-      "storage": "12 GB available space"
+      "os": "Windows 7/Vista/XP PC (32 or 64 bit)",
+      "processor": "Dual Core 2.0GHz or equivalent processor",
+      "memory": "2GB System RAM",
+      "storage": "6GB free HDD Space",
+      "graphics": "Direct X 9.0c compliant video card with 512 MB of RAM"
     },
     "recommended": {
-      "os": "Windows 7/8.1/10 (64-bit Version)",
-      "processor": "Intel i5-2400/AMD FX-8320",
-      "memory": "8 GB RAM",
-      "graphics": "NVIDIA GTX 780 3GB /AMD R9 290 4GB",
-      "storage": "12 GB available space"
+      "processor": "Quad-core Intel or AMD CPU",
+      "memory": "4GB System RAM",
+      "graphics": "DirectX 9.0c compatible NVIDIA or AMD ATI video card with 1GB of RAM (Nvidia GeForce GTX 260 or higher; ATI Radeon 4890 or higher)"
     },
     "requirementsSource": "Steam"
   },
@@ -11374,22 +12198,20 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "life-is-strange": {
     "minimum": {
-      "os": "Windows 7 or above (64-bit Operating System Required)",
-      "processor": "Intel Core i3-2100 (3.1GHz) or AMD Phenom X4 945 (3.0GHz)",
-      "memory": "4 GB RAM",
-      "graphics": "Nvidia GeForce GTX 650 2GB or AMD Radeon HD 7770 2GB",
-      "directX": "Version 11",
-      "storage": "40 GB available space",
-      "additionalNotes": "Please note that 32-bit operating systems will not be supported"
+      "os": "Windows Vista",
+      "processor": "Dual Core 2.0GHz or equivalent",
+      "memory": "2 GB RAM",
+      "graphics": "ATI or NVidia card w/ 512 MB RAM (not recommended for Intel HD Graphics cards)",
+      "directX": "Version 9.0",
+      "storage": "5 GB available space"
     },
     "recommended": {
-      "os": "Windows 10 64-bit",
-      "processor": "Intel Core i5 3470, (3.20 Ghz) or AMD FX-8350, (4.00 Ghz)",
-      "memory": "6 GB RAM",
-      "graphics": "Nvidia GeForce GTX 970 4GB or AMD Radeon R9 280X 3GB",
-      "directX": "Version 11",
-      "storage": "40 GB available space",
-      "additionalNotes": "Please note that 32-bit operating systems will not be supported"
+      "os": "Windows 7",
+      "processor": "Dual Core 3.0GHz or equivalent",
+      "memory": "2 GB RAM",
+      "graphics": "ATI or NVidia card w/ 1024 MB RAM (NVIDIA GeForce GTX 260 or ATI HD 4890)",
+      "directX": "Version 9.0",
+      "storage": "14 GB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -11492,6 +12314,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "little-hope": {
+    "minimum": {
+      "os": "Windows 10 64bit",
+      "processor": "Intel Core i5-3470 or AMD FX-8350",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 750 Ti or AMD Radeon HD 8570",
+      "directX": "Version 12",
+      "storage": "80 GB available space",
+      "additionalNotes": "Estimated performance: 1080p/60fps with graphics settings at \"Low\". Framerate might drop in graphics-intensive scenes. - 64-bit processor and operating system are required."
+    },
+    "recommended": {
+      "os": "Windows 10 64-bit",
+      "processor": "Intel Core i5- 8400 or AMD Ryzen 5 1600",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580",
+      "directX": "Version 12",
+      "storage": "80 GB available space",
+      "additionalNotes": "Estimated performance: 1080p/60fps with graphics settings at \"High\". Framerate might drop in graphics-intensive scenes. - 64-bit processor and operating system are required. - Windows 10 (Version 1809 or later) and a 4GB VRAM GPU (graphics board or video card) are required for DirectX 12 API."
+    },
+    "requirementsSource": "Steam"
+  },
   "man-of-medan": {
     "minimum": {
       "os": "Windows 7 64-bit",
@@ -11550,22 +12393,22 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "post-scriptum": {
     "minimum": {
-      "os": "windows 8 (x64)",
-      "processor": "Intel Core i5",
-      "memory": "4 GB RAM",
-      "graphics": "Nvidia GeForce 610M or compatible",
-      "directX": "Version 11",
-      "storage": "1400 MB available space",
-      "additionalNotes": "Requires a 64-bit processor and operating system"
+      "os": "Windows 10 (x64)",
+      "processor": "Intel i3 9th gen or AMD Ryzen 3 3300X",
+      "memory": "16 GB RAM",
+      "graphics": "Nvidia GTX 1080 or Radeon RX 6600 with at least 8GB of VRAM",
+      "directX": "Version 12",
+      "storage": "100 GB available space",
+      "additionalNotes": "To fully experience our virtual battlefield, a microphone is strongly advised."
     },
     "recommended": {
-      "os": "windows 10 (x64)",
-      "processor": "Intel Core i7",
-      "memory": "8 GB RAM",
-      "graphics": "Nvidia GeForce 840M or compatible",
-      "directX": "Version 11",
-      "storage": "1400 MB available space",
-      "additionalNotes": "Requires a 64-bit processor and operating system"
+      "os": "Windows 10 (x64)",
+      "processor": "Intel i5 11th gen or AMD Ryzen 5 7600",
+      "memory": "32 GB RAM",
+      "graphics": "Nvidia GTX 3070 or Radeon 6800 with at least 8GB of VRAM",
+      "directX": "Version 12",
+      "storage": "100 GB available space",
+      "additionalNotes": "To fully experience our virtual battlefield, a microphone is strongly advised."
     },
     "requirementsSource": "Steam"
   },
@@ -11705,6 +12548,23 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "graphics": "NVIDIA GeForce GTX 660 1GB",
       "directX": "Version 11",
       "storage": "15 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "splitgate-2": {
+    "minimum": {
+      "os": "Windows 10 64 Bit",
+      "processor": "Intel Core i3-6100 / Core i5-2500K or AMD Ryzen 3 1200",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1050",
+      "directX": "Version 11"
+    },
+    "recommended": {
+      "os": "Windows 10 64 Bit or Windows 11 64 Bit",
+      "processor": "Intel Core i5-6600K / Core i7-4770 or AMD Ryzen 5 1400",
+      "memory": "12 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060 or AMD Radeon RX 580",
+      "directX": "Version 11"
     },
     "requirementsSource": "Steam"
   },
@@ -11851,6 +12711,37 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "memory": "16 GB RAM",
       "graphics": "Nvidia GeForce GTX 1660 (6GB) | AMD Radeon RX 5600 XT (6GB) | Intel Arc A580 (8GB)",
       "storage": "10 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "rocket-league": {
+    "minimum": {
+      "os": "Windows 7 (64 bit) or Newer (64 bit) Windows OS",
+      "processor": "2.5 GHz Dual core",
+      "memory": "4 GB RAM",
+      "graphics": "NVIDIA GeForce 760, AMD Radeon R7 270X, or better",
+      "directX": "Version 11",
+      "storage": "20 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 7 (64 bit) or Newer (64 bit) Windows OS",
+      "processor": "3.0+ GHz Quad core",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060, AMD Radeon RX 470, or better",
+      "directX": "Version 11",
+      "storage": "20 GB available space",
+      "additionalNotes": "Gamepad or Controller Recommended"
+    },
+    "requirementsSource": "Steam"
+  },
+  "fall-guys": {
+    "minimum": {
+      "os": "Windows 10 64bit only",
+      "processor": "Intel Core i5 or AMD equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 660 or AMD Radeon HD 7950",
+      "storage": "2 GB available space",
+      "additionalNotes": "Gamepad Recommended"
     },
     "requirementsSource": "Steam"
   },
@@ -12040,8 +12931,8 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     "minimum": {
       "os": "Windows 7+",
       "processor": "2 Ghz Dual Core or higher",
-      "memory": "4 GB RAM",
-      "storage": "1 GB available space"
+      "memory": "512 MB RAM",
+      "storage": "650 MB available space"
     },
     "requirementsSource": "Steam"
   },
@@ -12299,6 +13190,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
     },
     "requirementsSource": "Steam"
   },
+  "demonologist": {
+    "minimum": {
+      "os": "Windows 10, 64 Bit",
+      "processor": "Intel i5 or new-gen i3 / AMD equivalent",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 1060 6GB",
+      "directX": "Version 11",
+      "storage": "20 GB available space",
+      "additionalNotes": "SSD Required / Not compatible with Mac Products"
+    },
+    "recommended": {
+      "os": "Windows 10, 64 Bit",
+      "processor": "Intel i7 or AMD equivalent (AMD FX 9500+ Series)",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GTX 1660S",
+      "directX": "Version 12",
+      "storage": "20 GB available space",
+      "additionalNotes": "SSD Required / Not compatible with Mac Products"
+    },
+    "requirementsSource": "Steam"
+  },
   "forewarned": {
     "minimum": {
       "os": "Windows 10",
@@ -12333,6 +13245,27 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
       "memory": "16 GB RAM",
       "graphics": "GTX 1060 6GB or Equivelant.",
       "storage": "25 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "friday-the-13th-the-game": {
+    "minimum": {
+      "os": "Windows 7, Windows 8, Windows 10",
+      "processor": "Intel Core i3-530 (2 * 2930), AMD Athlon II X2 270 (2 * 3400)",
+      "memory": "4096 MB RAM",
+      "graphics": "GeForce GTX 650 Ti (1024 MB), Radeon HD 7770 (1024 MB)",
+      "directX": "Version 11",
+      "storage": "4 GB available space",
+      "additionalNotes": "64-Bit Operating System and CPU required."
+    },
+    "recommended": {
+      "os": "Windows 7, Windows 8, Windows 10",
+      "processor": "Intel Core i3-3240 (2 * 3400), AMD Athlon X4 860K (4 * 3700)",
+      "memory": "6144 MB RAM",
+      "graphics": "GeForce GTX 750 Ti (2048 MB), Radeon R9 270X (2048 MB)",
+      "directX": "Version 11",
+      "storage": "4 GB available space",
+      "additionalNotes": "64-Bit Operating System and CPU required."
     },
     "requirementsSource": "Steam"
   },
@@ -12435,26 +13368,138 @@ export const VERIFIED_SYSTEM_REQUIREMENTS: Record<string, SystemRequirements> = 
   },
   "dirt-rally": {
     "minimum": {
-      "os": "64bit versions of Windows 7, Windows 8, Windows 10",
-      "processor": "AMD FX4300 or Intel Core i3 2130",
-      "memory": "8 GB RAM",
-      "graphics": "AMD HD7750 or NVIDIA GTX650Ti",
+      "os": "64bit Versions of Windows 7, Windows 8, Windows 10",
+      "processor": "AMD FX Series or Intel Core i3 Series",
+      "memory": "4 GB RAM",
+      "graphics": "AMD HD5450 or Nvidia GT430 or Intel HD4000 with 1GB of VRAM (DirectX 11 graphics card required)",
       "directX": "Version 11",
-      "storage": "100 GB available space"
+      "storage": "50 GB available space",
+      "additionalNotes": "Supported Graphics Cards: AMD HD5000 Series, HD6000 Series, HD7000 Series, R7 Series, R9 Series Nvidia GTX400 Series, GTX500 Series, GTX600 Series, GTX700 Series, GTX900 Series Intel HD4000 Series, HD5000 Series"
     },
     "recommended": {
-      "os": "64bit versions of Windows 7, Windows 8, Windows 10",
-      "processor": "AMD Ryzen 5 2600X or Intel Core i5 8600K",
+      "os": "64bit Versions of Windows 7, Windows 8, Windows 10",
+      "processor": "AMD FX-8150 or Intel Core i5 4670K",
       "memory": "8 GB RAM",
-      "graphics": "AMD RX Vega 56 or NVIDIA GTX 1070",
+      "graphics": "AMD R9 290 or Nvidia GTX780",
       "directX": "Version 11",
-      "storage": "100 GB available space"
+      "storage": "50 GB available space",
+      "additionalNotes": "Supported Graphics Cards: AMD HD5000 Series, HD6000 Series, HD7000 Series, R7 Series, R9 Series Nvidia GTX400 Series, GTX500 Series, GTX600 Series, GTX700 Series, GTX900 Series Intel HD4000 Series, HD5000 Series, HD6000 Series"
+    },
+    "requirementsSource": "Steam"
+  },
+  "dirt-4": {
+    "minimum": {
+      "os": "64bit Versions of Windows 7, Windows 8, Windows 10",
+      "processor": "AMD FX Series or Intel Core i3 Series",
+      "memory": "4 GB RAM",
+      "graphics": "AMD HD5570 or NVIDIA GT440 with 1GB of VRAM (DirectX 11 graphics card required)",
+      "storage": "50 GB available space",
+      "additionalNotes": "Supported Graphics Cards: NVIDIA GT 440 or Above, GT 530 or Above, GT 630 or Above, GT 720 or Above, GTX 900 Series, GTX 1000 Series AMD HD 5570 or Above, HD 6570 or Above, HD 7570 or Above, R7 Series, R9 Series, RX Series"
+    },
+    "recommended": {
+      "os": "64bit Versions of Windows 7, Windows 8, Windows 10",
+      "processor": "Intel Core i5 4690 or AMD FX 8320",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 780 or AMD R9 390",
+      "storage": "50 GB available space",
+      "additionalNotes": "Supported Graphics Cards: NVIDIA GT 440 or Above, GT 530 or Above, GT 630 or Above, GT 720 or Above, GTX 900 Series, GTX 1000 Series AMD HD 5570 or Above, HD 6570 or Above, HD 7570 or Above, R7 Series, R9 Series, RX Series"
     },
     "requirementsSource": "Steam"
   },
   "f1-22": {
     "minimum": {
-      "os": "Windows 7+"
+      "os": "Windows 10 64-bit (Version 1909) | For Ray Tracing or VR: Windows 10 64-bit (Version 2004)",
+      "processor": "Intel Core i3-2130 or AMD FX 4300 |For VR: Intel Core i5-9600k or AMD Ryzen 5 2600X",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GTX 1050 Ti or AMD RX 470 | For Ray Tracing: GeForce RTX 2060 or Radeon RX 6700 XT | For VR: NVIDIA GTX 1660 Ti or AMD RX 590",
+      "directX": "Version 12",
+      "storage": "80 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 64-bit (Version 1909) | For Ray Tracing or VR: Windows 10 64-bit (Version 2004)",
+      "processor": "Intel Core i5 9600K or AMD Ryzen 5 2600X",
+      "memory": "16 GB RAM",
+      "graphics": "NVIDIA GTX 1660 Ti or AMD RX 590 | For Ray Tracing: GeForce RTX 3070 or Radeon RX 6800 | For VR: NVIDIA RTX 2070 or AMD RX 6700 XT",
+      "directX": "Version 12",
+      "storage": "80 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "motogp-22": {
+    "minimum": {
+      "os": "Windows 8.1 64-Bit or later",
+      "processor": "Intel Core i3-4160 (2 * 3600) - AMD FX-4350 (4 * 4200) or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GT 640 (2048 VRAM) - Radeon R7 250 (2048 VRAM) or equivalent",
+      "directX": "Version 11",
+      "storage": "30 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 8.1 64-Bit or later",
+      "processor": "Intel Core i5-7600K (4 * 3800) - AMD FX-9590 (8 * 4700) or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1050 Ti (4096 VRAM) - Radeon RX 580 (8192 VRAM) or equivalent",
+      "directX": "Version 11",
+      "storage": "30 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "motogp-23": {
+    "minimum": {
+      "os": "Windows 8 x64",
+      "processor": "Intel Core i5-4590 (4 * 3300) or equivalent | AMD FX-4350 (4 * 4200) equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1050 (2048 MB) | Radeon RX 460 (4096 MB)",
+      "storage": "22 GB available space"
+    },
+    "recommended": {
+      "os": "Windows 10 x64",
+      "processor": "Intel Core i3-10100 (4 * 3600) or equivalent | AMD Ryzen 5 1500X (4 * 3500) or equivalent",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1660 Ti (6144 MB) | Radeon RX 5700 (8192 MB)",
+      "storage": "22 GB available space"
+    },
+    "requirementsSource": "Steam"
+  },
+  "nba-2k23": {
+    "minimum": {
+      "os": "Windows 7 64-bit, Windows 8.1 64-bit or Windows 10 64-bit",
+      "processor": "Intel Core i3-2100 @ 3.10 GHz/ AMD FX-4100 @ 3.60 GHz or better",
+      "memory": "4 GB RAM",
+      "graphics": "NVIDIA GeForce GT 450 1GB/ ATI Radeon HD 7770 1 GB or better",
+      "directX": "Version 11",
+      "storage": "110 GB available space",
+      "additionalNotes": "Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2012. In order to play NBA 2K23 on PC, you need a processor capable of supporting SSE 4.2 and AVX."
+    },
+    "recommended": {
+      "os": "Windows 7 64-bit, Windows 8.1 64-bit or Windows 10 64-bit",
+      "processor": "Intel Core i5-4430 @ 3 GHz/ AMD FX-8370 @ 3.4 GHz or better",
+      "memory": "8 GB RAM",
+      "graphics": "NVIDIA GeForce GTX 770 2GB/ ATI Radeon R9 270 2GB or better",
+      "directX": "Version 11",
+      "storage": "110 GB available space",
+      "additionalNotes": "Dual-analog Gamepad recommended. Initial installation requires one-time internet connection for Steam authentication; software installations required (included with the game) include DirectX and Visual C++ Redistributable 2012. In order to play NBA 2K23 on PC, you need a processor capable of supporting SSE 4.2 and AVX."
+    },
+    "requirementsSource": "Steam"
+  },
+  "wwe-2k23": {
+    "minimum": {
+      "os": "Windows 10 64-bit",
+      "processor": "Intel Core i5-3550 / AMD FX 8150",
+      "memory": "8 GB RAM",
+      "graphics": "GeForce GTX 1060 / Radeon RX 480",
+      "directX": "Version 12",
+      "storage": "80 GB available space",
+      "additionalNotes": "SSD recommended, AVX - Compatible processor"
+    },
+    "recommended": {
+      "os": "Windows 10 64-bit",
+      "processor": "Intel i7-4790 / AMD FX 8350",
+      "memory": "16 GB RAM",
+      "graphics": "GeForce GTX 1070 / Radeon RX 580",
+      "directX": "Version 12",
+      "storage": "80 GB available space",
+      "additionalNotes": "SSD recommended, AVX - Compatible processor"
     },
     "requirementsSource": "Steam"
   },

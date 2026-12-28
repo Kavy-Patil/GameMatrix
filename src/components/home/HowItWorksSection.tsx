@@ -1,6 +1,8 @@
 import React from 'react';
 import { Compass, MousePointerClick, MessageSquarePlus, UserCheck, KeyRound, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { catalogService } from '../../services/catalogService';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 const STEPS = [
   {
@@ -41,6 +43,8 @@ const STEPS = [
 ];
 
 export const HowItWorksSection: React.FC = () => {
+  useCatalogVersion();
+
   return (
     <section id="how-it-works" className="py-20 border-t border-white/[0.06] relative scroll-mt-20">
       {/* Subtle background glow */}
@@ -105,7 +109,7 @@ export const HowItWorksSection: React.FC = () => {
               Ready to find your next favorite title?
             </h4>
             <p className="text-xs text-slate-400 mt-0.5">
-              Browse through our 70 verified PC titles and submit an enquiry in seconds.
+              Browse through our {catalogService.getAllGames().length} PC titles and submit an enquiry in seconds.
             </p>
           </div>
           <Link

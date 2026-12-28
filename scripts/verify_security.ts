@@ -12,6 +12,7 @@ import {
   checkForForbiddenCommercialFields,
   validateGameInput,
 } from '../src/utils/security';
+import { findSecrets } from './scanSecrets';
 import { isSupabaseConfigured } from '../src/lib/supabaseClient';
 import { enquiryService } from '../src/services/enquiryService';
 import { catalogService } from '../src/services/catalogService';
@@ -92,6 +93,7 @@ try {
 try {
   const details: string[] = [];
   const rlsMigration = fs.readFileSync('supabase/migrations/20260913000002_rls_policies.sql', 'utf8');
+  const fixesMigration = fs.readFileSync('supabase/migrations/20261228000007_enquiry_and_admin_fixes.sql', 'utf8');
   const hardeningMigration = fs.readFileSync('supabase/migrations/20260913000004_security_hardening.sql', 'utf8');
 
   // 1. Check RLS enabled on all 4 tables
@@ -103,6 +105,14 @@ try {
     details.push(`Verified: RLS enabled on public.${table}`);
   }
 
+  // 1b. New Supabase projects only let the API use a table after an explicit GRANT
+  const accessMigration = fs.readFileSync('supabase/migrations/20261228000008_table_access.sql', 'utf8');
+  const visitorGrants = [...accessMigration.matchAll(/GRANT ([A-Z, ]+) ON public\.(\w+) TO anon/g)].map(([, rights, table]) => `${rights} ${table}`);
+  if (visitorGrants.sort().join('; ') !== 'INSERT enquiries; SELECT games') {
+    throw new Error(`Visitors must only read games and send enquiries, but are granted: ${visitorGrants.join('; ')}`);
+  }
+  details.push('Verified: Visitors are granted exactly SELECT on games and INSERT on enquiries');
+
   // 2. Check public game read & mutation denial
   if (rlsMigration.includes('CREATE POLICY "Public games read access"') &&
       rlsMigration.includes('CREATE POLICY "Admins can insert games"') &&
@@ -113,12 +123,13 @@ try {
     throw new Error('Games table RLS policies missing or unconstrained');
   }
 
-  // 3. Check enquiry RLS constraints
-  if (rlsMigration.includes("status = 'NEW'") &&
-      rlsMigration.includes("lower(contact_method) IN ('whatsapp', 'email', 'discord', 'telegram')")) {
-    details.push("Verified: Enquiry INSERT check enforces status = 'NEW' and valid contact_method");
+  // 3. Check enquiry RLS constraints: every contact method in the form must be accepted by the database
+  const allowedMethods = /lower\(contact_method\) IN \(([^)]*)\)/.exec(fixesMigration)?.[1] ?? '';
+  const refusedMethods = ['whatsapp', 'email', 'phone'].filter((method) => !allowedMethods.includes(`'${method}'`));
+  if (fixesMigration.includes("status = 'NEW'") && allowedMethods && refusedMethods.length === 0) {
+    details.push("Verified: Enquiry INSERT check enforces status = 'NEW' and accepts every contact method in the form");
   } else {
-    throw new Error('Enquiries RLS does not enforce status = NEW or contact_method bounds');
+    throw new Error(`Enquiries RLS does not enforce status = NEW, or refuses contact methods: ${refusedMethods.join(', ')}`);
   }
 
   // 4. Check enquiry isolation (SELECT/UPDATE/DELETE only for admin_users)
@@ -156,9 +167,11 @@ try {
 try {
   const details: string[] = [];
   const hardeningMigration = fs.readFileSync('supabase/migrations/20260913000004_security_hardening.sql', 'utf8');
+  const fixesMigration = fs.readFileSync('supabase/migrations/20261228000007_enquiry_and_admin_fixes.sql', 'utf8');
 
-  if (hardeningMigration.includes('prevent_admin_self_promotion()') &&
-      hardeningMigration.includes("current_user NOT IN ('service_role', 'postgres', 'supabase_admin')")) {
+  // The function has to run as the caller (SECURITY INVOKER), otherwise current_user is always its owner
+  if (hardeningMigration.includes('EXECUTE FUNCTION public.prevent_admin_self_promotion()') &&
+      /prevent_admin_self_promotion\(\)[\s\S]*?current_user IN \('anon', 'authenticated'\)[\s\S]*?SECURITY INVOKER/.test(fixesMigration)) {
     details.push('Verified: Database trigger blocks any client-initiated INSERT/UPDATE/DELETE on admin_users');
   } else {
     throw new Error('Missing database trigger preventing admin_users self-promotion');
@@ -341,12 +354,11 @@ try {
   details.push('Verified: .env.example contains only safe placeholders');
 
   // Scan tracked files for private keys
-  const secretCheck = execSync('node "C:/Users/KAVY/.gemini/antigravity/brain/61058502-55f6-4b1c-8936-2e0045d39f34/scratch/scan_secrets.js"', { encoding: 'utf8' });
-  if (secretCheck.includes('Secret violations count: 0')) {
-    details.push('Verified: Repository-wide secret scan found 0 credentials or private keys');
-  } else {
-    throw new Error('Secret scanner detected potential credentials in tracked files');
+  const { filesChecked, leaks } = findSecrets();
+  if (leaks.length > 0) {
+    throw new Error(`Possible credentials in the project files: ${leaks.join('; ')}`);
   }
+  details.push(`Verified: Repository-wide secret scan of ${filesChecked} files found 0 credentials or private keys`);
 
   recordResult('Secret Scan', 'PASS', details);
 } catch (err: any) {
@@ -383,24 +395,32 @@ try {
 // ----------------------------------------------------
 try {
   const details: string[] = [];
-  const indexHtml = fs.readFileSync('index.html', 'utf8');
+  // Sent by Firebase Hosting. Browsers ignore frame-ancestors and nosniff when they are only in the HTML.
+  const { hosting } = JSON.parse(fs.readFileSync('firebase.json', 'utf8'));
+  const headers: Record<string, string> = Object.fromEntries(
+    hosting.headers
+      .filter((rule: { source: string }) => rule.source === '**')
+      .flatMap((rule: { headers: Array<{ key: string; value: string }> }) => rule.headers.map((h) => [h.key, h.value]))
+  );
 
   // Check CSP
-  if (!indexHtml.includes('http-equiv="Content-Security-Policy"')) {
-    throw new Error('Missing Content-Security-Policy in index.html');
+  const csp = headers['Content-Security-Policy'] ?? '';
+  const scriptSources = /script-src ([^;]*)/.exec(csp)?.[1];
+  if (!scriptSources) {
+    throw new Error('Missing Content-Security-Policy with script-src in firebase.json');
   }
-  if (indexHtml.includes("'unsafe-eval'")) {
-    throw new Error("Content-Security-Policy contains forbidden 'unsafe-eval'");
+  if (/'unsafe-(?:eval|inline)'/.test(scriptSources)) {
+    throw new Error(`Content-Security-Policy allows unsafe scripts: ${scriptSources}`);
   }
-  details.push("Verified: Content-Security-Policy active and prohibits 'unsafe-eval'");
+  details.push("Verified: Content-Security-Policy active and prohibits 'unsafe-eval' and inline scripts");
 
   // Check other headers
-  if (indexHtml.includes('http-equiv="X-Content-Type-Options" content="nosniff"') &&
-      indexHtml.includes('name="referrer" content="strict-origin-when-cross-origin"') &&
-      indexHtml.includes("frame-ancestors 'none'")) {
+  if (headers['X-Content-Type-Options'] === 'nosniff' &&
+      headers['Referrer-Policy'] === 'strict-origin-when-cross-origin' &&
+      csp.includes("frame-ancestors 'none'")) {
     details.push('Verified: X-Content-Type-Options nosniff, Referrer-Policy strict-origin, and frame-ancestors none active');
   } else {
-    throw new Error('Missing standard security headers in index.html');
+    throw new Error('Missing standard security headers in firebase.json');
   }
 
   recordResult('Security Headers', 'PASS', details);
@@ -479,12 +499,12 @@ try {
   }
   details.push('Verified: All 805 games have valid slugs, platforms, and genres adhering to taxonomy');
 
-  // Check artwork health metrics (735 verified CDN, 70 branded fallback, 0 missing)
+  // Check artwork health metrics (at least 778 verified CDN, the rest branded fallback, 0 missing)
   const artworkHealth = artworkService.getArtworkHealthBreakdown(games);
   if (artworkHealth.missing > 0) {
     throw new Error(`Detected ${artworkHealth.missing} games with completely missing artwork`);
   }
-  if (artworkHealth.verified !== 735 || artworkHealth.fallback !== 70) {
+  if (artworkHealth.verified < 778 || artworkHealth.verified + artworkHealth.fallback !== games.length) {
     throw new Error(`Artwork health count unexpected: verified=${artworkHealth.verified}, fallback=${artworkHealth.fallback}`);
   }
   details.push(`Verified: Artwork health verified (${artworkHealth.verified} verified CDN [${((artworkHealth.verified / artworkHealth.total) * 100).toFixed(1)}%], ${artworkHealth.fallback} branded fallback [${((artworkHealth.fallback / artworkHealth.total) * 100).toFixed(1)}%], ${artworkHealth.missing} missing [0.0%])`);

@@ -1,5 +1,6 @@
-import React, { useState } from 'react';
-import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
+import React, { lazy, Suspense, useState } from 'react';
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from 'react-router-dom';
+import { Loader2 } from 'lucide-react';
 import { ToastProvider } from './context/ToastContext';
 import { CartProvider } from './context/CartContext';
 import { WishlistProvider } from './context/WishlistContext';
@@ -13,28 +14,23 @@ import { CartDrawer } from './components/cart/CartDrawer';
 import { WishlistDrawer } from './components/wishlist/WishlistDrawer';
 import { ToastContainer } from './components/common/Toast';
 import { ScrollToTop } from './components/common/ScrollToTop';
+import { ErrorBoundary } from './components/common/ErrorBoundary';
 
 import { Home } from './pages/Home';
 import { Store } from './pages/Store';
 import { GameDetails } from './pages/GameDetails';
 import { Categories } from './pages/Categories';
-import { Deals } from './pages/Deals';
+import { Highlights } from './pages/Highlights';
+import { PrivacyPolicy, TermsOfService } from './pages/Legal';
 import { Support } from './pages/Support';
 import { NotFound } from './pages/NotFound';
 
-import { AdminDashboard } from './pages/admin/AdminDashboard';
-import { AdminGames } from './pages/admin/AdminGames';
-import { AdminGameForm } from './pages/admin/AdminGameForm';
-import { AdminGameImport } from './pages/admin/AdminGameImport';
-import { AdminEnquiries } from './pages/admin/AdminEnquiries';
-import { AdminAuditLogs } from './pages/admin/AdminAuditLogs';
-import { AdminLogin } from './pages/admin/AdminLogin';
-import { AdminProtectedRoute } from './components/admin/AdminProtectedRoute';
+const AdminRoutes = lazy(() => import('./pages/admin/AdminRoutes'));
 
 const AppContent: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const location = useLocation();
-  const isAdmin = location.pathname.startsWith('/admin');
+  const isAdmin = /^\/admin(\/|$)/.test(location.pathname);
 
   return (
     <div className="flex flex-col min-h-screen bg-[#080a10] text-slate-100 selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -57,65 +53,26 @@ const AppContent: React.FC = () => {
           <Route path="/store" element={<Store />} />
           <Route path="/game/:id" element={<GameDetails />} />
           <Route path="/categories" element={<Categories />} />
-          <Route path="/deals" element={<Deals />} />
+          <Route path="/highlights" element={<Highlights />} />
           <Route path="/support" element={<Support />} />
+          <Route path="/privacy" element={<PrivacyPolicy />} />
+          <Route path="/terms" element={<TermsOfService />} />
+          {/* The old address of the highlights page */}
+          <Route path="/deals" element={<Navigate to="/highlights" replace />} />
 
           {/* Admin Authentication & Management Routes */}
-          <Route path="/admin/login" element={<AdminLogin />} />
           <Route
-            path="/admin"
+            path="/admin/*"
             element={
-              <AdminProtectedRoute>
-                <AdminDashboard />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/games"
-            element={
-              <AdminProtectedRoute>
-                <AdminGames />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/games/new"
-            element={
-              <AdminProtectedRoute>
-                <AdminGameForm isNew={true} />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/games/:id/edit"
-            element={
-              <AdminProtectedRoute>
-                <AdminGameForm isNew={false} />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/games/import"
-            element={
-              <AdminProtectedRoute>
-                <AdminGameImport />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/enquiries"
-            element={
-              <AdminProtectedRoute>
-                <AdminEnquiries />
-              </AdminProtectedRoute>
-            }
-          />
-          <Route
-            path="/admin/audit"
-            element={
-              <AdminProtectedRoute>
-                <AdminAuditLogs />
-              </AdminProtectedRoute>
+              <Suspense
+                fallback={
+                  <div className="min-h-screen flex items-center justify-center" role="status" aria-label="Loading">
+                    <Loader2 className="w-6 h-6 animate-spin text-cyan-400" />
+                  </div>
+                }
+              >
+                <AdminRoutes />
+              </Suspense>
             }
           />
 
@@ -137,20 +94,22 @@ const AppContent: React.FC = () => {
 
 export const App: React.FC = () => {
   return (
-    <AuthProvider>
-      <ToastProvider>
-        <CartProvider>
-          <WishlistProvider>
-            <EnquiryProvider>
-              <BrowserRouter>
-                <ScrollToTop />
-                <AppContent />
-              </BrowserRouter>
-            </EnquiryProvider>
-          </WishlistProvider>
-        </CartProvider>
-      </ToastProvider>
-    </AuthProvider>
+    <ErrorBoundary>
+      <AuthProvider>
+        <ToastProvider>
+          <CartProvider>
+            <WishlistProvider>
+              <EnquiryProvider>
+                <BrowserRouter>
+                  <ScrollToTop />
+                  <AppContent />
+                </BrowserRouter>
+              </EnquiryProvider>
+            </WishlistProvider>
+          </CartProvider>
+        </ToastProvider>
+      </AuthProvider>
+    </ErrorBoundary>
   );
 };
 

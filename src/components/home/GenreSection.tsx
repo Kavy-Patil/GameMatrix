@@ -2,9 +2,13 @@ import React from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Compass, ArrowRight } from 'lucide-react';
 import { GENRES } from '../../data/genres';
+import { catalogService } from '../../services/catalogService';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 export const GenreSection: React.FC = () => {
   const navigate = useNavigate();
+  useCatalogVersion();
+  const { genreDistribution } = catalogService.getCatalogStats();
 
   const handleGenreClick = (genreId: string) => {
     navigate(`/store?genre=${encodeURIComponent(genreId)}`);
@@ -29,9 +33,9 @@ export const GenreSection: React.FC = () => {
           </div>
         </div>
 
-        {/* 10 Genres Grid */}
+        {/* Genres Grid */}
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
-          {GENRES.map((genre) => (
+          {GENRES.filter((genre) => genreDistribution[genre.id] > 0).map((genre) => (
             <button
               key={genre.id}
               onClick={() => handleGenreClick(genre.id)}

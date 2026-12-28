@@ -58,7 +58,7 @@ assert(res1.overallOutcome === 'INSUFFICIENT_DATA', 'Outcome is INSUFFICIENT_DAT
 assert(res1.confidence === 'INSUFFICIENT', 'Confidence is INSUFFICIENT');
 assert(res1.isComplete === false, 'isComplete is false');
 
-// Test 2: Below Minimum RAM
+// Test 2: Browsers never report more than 8 GB, so 8 GB can mean 32 GB. That must not count as too little.
 console.log('\nTest 2: Below Minimum RAM Detection');
 const lowRamProfile: UserHardwareProfile = {
   detected: {
@@ -71,9 +71,12 @@ const lowRamProfile: UserHardwareProfile = {
   },
 };
 const res2 = compatibilityService.evaluateCompatibility(completeSpecs, lowRamProfile);
-assert(res2.overallOutcome === 'DOES_NOT_MEET', 'Outcome is DOES_NOT_MEET when detected RAM (8GB) < minimum RAM (12GB)');
+assert(res2.overallOutcome === 'INSUFFICIENT_DATA', 'Asks for the RAM when the browser reports 8GB and the minimum is 12GB');
 const ramComp2 = res2.comparisons.find((c) => c.component === 'RAM');
-assert(ramComp2?.status === 'below_minimum', 'RAM component status is below_minimum');
+assert(ramComp2?.status === 'unknown' && ramComp2.needsInput === true, 'RAM is unknown and can be entered by hand');
+const res2b = compatibilityService.evaluateCompatibility(completeSpecs, { ...lowRamProfile, manualRamGb: 8 });
+assert(res2b.overallOutcome === 'DOES_NOT_MEET', 'Outcome is DOES_NOT_MEET when the entered RAM (8GB) < minimum RAM (12GB)');
+assert(res2b.comparisons.find((c) => c.component === 'RAM')?.status === 'below_minimum', 'RAM component status is below_minimum');
 
 // Test 3: Meets Minimum, Below Recommended (May Require Lower Settings)
 console.log('\nTest 3: Meets Minimum, Below Recommended');
@@ -86,7 +89,10 @@ const midTierProfile: UserHardwareProfile = {
     os: 'Windows 10 / 11 64-bit',
     graphicsApi: 'WebGL 2.0',
   },
+  manualCpu: 'Intel Core i5-8400',
 };
+const noCpu = compatibilityService.evaluateCompatibility(completeSpecs, { detected: midTierProfile.detected });
+assert(noCpu.overallOutcome === 'INSUFFICIENT_DATA', 'Asks for the processor when 8 logical cores are not proof enough');
 const res3 = compatibilityService.evaluateCompatibility(completeSpecs, midTierProfile);
 assert(res3.overallOutcome === 'MAY_REQUIRE_LOWER_SETTINGS', 'Outcome is MAY_REQUIRE_LOWER_SETTINGS when RAM and GPU are at minimum tier');
 const ramComp3 = res3.comparisons.find((c) => c.component === 'RAM');
@@ -131,6 +137,13 @@ const indieProfile: UserHardwareProfile = {
 };
 const res5 = compatibilityService.evaluateCompatibility(minOnlySpecs, indieProfile);
 assert(res5.overallOutcome === 'SHOULD_RUN', 'Outcome is SHOULD_RUN when minimum specs are comfortably exceeded');
+
+// Test 5b: A laptop can have a second, faster card that the browser does not use
+console.log('\nTest 5b: Built-in Graphics Below Minimum');
+for (const gpuRenderer of ['AMD Radeon 740M Graphics', 'AMD Radeon 780M', 'Intel UHD Graphics 620', 'Intel Iris Xe Graphics']) {
+  const builtIn = compatibilityService.compareGPU({ detected: { deviceMemoryApproximated: true, gpuRenderer } }, 'NVIDIA GeForce GTX 1060', undefined);
+  assert(builtIn.status === 'below_minimum' && /separate NVIDIA or AMD card/.test(builtIn.notes ?? ''), `Mentions a separate card for ${gpuRenderer}`);
+}
 
 // Test 6: Missing CPU / Unidentified GPU Graceful Handling
 console.log('\nTest 6: Missing CPU & Unidentified GPU (Browser Boundary)');

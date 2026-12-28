@@ -69,7 +69,12 @@ export interface Game {
   popular: boolean;
   searchableTags: string[];
   tags?: string[];
+  /** 0-5, or 0 when the game has not been rated */
   rating: number;
+  /** Steam user reviews: share that are positive (0-100) and how many there are */
+  steamReviews?: { positive: number; total: number };
+  /** True when releaseDate is the day the game arrived on Steam */
+  releaseDateIsSteam?: boolean;
 }
 
 export type SortOption = 'featured' | 'popular' | 'newest' | 'alphabetical';

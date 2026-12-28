@@ -1,12 +1,15 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Heart, MessageSquarePlus, Star, ArrowUpRight, Cpu } from 'lucide-react';
+import { Heart, MessageSquarePlus, ArrowUpRight, Cpu } from 'lucide-react';
 import { Game } from '../../types/game';
 import { PromoBadgeComponent, PlatformBadge, GenreBadge } from '../common/Badge';
 import { ImageWithFallback } from '../common/ImageWithFallback';
 import { useWishlist } from '../../context/WishlistContext';
 import { useEnquiry } from '../../context/EnquiryContext';
 import { artworkService } from '../../services/artworkService';
+import { isNewRelease } from '../../data/catalog/facts';
+import { getGameSummary } from '../../utils/gameText';
+import { SteamReviewScore } from './SteamReviewScore';
 
 interface GameCardProps {
   game: Game;
@@ -20,7 +23,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, className = '' }) => {
   const wishlisted = isWishlisted(game.id);
   const coverUrl = artworkService.getCoverUrl(game);
 
-  const displayBadge = game.badges && game.badges.length > 0 ? game.badges[0] : game.badge;
+  const displayBadge = game.badges[0] ?? game.badge ?? (isNewRelease(game) ? 'NEW' : undefined);
 
   return (
     <div
@@ -80,14 +83,9 @@ export const GameCard: React.FC<GameCardProps> = ({ game, className = '' }) => {
       {/* Card Body */}
       <div className="flex flex-1 flex-col p-4 sm:p-5">
         {/* Optional Rating / Release Meta */}
-        {(game.rating > 0 || game.releaseDate) && (
+        {(game.steamReviews || game.releaseDate) && (
           <div className="flex items-center justify-between gap-2 mb-1.5">
-            {game.rating > 0 ? (
-              <div className="flex items-center gap-1 text-amber-400 text-xs font-semibold">
-                <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                <span>{game.rating.toFixed(1)}</span>
-              </div>
-            ) : <div />}
+            {game.steamReviews ? <SteamReviewScore reviews={game.steamReviews} /> : <div />}
             {game.releaseDate ? (
               <span className="text-[11px] text-slate-400 font-mono">
                 {game.releaseDate}
@@ -107,7 +105,7 @@ export const GameCard: React.FC<GameCardProps> = ({ game, className = '' }) => {
         </Link>
 
         <p className="mt-1 text-xs text-slate-400 line-clamp-2 leading-relaxed flex-1">
-          {game.shortDescription || game.tagline || game.description || `Official PC release available on ${game.platform.toUpperCase()} in the ${game.genre.toUpperCase()} catalog.`}
+          {getGameSummary(game)}
         </p>
 
         {Boolean(

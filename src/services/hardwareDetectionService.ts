@@ -34,7 +34,8 @@ export const hardwareDetectionService = {
 
     const ua = navigator.userAgent || '';
     detected.browser = this.parseBrowser(ua);
-    detected.os = this.parseOS(ua);
+    detected.os = await this.detectOS(ua);
+    detected.isMobile = this.isMobileDevice(ua);
 
     onStep?.({
       id: 'browser_env',
@@ -42,6 +43,17 @@ export const hardwareDetectionService = {
       status: 'completed',
       detail: `${detected.os || 'Unknown OS'} • ${detected.browser || 'Modern Browser'}`,
     });
+
+    // A phone's own processor and memory would give a misleading answer about the person's PC
+    if (detected.isMobile) {
+      onStep?.({
+        id: 'mobile',
+        label: 'You are on a phone or tablet, so its hardware was not used',
+        status: 'skipped',
+        detail: 'Enter your PC parts instead',
+      });
+      return detected;
+    }
 
     // --- Step 2: Detect Logical CPU Cores ---
     onStep?.({
@@ -134,39 +146,17 @@ export const hardwareDetectionService = {
     let renderer: string | undefined;
     let vendor: string | undefined;
 
-    // 1. Attempt WebGPU detection if supported
-    if (typeof navigator !== 'undefined' && 'gpu' in navigator && (navigator as any).gpu) {
-      try {
-        const adapter = await (navigator as any).gpu.requestAdapter();
-        if (adapter) {
-          api = 'WebGPU Ready';
-          // Modern Chromium may expose adapter info
-          const info = adapter.info || (await adapter.requestAdapterInfo?.());
-          if (info) {
-            if (info.vendor) vendor = this.cleanGpuString(info.vendor);
-            if (info.device || info.description || info.architecture) {
-              renderer = this.cleanGpuString(info.description || info.device || info.architecture);
-            }
-          }
-        }
-      } catch {
-        // WebGPU request failed or denied; fallback to WebGL
-      }
-    }
-
-    // 2. Fallback to WebGL / WebGL 2 if WebGPU did not yield full renderer
-    if (!renderer && typeof document !== 'undefined') {
+    // 1. WebGL gives the name of the card. Ask for the faster card on laptops that have two.
+    if (typeof document !== 'undefined') {
       try {
         const canvas = document.createElement('canvas');
+        const options: WebGLContextAttributes = { powerPreference: 'high-performance' };
         const gl =
-          (canvas.getContext('webgl2') as WebGL2RenderingContext) ||
-          (canvas.getContext('webgl') as WebGLRenderingContext) ||
-          (canvas.getContext('experimental-webgl') as WebGLRenderingContext);
+          (canvas.getContext('webgl2', options) as WebGL2RenderingContext) ||
+          (canvas.getContext('webgl', options) as WebGLRenderingContext);
 
         if (gl) {
-          if (api === 'Not Available') {
-            api = gl instanceof WebGL2RenderingContext ? 'WebGL 2.0' : 'WebGL 1.0';
-          }
+          api = gl instanceof WebGL2RenderingContext ? 'WebGL 2.0' : 'WebGL 1.0';
 
           const ext = gl.getExtension('WEBGL_debug_renderer_info');
           if (ext) {
@@ -184,10 +174,18 @@ export const hardwareDetectionService = {
               renderer = this.cleanGpuRenderer(basicRenderer);
             }
           }
+          gl.getExtension('WEBGL_lose_context')?.loseContext();
         }
       } catch {
         // WebGL context creation failed; keep graceful defaults
       }
+    }
+
+    // 2. WebGPU shows newer graphics support. It only gives a code name such as "ampere", so it is not used for the card.
+    try {
+      if (await (navigator as any).gpu?.requestAdapter()) api = 'WebGPU Ready';
+    } catch {
+      // WebGPU is blocked or not supported
     }
 
     return { renderer, vendor, api };
@@ -198,7 +196,7 @@ export const hardwareDetectionService = {
    */
   cleanGpuRenderer(raw: string): string {
     if (!raw) return '';
-    let cleaned = raw.trim();
+    let cleaned = raw.replace(/\s*\(0x[0-9a-f]+\)/gi, '').replace(/\((?:R|TM)\)/gi, '').trim();
 
     // Parse ANGLE wrapper strings like "ANGLE (NVIDIA, NVIDIA GeForce RTX 3080 Direct3D11 vs_5_0 ps_5_0, D3D11)"
     const angleMatch = cleaned.match(/ANGLE\s*\([^,]+,\s*([^,]+?)(?:\s+(?:Direct3D|OpenGL|Vulkan|Metal)[^)]*)?\)/i);
@@ -218,19 +216,41 @@ export const hardwareDetectionService = {
     return raw.replace(/[<>'"`;]/g, '').trim();
   },
 
+  isMobileDevice(ua: string): boolean {
+    // An iPad pretends to be a Mac, but a Mac has no touch screen
+    const isIpad = /Macintosh/i.test(ua) && navigator.maxTouchPoints > 1;
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || isIpad;
+  },
+
   /**
-   * Simple, honest operating system parser from user-agent.
+   * Chrome and Edge can tell Windows 11 from Windows 10; other browsers cannot.
    */
-  parseOS(ua: string): string {
-    if (/Windows NT 10\.0/i.test(ua)) {
-      return 'Windows 10 / 11 64-bit';
+  async detectOS(ua: string): Promise<string | undefined> {
+    const parsed = this.parseOS(ua);
+    if (parsed !== 'Windows 10 or 11') return parsed;
+    try {
+      const { platformVersion } = await (navigator as any).userAgentData.getHighEntropyValues(['platformVersion']);
+      const major = parseInt(platformVersion, 10);
+      return major >= 13 ? 'Windows 11' : major > 0 ? 'Windows 10' : parsed;
+    } catch {
+      return parsed;
     }
-    if (/Windows NT 6\.3/i.test(ua)) return 'Windows 8.1 64-bit';
-    if (/Windows NT 6\.1/i.test(ua)) return 'Windows 7 64-bit';
+  },
+
+  /**
+   * Operating system from the user-agent, or undefined when it is not clear.
+   */
+  parseOS(ua: string): string | undefined {
+    if (/Windows NT 10\.0/i.test(ua)) return 'Windows 10 or 11';
+    if (/Windows NT 6\.3/i.test(ua)) return 'Windows 8.1';
+    if (/Windows NT 6\.2/i.test(ua)) return 'Windows 8';
+    if (/Windows NT 6\.1/i.test(ua)) return 'Windows 7';
+    if (/Android/i.test(ua)) return 'Android';
+    if (/iPhone|iPad|iPod/i.test(ua)) return 'iOS';
     if (/Mac OS X/i.test(ua)) return 'macOS';
-    if (/Linux/i.test(ua)) return 'Linux PC';
     if (/CrOS/i.test(ua)) return 'ChromeOS';
-    return 'Windows PC';
+    if (/Linux/i.test(ua)) return 'Linux';
+    return undefined;
   },
 
   /**
@@ -238,10 +258,10 @@ export const hardwareDetectionService = {
    */
   parseBrowser(ua: string): string {
     if (/Edg\//i.test(ua)) return 'Microsoft Edge';
+    if (/OPR\//i.test(ua)) return 'Opera';
     if (/Chrome\//i.test(ua)) return 'Google Chrome';
     if (/Firefox\//i.test(ua)) return 'Mozilla Firefox';
-    if (/Safari\//i.test(ua) && !/Chrome\//i.test(ua)) return 'Apple Safari';
-    if (/Opera|OPR\//i.test(ua)) return 'Opera';
-    return 'Desktop Web Browser';
+    if (/Safari\//i.test(ua)) return 'Apple Safari';
+    return 'Web browser';
   },
 };

@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { X, Search, Shield, Heart, ShoppingCart, User, ChevronRight } from 'lucide-react';
-import { useCart } from '../../context/CartContext';
+import { X, Search, Shield, Heart, User, ChevronRight } from 'lucide-react';
 import { useWishlist } from '../../context/WishlistContext';
+import { enquiryService } from '../../services/enquiryService';
+import { useDialog } from '../../hooks/useDialog';
 
 interface MobileMenuProps {
   isOpen: boolean;
@@ -11,9 +12,9 @@ interface MobileMenuProps {
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
   const [searchQuery, setSearchQuery] = useState('');
-  const { totalCount, setIsCartOpen } = useCart();
-  const { wishlistIds, setIsWishlistOpen } = useWishlist();
+  const { wishlistGames, setIsWishlistOpen } = useWishlist();
   const navigate = useNavigate();
+  const panelRef = useDialog(isOpen, onClose);
 
   if (!isOpen) return null;
 
@@ -30,12 +31,12 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
     { name: 'Home', path: '/' },
     { name: 'Store', path: '/store' },
     { name: 'Categories', path: '/categories' },
-    { name: 'Deals', path: '/deals' },
+    { name: 'Highlights', path: '/highlights' },
     { name: 'Support', path: '/support' },
   ];
 
   return (
-    <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true">
+    <div className="fixed inset-0 z-50 md:hidden" role="dialog" aria-modal="true" aria-label="Menu">
       {/* Backdrop */}
       <div
         className="fixed inset-0 bg-black/80 backdrop-blur-sm transition-opacity"
@@ -43,7 +44,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
       />
 
       {/* Drawer */}
-      <div className="fixed inset-y-0 right-0 max-w-xs w-full bg-slate-950 border-l border-slate-800 p-6 flex flex-col justify-between shadow-2xl z-10 animate-in slide-in-from-right duration-300">
+      <div ref={panelRef} className="fixed inset-y-0 right-0 max-w-xs w-full bg-slate-950 border-l border-slate-800 p-6 flex flex-col justify-between gap-6 overflow-y-auto shadow-2xl z-10 animate-in slide-in-from-right duration-300">
         <div>
           {/* Header */}
           <div className="flex items-center justify-between pb-6 border-b border-slate-800">
@@ -69,6 +70,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
             <input
               type="text"
+              aria-label="Search games"
               placeholder="Search catalog..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
@@ -109,7 +111,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
               className="flex items-center justify-center gap-2 py-2.5 px-3 rounded-lg bg-slate-900 border border-slate-800 text-xs font-semibold text-slate-300 hover:text-white"
             >
               <Heart className="w-4 h-4 text-rose-400" />
-              <span>Wishlist ({wishlistIds.length})</span>
+              <span>Wishlist ({wishlistGames.length})</span>
             </button>
             <button
               onClick={() => {
@@ -126,10 +128,10 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose }) => {
           <div className="flex items-center justify-between p-3 rounded-lg bg-slate-900/60 border border-slate-800 text-xs text-slate-400">
             <div className="flex items-center gap-2">
               <User className="w-4 h-4 text-slate-400" />
-              <span>Direct Enquiry Mode</span>
+              <span>Online Enquiries</span>
             </div>
             <span className="text-[10px] uppercase font-mono tracking-wide px-1.5 py-0.5 rounded bg-slate-800 text-cyan-400">
-              Active
+              {enquiryService.isOpen() ? 'Open' : 'Not open yet'}
             </span>
           </div>
         </div>

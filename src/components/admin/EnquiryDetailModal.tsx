@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
-import { X, CheckCircle2, Clock, MessageSquare, Mail, Phone, ShieldCheck, Copy, Check } from 'lucide-react';
+import { X, MessageSquare, Mail, Phone, ShieldCheck, Copy, Check, Trash2 } from 'lucide-react';
 import { Enquiry, EnquiryStatus } from '../../types/enquiry';
 import { getPlatformName } from '../../data/platforms';
 import { PlatformId } from '../../types/game';
+import { useDialog } from '../../hooks/useDialog';
 
 interface EnquiryDetailModalProps {
   isOpen: boolean;
   enquiry: Enquiry | null;
   onClose: () => void;
   onStatusChange: (id: string, newStatus: EnquiryStatus) => void;
-  onNotesChange?: (id: string, notes: string) => void;
+  /** Resolves to whether the notes were saved */
+  onNotesChange: (id: string, notes: string) => Promise<boolean>;
+  onDelete: (id: string) => Promise<void>;
 }
 
 const STATUS_COLORS: Record<EnquiryStatus, { bg: string; text: string; border: string }> = {
@@ -27,37 +30,53 @@ export const EnquiryDetailModal: React.FC<EnquiryDetailModalProps> = ({
   onClose,
   onStatusChange,
   onNotesChange,
+  onDelete,
 }) => {
   const [copied, setCopied] = useState(false);
   const [notes, setNotes] = useState(enquiry?.adminNotes || '');
   const [savingNotes, setSavingNotes] = useState(false);
   const [notesSaved, setNotesSaved] = useState(false);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const dialogRef = useDialog(isOpen && enquiry !== null, onClose);
 
+  // Only for a different enquiry: changing the status must not throw away notes that are being typed
   React.useEffect(() => {
-    if (enquiry) {
-      setNotes(enquiry.adminNotes || '');
-      setNotesSaved(false);
-    }
-  }, [enquiry]);
+    setNotes(enquiry?.adminNotes || '');
+    setNotesSaved(false);
+    setConfirmingDelete(false);
+  }, [enquiry?.id]);
 
   if (!isOpen || !enquiry) return null;
 
   const handleCopy = (text: string) => {
-    navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard.writeText(text).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      },
+      () => undefined
+    );
   };
 
   const handleSaveNotes = async () => {
     setSavingNotes(true);
     try {
-      if (onNotesChange) {
-        onNotesChange(enquiry.id, notes);
+      if (await onNotesChange(enquiry.id, notes)) {
+        setNotesSaved(true);
+        setTimeout(() => setNotesSaved(false), 2500);
       }
-      setNotesSaved(true);
-      setTimeout(() => setNotesSaved(false), 2500);
     } finally {
       setSavingNotes(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    setDeleting(true);
+    try {
+      await onDelete(enquiry.id);
+    } finally {
+      setDeleting(false);
     }
   };
 
@@ -72,7 +91,7 @@ export const EnquiryDetailModal: React.FC<EnquiryDetailModalProps> = ({
     >
       <div className="fixed inset-0 bg-black/85 backdrop-blur-sm" onClick={onClose} />
 
-      <div className="relative w-full max-w-lg bg-[#0e1320] border border-white/[0.12] rounded-2xl shadow-2xl z-10 overflow-hidden max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
+      <div ref={dialogRef} className="relative w-full max-w-lg bg-[#0e1320] border border-white/[0.12] rounded-2xl shadow-2xl z-10 overflow-hidden max-h-[90vh] flex flex-col animate-in zoom-in-95 duration-200">
         {/* Header */}
         <div className="p-5 border-b border-slate-800 flex items-center justify-between bg-slate-950/60 shrink-0">
           <div>
@@ -227,6 +246,44 @@ export const EnquiryDetailModal: React.FC<EnquiryDetailModalProps> = ({
                 );
               })}
             </div>
+          </div>
+
+          {/* Permanent Deletion */}
+          <div className="pt-3 border-t border-slate-800">
+            {confirmingDelete ? (
+              <div className="p-3 rounded-xl bg-rose-500/10 border border-rose-500/30 space-y-3">
+                <p className="text-rose-200 leading-relaxed">
+                  Delete this enquiry and the contact details of {enquiry.customerName}? This cannot be undone.
+                </p>
+                <div className="flex justify-end gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setConfirmingDelete(false)}
+                    disabled={deleting}
+                    className="px-3 py-1.5 rounded-lg font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 disabled:opacity-50"
+                  >
+                    Keep It
+                  </button>
+                  <button
+                    type="button"
+                    onClick={handleDelete}
+                    disabled={deleting}
+                    className="px-3 py-1.5 rounded-lg font-bold bg-rose-600 hover:bg-rose-500 text-white disabled:opacity-50"
+                  >
+                    {deleting ? 'Deleting...' : 'Delete for Good'}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setConfirmingDelete(true)}
+                className="flex items-center gap-1.5 text-rose-300 hover:text-rose-200 font-semibold"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                <span>Delete this enquiry</span>
+              </button>
+            )}
           </div>
         </div>
 

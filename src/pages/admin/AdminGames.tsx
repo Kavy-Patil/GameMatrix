@@ -27,6 +27,7 @@ import { PlatformBadge, GenreBadge } from '../../components/common/Badge';
 import { ImageWithFallback } from '../../components/common/ImageWithFallback';
 import { GameFormModal } from '../../components/admin/GameFormModal';
 import { GameDetailModal } from '../../components/admin/GameDetailModal';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 const ITEMS_PER_PAGE = 15;
 
@@ -37,9 +38,9 @@ export const AdminGames: React.FC = () => {
   const [platformFilter, setPlatformFilter] = useState<string>('ALL');
   const [genreFilter, setGenreFilter] = useState<string>('ALL');
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
-  const [artworkFilter, setArtworkFilter] = useState<string>('ALL');
+  const [artworkFilter, setArtworkFilter] = useState<string>(searchParams.get('artwork') || 'ALL');
   const [requirementsFilter, setRequirementsFilter] = useState<string>(searchParams.get('requirements') || 'ALL');
-  const [currentPage, setCurrentPage] = useState(1);
+  const [requestedPage, setCurrentPage] = useState(1);
 
   // Modals state
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -49,13 +50,11 @@ export const AdminGames: React.FC = () => {
   const [isDeleting, setIsDeleting] = useState(false);
   const [deleteError, setDeleteError] = useState<string | null>(null);
 
-  // Version counter to force re-render when a game is added/edited
-  const [version, setVersion] = useState(0);
+  // Changes whenever a game is added, edited or removed
+  const catalogVersion = useCatalogVersion();
 
   // Filtered games list
   const filteredGames = useMemo(() => {
-    // Reference version to recompute when catalog mutates
-    void version;
     let list = catalogService.searchCatalogAdmin(searchQuery, {
       platform: platformFilter,
       genre: genreFilter,
@@ -68,10 +67,12 @@ export const AdminGames: React.FC = () => {
       list = list.filter((g) => getGameRequirementsStatus(g) === requirementsFilter);
     }
     return list;
-  }, [searchQuery, platformFilter, genreFilter, statusFilter, artworkFilter, requirementsFilter, version]);
+  }, [searchQuery, platformFilter, genreFilter, statusFilter, artworkFilter, requirementsFilter, catalogVersion]);
 
   // Pagination calculation
   const totalPages = Math.ceil(filteredGames.length / ITEMS_PER_PAGE) || 1;
+  // Removing the last game of the last page leaves one page less
+  const currentPage = Math.min(requestedPage, totalPages);
   const paginatedGames = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredGames.slice(start, start + ITEMS_PER_PAGE);
@@ -87,10 +88,6 @@ export const AdminGames: React.FC = () => {
 
   const handleOpenView = (game: Game) => {
     setInspectingGame(game);
-  };
-
-  const handleMutationSuccess = () => {
-    setVersion((v) => v + 1);
   };
 
   const handleExportCSV = async () => {
@@ -115,12 +112,11 @@ export const AdminGames: React.FC = () => {
     setIsDeleting(true);
     setDeleteError(null);
     try {
-      const success = await catalogService.removeGame(gameToDelete.id);
-      if (!success) {
-        throw new Error('Failed to remove game from catalog.');
+      const result = await catalogService.removeGame(gameToDelete.id);
+      if (!result.success) {
+        throw new Error(result.error || 'Failed to remove game from catalog.');
       }
       setGameToDelete(null);
-      handleMutationSuccess();
     } catch (err: any) {
       setDeleteError(err?.message || 'Error removing game.');
     } finally {
@@ -189,6 +185,7 @@ export const AdminGames: React.FC = () => {
             {searchQuery && (
               <button
                 onClick={() => setSearchQuery('')}
+                aria-label="Clear search"
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-white"
               >
                 <X className="w-3.5 h-3.5" />
@@ -488,7 +485,7 @@ export const AdminGames: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 disabled={currentPage === 1}
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                onClick={() => setCurrentPage(currentPage - 1)}
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 aria-label="Previous page"
               >
@@ -501,7 +498,7 @@ export const AdminGames: React.FC = () => {
 
               <button
                 disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                onClick={() => setCurrentPage(currentPage + 1)}
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed"
                 aria-label="Next page"
               >
@@ -517,7 +514,7 @@ export const AdminGames: React.FC = () => {
         isOpen={isFormOpen}
         game={editingGame}
         onClose={() => setIsFormOpen(false)}
-        onSuccess={handleMutationSuccess}
+        onSuccess={() => setIsFormOpen(false)}
       />
 
       {/* Game Detail View Modal */}

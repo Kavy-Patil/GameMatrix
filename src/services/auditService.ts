@@ -6,11 +6,13 @@ export type AuditActionType =
   | 'GAME_DELETE'
   | 'ENQUIRY_STATUS_CHANGE'
   | 'ENQUIRY_NOTE_UPDATE'
+  | 'ENQUIRY_DELETE'
   | 'CATALOG_BULK_IMPORT'
   | 'CATALOG_EXPORT'
-  | 'ARTWORK_UPDATE';
+  | 'ARTWORK_UPDATE'
+  | 'ADMIN_LOGIN';
 
-export type AuditEntityType = 'game' | 'enquiry' | 'catalog' | 'artwork';
+export type AuditEntityType = 'game' | 'enquiry' | 'catalog' | 'artwork' | 'session';
 
 export interface AuditLogEntry {
   action: AuditActionType;
@@ -156,7 +158,9 @@ export const auditService = {
         query = query.lte('created_at', filters.endDate);
       }
       if (filters.search && filters.search.trim()) {
-        query = query.ilike('entity_id', `%${filters.search.trim()}%`);
+        // Quoted, so commas and brackets in the search text are not read as filter syntax
+        const pattern = `"%${filters.search.trim().replace(/[\\"]/g, '\\$&')}%"`;
+        query = query.or(`entity_id.ilike.${pattern},action.ilike.${pattern}`);
       }
 
       const { data, error, count } = await query

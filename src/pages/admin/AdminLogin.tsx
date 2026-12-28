@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useNavigate, useLocation, Link } from 'react-router-dom';
+import { Navigate, useNavigate, useLocation, Link } from 'react-router-dom';
 import { Shield, Lock, Mail, ArrowRight, AlertCircle, ArrowLeft, KeyRound, CheckCircle2, Clock } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import { Button } from '../../components/common/Button';
@@ -14,9 +14,9 @@ export const AdminLogin: React.FC = () => {
   const [password, setPassword] = useState('');
   const [submitting, setSubmitting] = useState(false);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
-  const [lockoutSeconds, setLockoutSeconds] = useState<number>(0);
+  const [lockoutSeconds, setLockoutSeconds] = useState<number>(() => checkAdminLoginThrottle().remainingLockSeconds ?? 0);
 
-  const { signIn, isBackendConnected } = useAuth();
+  const { signIn, isAdmin, isBackendConnected } = useAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const from = (location.state as any)?.from?.pathname || '/admin';
@@ -45,7 +45,6 @@ export const AdminLogin: React.FC = () => {
     const throttleCheck = checkAdminLoginThrottle();
     if (!throttleCheck.allowed) {
       setLockoutSeconds(throttleCheck.remainingLockSeconds || 60);
-      setErrorMessage(`Too many failed login attempts. Security lockout active for ${throttleCheck.remainingLockSeconds} seconds.`);
       return;
     }
 
@@ -65,12 +64,17 @@ export const AdminLogin: React.FC = () => {
       const failure = recordFailedAdminLogin();
       if (failure.locked) {
         setLockoutSeconds(failure.remainingLockSeconds || 60);
-        setErrorMessage(`Security lockout: 5 failed attempts detected. Please wait ${failure.remainingLockSeconds} seconds.`);
       } else {
         setErrorMessage(result.error || 'Authentication failed. Please check your credentials.');
       }
     }
   };
+
+  const alertMessage =
+    lockoutSeconds > 0 ? `Too many failed attempts. You can try again in ${lockoutSeconds} seconds.` : errorMessage;
+
+  // Someone who is already signed in goes straight in
+  if (isAdmin) return <Navigate to={from} replace />;
 
   return (
     <div className="min-h-screen bg-[#07090e] text-slate-100 flex flex-col justify-between p-4 sm:p-8 font-sans selection:bg-cyan-500/30 selection:text-cyan-200">
@@ -90,7 +94,7 @@ export const AdminLogin: React.FC = () => {
 
       {/* Main Card Container */}
       <div className="max-w-md w-full mx-auto my-auto py-8">
-        <div className="p-6 sm:p-8 rounded-2xl bg-[#0b0e17] border border-white/[0.08] shadow-2xl relative overflow-hidden">
+        <div className="p-6 sm:p-8 rounded-2xl bg-[#0b0e17] border border-white/[0.08] shadow-2xl relative isolate overflow-hidden">
           {/* Subtle Ambient Glow */}
           <div className="absolute top-0 right-0 w-48 h-48 bg-gradient-to-br from-cyan-500/10 to-purple-600/10 rounded-full blur-3xl -z-10 pointer-events-none" />
 
@@ -123,23 +127,25 @@ export const AdminLogin: React.FC = () => {
           )}
 
           {/* Error Alert */}
-          {errorMessage && (
-            <div className="mb-6 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
+          {alertMessage && (
+            <div role="alert" className="mb-6 p-3.5 rounded-xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-start gap-2.5">
               <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
-              <span>{errorMessage}</span>
+              <span>{alertMessage}</span>
             </div>
           )}
 
           {/* Login Form */}
           <form onSubmit={handleSubmit} className="space-y-4">
             <div>
-              <label className="block text-xs font-mono uppercase text-slate-300 mb-1.5">
+              <label htmlFor="admin-email" className="block text-xs font-mono uppercase text-slate-300 mb-1.5">
                 Administrator Email
               </label>
               <div className="relative">
                 <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
+                  id="admin-email"
                   type="email"
+                  autoComplete="username"
                   required
                   placeholder="admin@gamevault.com"
                   value={email}
@@ -150,13 +156,15 @@ export const AdminLogin: React.FC = () => {
             </div>
 
             <div>
-              <label className="block text-xs font-mono uppercase text-slate-300 mb-1.5">
+              <label htmlFor="admin-password" className="block text-xs font-mono uppercase text-slate-300 mb-1.5">
                 Password
               </label>
               <div className="relative">
                 <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
                 <input
+                  id="admin-password"
                   type="password"
+                  autoComplete="current-password"
                   required
                   placeholder="••••••••••••"
                   value={password}
@@ -170,10 +178,10 @@ export const AdminLogin: React.FC = () => {
               type="submit"
               variant="primary"
               size="md"
-              disabled={submitting}
+              disabled={submitting || !isBackendConnected || lockoutSeconds > 0}
+              icon={<KeyRound className="w-4 h-4" />}
               className="w-full mt-6 font-bold"
             >
-              <KeyRound className="w-4 h-4 mr-2" />
               {submitting ? 'AUTHENTICATING...' : 'AUTHENTICATE SESSION'}
             </Button>
           </form>

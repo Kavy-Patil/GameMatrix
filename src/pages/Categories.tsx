@@ -5,22 +5,22 @@ import { GENRES } from '../data/genres';
 import { PLATFORMS } from '../data/platforms';
 import { catalogService } from '../services/catalogService';
 import { SEO } from '../components/common/SEO';
+import { useCatalogVersion } from '../hooks/useCatalogVersion';
 
 export const Categories: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'genres' | 'platforms'>('genres');
 
-  // Compute live game counts dynamically through the catalogService
-  const getGenreCount = (genreId: any) =>
-    catalogService.getGamesByGenre(genreId).length;
-
-  const getPlatformCount = (platformId: any) =>
-    catalogService.getGamesByPlatform(platformId).length;
+  // Live counts. Genres and launchers without any games are left out.
+  useCatalogVersion();
+  const { totalGames, genreDistribution, platformDistribution } = catalogService.getCatalogStats();
+  const genres = GENRES.filter((genre) => genreDistribution[genre.id] > 0);
+  const platforms = PLATFORMS.filter((platform) => platformDistribution[platform.id] > 0);
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
       <SEO
         title="Game Categories & Launcher Platforms"
-        description="Explore 805 PC games by genre classifications and launcher ecosystems on GameVault. Manual booking and personal assistance."
+        description={`Explore ${totalGames} PC games by genre and launcher on GameVault. Manual booking and personal assistance.`}
         canonicalUrl="/categories"
       />
       {/* Header */}
@@ -33,7 +33,7 @@ export const Categories: React.FC = () => {
           Explore All Categories
         </h1>
         <p className="text-sm sm:text-base text-slate-400 leading-relaxed">
-          Navigate our digital catalog through specialized genre classifications and supported launcher ecosystems across {catalogService.getAllGames().length} available titles.
+          Navigate our digital catalog through specialized genre classifications and supported launcher ecosystems across {totalGames} titles.
         </p>
 
         {/* Tab Switcher */}
@@ -47,7 +47,7 @@ export const Categories: React.FC = () => {
             }`}
           >
             <Compass className="w-4 h-4" />
-            <span>Gaming Genres ({GENRES.length})</span>
+            <span>Gaming Genres ({genres.length})</span>
           </button>
           <button
             onClick={() => setActiveTab('platforms')}
@@ -58,7 +58,7 @@ export const Categories: React.FC = () => {
             }`}
           >
             <Shield className="w-4 h-4" />
-            <span>Platform Ecosystems ({PLATFORMS.length})</span>
+            <span>Platform Ecosystems ({platforms.length})</span>
           </button>
         </div>
       </div>
@@ -66,19 +66,20 @@ export const Categories: React.FC = () => {
       {/* Genres Grid */}
       {activeTab === 'genres' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 animate-in fade-in duration-300">
-          {GENRES.map((genre) => {
-            const count = getGenreCount(genre.id);
+          {genres.map((genre) => {
+            const count = genreDistribution[genre.id];
             return (
               <Link
                 key={genre.id}
                 to={`/store?genre=${encodeURIComponent(genre.id)}`}
-                className="group relative flex flex-col justify-between p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-850/60 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
+                className="group relative isolate flex flex-col justify-between p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-1.5 overflow-hidden"
               >
                 {/* Background image tint */}
                 <div className="absolute inset-0 -z-10 opacity-20 group-hover:opacity-30 transition-opacity">
                   <img
                     src={genre.image}
-                    alt={genre.name}
+                    alt=""
+                    loading="lazy"
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#080a10] via-[#080a10]/80 to-transparent" />
@@ -112,13 +113,13 @@ export const Categories: React.FC = () => {
       {/* Platforms Grid */}
       {activeTab === 'platforms' && (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 animate-in fade-in duration-300">
-          {PLATFORMS.map((platform) => {
-            const count = getPlatformCount(platform.id);
+          {platforms.map((platform) => {
+            const count = platformDistribution[platform.id];
             return (
               <Link
                 key={platform.id}
                 to={`/store?platform=${encodeURIComponent(platform.id)}`}
-                className="group flex flex-col justify-between p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-850/60 transition-all duration-300 hover:-translate-y-1.5"
+                className="group flex flex-col justify-between p-6 rounded-2xl bg-slate-900/50 border border-slate-800/80 hover:border-cyan-500/50 hover:bg-slate-800/60 transition-all duration-300 hover:-translate-y-1.5"
               >
                 <div>
                   <div className="flex items-center justify-between mb-4">

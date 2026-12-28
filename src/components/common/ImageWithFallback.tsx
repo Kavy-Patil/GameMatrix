@@ -1,4 +1,4 @@
-import React, { useState, useEffect, ImgHTMLAttributes } from 'react';
+import React, { useState, ImgHTMLAttributes } from 'react';
 import { Gamepad2 } from 'lucide-react';
 import { isValidArtworkUrl } from '../../utils/security';
 
@@ -17,19 +17,14 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
   fallbackType = 'cover',
   ...props
 }) => {
-  const isSafeUrl = isValidArtworkUrl(src);
-  const [hasError, setHasError] = useState(!src || !isSafeUrl);
-  const [isLoaded, setIsLoaded] = useState(false);
-
-  // Reset state when src changes
-  useEffect(() => {
-    const safe = isValidArtworkUrl(src);
-    setHasError(!src || !safe);
-    setIsLoaded(false);
-  }, [src]);
+  // Remembered by address, so a new picture starts fresh. (Resetting this afterwards could hide a
+  // picture for good, because one that is already in the browser cache loads straight away.)
+  const [loadedSrc, setLoadedSrc] = useState<string>();
+  const [failedSrc, setFailedSrc] = useState<string>();
+  const isLoaded = loadedSrc === src;
 
   // Polished GameVault Branded Fallback (No "Artwork Offline" text)
-  if (hasError || !src) {
+  if (!src || failedSrc === src || !isValidArtworkUrl(src)) {
     return (
       <div
         className={`relative flex flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-[#0c101d] via-[#111728] to-[#090d16] border border-white/[0.08] p-4 text-center select-none ${
@@ -77,11 +72,12 @@ export const ImageWithFallback: React.FC<ImageWithFallbackProps> = ({
       )}
 
       <img
+        key={src}
         src={src}
         alt={alt}
         loading="lazy"
-        onLoad={() => setIsLoaded(true)}
-        onError={() => setHasError(true)}
+        onLoad={() => setLoadedSrc(src)}
+        onError={() => setFailedSrc(src)}
         className={`${className} ${isLoaded ? 'opacity-100' : 'opacity-0'} transition-opacity duration-300`}
         {...props}
       />

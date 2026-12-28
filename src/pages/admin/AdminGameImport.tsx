@@ -283,7 +283,7 @@ export const AdminGameImport: React.FC = () => {
                     {parseResult.validGames.map((game, idx) => (
                       <div
                         key={idx}
-                        className="p-3 flex items-center justify-between gap-3 hover:bg-slate-850/40"
+                        className="p-3 flex items-center justify-between gap-3 hover:bg-slate-800/40"
                       >
                         <div className="flex items-center gap-3 min-w-0">
                           <span className="font-mono text-slate-500 text-[11px] w-6">

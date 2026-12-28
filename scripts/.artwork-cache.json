@@ -372,12 +372,12 @@
   "assassins-creed-mirage": {
     "slug": "assassins-creed-mirage",
     "title": "Assassin's Creed Mirage",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2846400/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2846400/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/15583e1c0a34e5858cffed256ef8d3b372374d9d/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3035570/1ea92acc5eb32140152eaaa734d6e62071ff2b2f/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2846400,
-    "lastChecked": "2026-09-12T19:21:41.664Z"
+    "appId": 3035570,
+    "lastChecked": "2026-12-24T13:56:07.537Z"
   },
   "assassins-creed-origins": {
     "slug": "assassins-creed-origins",
@@ -402,12 +402,12 @@
   "assassins-creed-shadows": {
     "slug": "assassins-creed-shadows",
     "title": "Assassin's Creed Shadows",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3317740/header.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3317740/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/2d5536f7e9f72d7844c59c5dc1416f7b756d3ad4/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3159330/7e28d06f1f49bfdf57f0eca2f570f3a0b3fb09b0/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 3317740,
-    "lastChecked": "2026-09-12T19:21:43.064Z"
+    "appId": 3159330,
+    "lastChecked": "2026-12-24T13:56:07.350Z"
   },
   "assassins-creed-odyssey": {
     "slug": "assassins-creed-odyssey",
@@ -432,12 +432,12 @@
   "assassins-creed-ii": {
     "slug": "assassins-creed-ii",
     "title": "Assassin's Creed II",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/911400/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/33230/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/33230/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 911400,
-    "lastChecked": "2026-09-12T19:21:45.859Z"
+    "appId": 33230,
+    "lastChecked": "2026-12-24T13:56:11.481Z"
   },
   "assassins-creed-iv-black-flag": {
     "slug": "assassins-creed-iv-black-flag",
@@ -960,11 +960,12 @@
   "escape-from-tarkov": {
     "slug": "escape-from-tarkov",
     "title": "Escape from Tarkov",
-    "coverImage": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1511512578047-dfb367046420?auto=format&fit=crop&w=1920&q=80",
-    "source": "publisher",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/4e93057a6c2143d5bd566ee7de79924ccb794d0c/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3932890/aafc8223ec54157952204dce609e40ec743e7720/library_hero.jpg",
+    "source": "steam",
     "verified": true,
-    "lastChecked": "2026-09-12T19:22:05.756Z"
+    "appId": 3932890,
+    "lastChecked": "2026-12-24T13:56:19.712Z"
   },
   "helldivers-2": {
     "slug": "helldivers-2",
@@ -1019,11 +1020,10 @@
   "valorant": {
     "slug": "valorant",
     "title": "Valorant",
-    "coverImage": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=1920&q=80",
-    "source": "publisher",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:22:07.593Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "overwatch-2": {
     "slug": "overwatch-2",
@@ -1048,26 +1048,32 @@
   "call-of-duty-black-ops-6": {
     "slug": "call-of-duty-black-ops-6",
     "title": "Call of Duty: Black Ops 6",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:09.299Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4384550/a73987e78826c71d3396e47f148180d0a9a160d0/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4384550/4696fc45809f9b000a52ae0bfc7b5360067e74f7/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 4384550,
+    "lastChecked": "2026-12-24T13:56:14.802Z"
   },
   "call-of-duty-modern-warfare-iii": {
     "slug": "call-of-duty-modern-warfare-iii",
     "title": "Call of Duty: Modern Warfare III",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:09.348Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595270/862980706af9711b9c79ba4be6cb551d72f343a5/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595270/f22ad06e641a913b9eb4f075f10b1ec61a1effd8/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3595270,
+    "lastChecked": "2026-12-24T13:56:15.799Z"
   },
   "call-of-duty-black-ops-7": {
     "slug": "call-of-duty-black-ops-7",
     "title": "Call of Duty: Black Ops 7",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:09.528Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3606480/52fdd54919080413c200435a5e777fa43b20ec6e/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3606480/d7041a15f572f7702d5f4bc97e498cd3e1cc62e2/header.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3606480,
+    "lastChecked": "2026-12-24T13:56:14.936Z"
   },
   "battlefield-1": {
     "slug": "battlefield-1",
@@ -1112,10 +1118,12 @@
   "call-of-duty-modern-warfare-ii": {
     "slug": "call-of-duty-modern-warfare-ii",
     "title": "Call of Duty: Modern Warfare II",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:12.707Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/03a32ef57a71955100af89dc40add1c4535fd813/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3595230/cf1b578facd3adfa47d61532438ba4ccef0121c1/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3595230,
+    "lastChecked": "2026-12-24T13:56:14.854Z"
   },
   "call-of-duty-vanguard": {
     "slug": "call-of-duty-vanguard",
@@ -1200,11 +1208,10 @@
   "minecraft": {
     "slug": "minecraft",
     "title": "Minecraft",
-    "coverImage": "https://images.unsplash.com/photo-1627856013091-fed6e4e30025?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1627856013091-fed6e4e30025?auto=format&fit=crop&w=1920&q=80",
-    "source": "publisher",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:22:15.837Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "palworld": {
     "slug": "palworld",
@@ -1609,12 +1616,12 @@
   "days-gone": {
     "slug": "days-gone",
     "title": "Days Gone",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250410/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250410/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259420/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1259420/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1250410,
-    "lastChecked": "2026-09-12T19:22:32.264Z"
+    "appId": 1259420,
+    "lastChecked": "2026-12-24T13:56:08.376Z"
   },
   "marvels-spider-man-remastered": {
     "slug": "marvels-spider-man-remastered",
@@ -1689,18 +1696,22 @@
   "death-stranding-2-on-the-beach": {
     "slug": "death-stranding-2-on-the-beach",
     "title": "Death Stranding 2: On the Beach",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:35.412Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3280350/72b0dccfb6fb1d7a969ff371f01121870e45bfb0/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3280350/c50235a4c6b641e0132b40a8788aa12a6c9d3932/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3280350,
+    "lastChecked": "2026-12-24T13:56:16.442Z"
   },
   "death-stranding": {
     "slug": "death-stranding",
     "title": "Death Stranding",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:35.759Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/3b0d071a89844ffc8062edbb36bc0b6a7ab3f7ce/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1850570/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1850570,
+    "lastChecked": "2026-12-24T13:56:15.920Z"
   },
   "uncharted-legacy-of-thieves-collection": {
     "slug": "uncharted-legacy-of-thieves-collection",
@@ -1725,12 +1736,12 @@
   "dead-island": {
     "slug": "dead-island",
     "title": "Dead Island",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/934700/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/934700/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383150/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383150/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 934700,
-    "lastChecked": "2026-09-12T19:22:37.394Z"
+    "appId": 383150,
+    "lastChecked": "2026-12-24T13:56:10.831Z"
   },
   "dead-island-2": {
     "slug": "dead-island-2",
@@ -1915,10 +1926,12 @@
   "the-elder-scrolls-iv-oblivion": {
     "slug": "the-elder-scrolls-iv-oblivion",
     "title": "The Elder Scrolls IV: Oblivion",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:45.382Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22330/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/22330/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 22330,
+    "lastChecked": "2026-12-24T13:56:33.219Z"
   },
   "pathfinder-wrath-of-the-righteous": {
     "slug": "pathfinder-wrath-of-the-righteous",
@@ -2063,18 +2076,22 @@
   "yakuza-0": {
     "slug": "yakuza-0",
     "title": "Yakuza 0",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:51.943Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/638970/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/638970/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 638970,
+    "lastChecked": "2026-12-24T13:56:35.689Z"
   },
   "yakuza-kiwami": {
     "slug": "yakuza-kiwami",
     "title": "Yakuza Kiwami",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:52.136Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/834530/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/834530/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 834530,
+    "lastChecked": "2026-12-24T13:56:36.010Z"
   },
   "metaphor-refantazio": {
     "slug": "metaphor-refantazio",
@@ -2109,10 +2126,12 @@
   "yakuza-kiwami-2": {
     "slug": "yakuza-kiwami-2",
     "title": "Yakuza Kiwami 2",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:54.218Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/927380/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/927380/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 927380,
+    "lastChecked": "2026-12-24T13:56:38.896Z"
   },
   "final-fantasy-xv-windows-edition": {
     "slug": "final-fantasy-xv-windows-edition",
@@ -2197,10 +2216,12 @@
   "nioh-2-the-complete-edition": {
     "slug": "nioh-2-the-complete-edition",
     "title": "Nioh 2 – The Complete Edition",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:22:56.418Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1325200/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1325200/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1325200,
+    "lastChecked": "2026-12-24T13:56:28.492Z"
   },
   "lords-of-the-fallen": {
     "slug": "lords-of-the-fallen",
@@ -2622,22 +2643,22 @@
   "hitman-2": {
     "slug": "hitman-2",
     "title": "Hitman 2",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6850/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6850/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/863550/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/863550/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 6850,
-    "lastChecked": "2026-09-12T19:23:13.565Z"
+    "appId": 863550,
+    "lastChecked": "2026-12-24T13:56:11.955Z"
   },
   "hitman-3": {
     "slug": "hitman-3",
     "title": "Hitman 3",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1829591/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1829591/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659040/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659040/371975eece1ddb63b604d2e17d69d142ca157a23/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1829591,
-    "lastChecked": "2026-09-12T19:23:13.805Z"
+    "appId": 1659040,
+    "lastChecked": "2026-12-24T13:56:11.973Z"
   },
   "just-cause-4": {
     "slug": "just-cause-4",
@@ -2662,12 +2683,12 @@
   "hitman": {
     "slug": "hitman",
     "title": "Hitman",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659040/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1659040/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236870/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/236870/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1659040,
-    "lastChecked": "2026-09-12T19:23:14.121Z"
+    "appId": 236870,
+    "lastChecked": "2026-12-24T13:56:12.000Z"
   },
   "hitman-world-of-assassination": {
     "slug": "hitman-world-of-assassination",
@@ -2732,10 +2753,12 @@
   "metal-gear-solid-delta-snake-eater": {
     "slug": "metal-gear-solid-delta-snake-eater",
     "title": "Metal Gear Solid Delta: Snake Eater",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:16.995Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2417610/9038732c9ed1efe365d102b1eb7d239f345ec791/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2417610/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2417610,
+    "lastChecked": "2026-12-24T13:56:23.528Z"
   },
   "metal-gear-solid-v-ground-zeroes": {
     "slug": "metal-gear-solid-v-ground-zeroes",
@@ -2850,10 +2873,12 @@
   "wolfenstein-the-new-colossus": {
     "slug": "wolfenstein-the-new-colossus",
     "title": "Wolfenstein: The New Colossus",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:22.490Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/612880/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/612880/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 612880,
+    "lastChecked": "2026-12-24T13:56:34.527Z"
   },
   "rage": {
     "slug": "rage",
@@ -2938,12 +2963,12 @@
   "borderlands": {
     "slug": "borderlands",
     "title": "Borderlands",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1285190/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8980/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8980/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1285190,
-    "lastChecked": "2026-09-12T19:23:26.606Z"
+    "appId": 8980,
+    "lastChecked": "2026-12-24T13:56:10.226Z"
   },
   "borderlands-2": {
     "slug": "borderlands-2",
@@ -2988,12 +3013,12 @@
   "the-outer-worlds": {
     "slug": "the-outer-worlds",
     "title": "The Outer Worlds",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449110/header.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449110/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578650/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/578650/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1449110,
-    "lastChecked": "2026-09-12T19:23:28.685Z"
+    "appId": 578650,
+    "lastChecked": "2026-12-24T13:56:14.216Z"
   },
   "the-outer-worlds-2": {
     "slug": "the-outer-worlds-2",
@@ -3088,26 +3113,32 @@
   "resident-evil-4-chainsaw-demo": {
     "slug": "resident-evil-4-chainsaw-demo",
     "title": "Resident Evil 4 Chainsaw Demo",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:35.967Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2231770/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2231770/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2231770,
+    "lastChecked": "2026-12-24T13:56:29.887Z"
   },
   "resident-evil-1": {
     "slug": "resident-evil-1",
     "title": "Resident Evil 1",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:35.987Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/304240/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 304240,
+    "lastChecked": "2026-12-24T13:56:29.127Z"
   },
   "resident-evil-re-verse": {
     "slug": "resident-evil-re-verse",
     "title": "Resident Evil Re:Verse",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:36.000Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1236300/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1236300/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1236300,
+    "lastChecked": "2026-12-24T13:56:29.676Z"
   },
   "resident-evil-code-veronica": {
     "slug": "resident-evil-code-veronica",
@@ -3120,12 +3151,12 @@
   "resident-evil-resistance": {
     "slug": "resident-evil-resistance",
     "title": "Resident Evil Resistance",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295350/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295350/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952070/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/952070/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1295350,
-    "lastChecked": "2026-09-12T19:23:36.832Z"
+    "appId": 952070,
+    "lastChecked": "2026-12-24T13:56:09.217Z"
   },
   "the-evil-within": {
     "slug": "the-evil-within",
@@ -3366,10 +3397,12 @@
   "tomb-raider": {
     "slug": "tomb-raider",
     "title": "Tomb Raider",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:46.265Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/a59a3e3ff235018362c4e82d89c723d245c67f57/capsule_616x353_alt_assets_0.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/203160/ff2a976c619394bb2bd42c2ff139233a890d7917/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 203160,
+    "lastChecked": "2026-12-24T13:56:34.977Z"
   },
   "prince-of-persia-the-lost-crown": {
     "slug": "prince-of-persia-the-lost-crown",
@@ -3474,10 +3507,12 @@
   "ninja-gaiden-master-collection": {
     "slug": "ninja-gaiden-master-collection",
     "title": "Ninja Gaiden: Master Collection",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:51.260Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1580780/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1580780/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1580780,
+    "lastChecked": "2026-12-24T13:56:28.648Z"
   },
   "devil-may-cry-4-special-edition": {
     "slug": "devil-may-cry-4-special-edition",
@@ -3552,20 +3587,22 @@
   "senuas-saga-hellblade-ii": {
     "slug": "senuas-saga-hellblade-ii",
     "title": "Senua's Saga: Hellblade II",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:54.792Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2461850/fc9c5711f7e85bbcac467f09be527a4c8772b019/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2461850/f246bba6b15304862820861f8b9014484248bf88/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2461850,
+    "lastChecked": "2026-12-24T13:56:30.467Z"
   },
   "f1-23": {
     "slug": "f1-23",
     "title": "F1 23",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2426210/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2426210/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2108330/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2108330/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2426210,
-    "lastChecked": "2026-09-12T19:23:55.838Z"
+    "appId": 2108330,
+    "lastChecked": "2026-12-24T13:56:08.791Z"
   },
   "darksiders-iii": {
     "slug": "darksiders-iii",
@@ -3610,28 +3647,32 @@
   "motogp-24": {
     "slug": "motogp-24",
     "title": "MotoGP 24",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:57.172Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2581700/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2581700/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2581700,
+    "lastChecked": "2026-12-24T13:56:25.279Z"
   },
   "motogp-25": {
     "slug": "motogp-25",
     "title": "MotoGP 25",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:57.180Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3077390/32cd6f7dea139a91ee036565c41481eb751cf651/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3077390/1bbb0e503c4ac731a117921adfc8037c34153c76/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3077390,
+    "lastChecked": "2026-12-24T13:56:25.711Z"
   },
   "wrc-generations": {
     "slug": "wrc-generations",
     "title": "WRC Generations",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2074080/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2074080/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1953520/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1953520/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2074080,
-    "lastChecked": "2026-09-12T19:23:58.516Z"
+    "appId": 1953520,
+    "lastChecked": "2026-12-24T13:56:10.081Z"
   },
   "wrc-10": {
     "slug": "wrc-10",
@@ -3646,10 +3687,12 @@
   "f1-25": {
     "slug": "f1-25",
     "title": "F1 25",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:23:59.191Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3059520/111acdc401454a19bc728b030bcc4b49769677e0/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3059520/1505fcf27524db87913a821864e270ce68ce4e62/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3059520,
+    "lastChecked": "2026-12-24T13:56:20.742Z"
   },
   "ea-sports-wrc": {
     "slug": "ea-sports-wrc",
@@ -3664,12 +3707,12 @@
   "the-crew": {
     "slug": "the-crew",
     "title": "The Crew",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646910/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/646910/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/241560/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/241560/header.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 646910,
-    "lastChecked": "2026-09-12T19:23:59.763Z"
+    "appId": 241560,
+    "lastChecked": "2026-12-24T13:56:13.891Z"
   },
   "trackmania": {
     "slug": "trackmania",
@@ -3724,10 +3767,12 @@
   "ea-sports-fc-24": {
     "slug": "ea-sports-fc-24",
     "title": "EA Sports FC 24",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:02.756Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2195250/f11315d7491f706b09b059d12424f711e9778b82/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2195250/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2195250,
+    "lastChecked": "2026-12-24T13:56:19.742Z"
   },
   "mudrunner": {
     "slug": "mudrunner",
@@ -3782,26 +3827,32 @@
   "fifa-23": {
     "slug": "fifa-23",
     "title": "FIFA 23",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:04.874Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811260/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1811260/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1811260,
+    "lastChecked": "2026-12-24T13:56:20.354Z"
   },
   "fifa-21": {
     "slug": "fifa-21",
     "title": "FIFA 21",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:04.902Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1313860/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1313860/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1313860,
+    "lastChecked": "2026-12-24T13:56:21.276Z"
   },
   "nba-2k24": {
     "slug": "nba-2k24",
     "title": "NBA 2K24",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:04.911Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2338770/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2338770/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2338770,
+    "lastChecked": "2026-12-24T13:56:27.973Z"
   },
   "nba-2k25": {
     "slug": "nba-2k25",
@@ -3826,18 +3877,22 @@
   "ea-sports-fc-26": {
     "slug": "ea-sports-fc-26",
     "title": "EA Sports FC 26",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:07.538Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405690/7a4a2467300194840eb2116c2126c2d2422b4e12/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3405690/d32943b4fdbf90b6541c3fbfe2b7cda9c33e8e6e/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3405690,
+    "lastChecked": "2026-12-24T13:56:18.513Z"
   },
   "madden-nfl-24": {
     "slug": "madden-nfl-24",
     "title": "Madden NFL 24",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:07.860Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2140330/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2140330/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2140330,
+    "lastChecked": "2026-12-24T13:56:22.860Z"
   },
   "wwe-2k25": {
     "slug": "wwe-2k25",
@@ -3852,10 +3907,12 @@
   "nba-2k26": {
     "slug": "nba-2k26",
     "title": "NBA 2K26",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:09.547Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3472040/bace82661baaabf220d90aae8c3e1b5de15b591e/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/3472040/70b51b8393d7c948891d09471b2ce6e68b7b374e/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 3472040,
+    "lastChecked": "2026-12-24T13:56:27.846Z"
   },
   "madden-nfl-25": {
     "slug": "madden-nfl-25",
@@ -3928,22 +3985,22 @@
   "civilization-vii": {
     "slug": "civilization-vii",
     "title": "Civilization VII",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1357210/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1357210/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295660/67d1e25be716706a00d1e0534882a11bb5ba973a/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1295660/c83319eae3d37b6d0203727b1f71187c9e567211/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1357210,
-    "lastChecked": "2026-09-12T19:24:11.710Z"
+    "appId": 1295660,
+    "lastChecked": "2026-12-24T13:56:08.113Z"
   },
   "football-manager-2024": {
     "slug": "football-manager-2024",
     "title": "Football Manager 2024",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2473420/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2473420/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2252570/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2252570/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2473420,
-    "lastChecked": "2026-09-12T19:24:11.946Z"
+    "appId": 2252570,
+    "lastChecked": "2026-12-24T13:56:08.789Z"
   },
   "company-of-heroes-3": {
     "slug": "company-of-heroes-3",
@@ -4148,12 +4205,12 @@
   "microsoft-flight-simulator": {
     "slug": "microsoft-flight-simulator",
     "title": "Microsoft Flight Simulator",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2537590/header.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2537590/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250410/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1250410/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2537590,
-    "lastChecked": "2026-09-12T19:24:20.642Z"
+    "appId": 1250410,
+    "lastChecked": "2026-12-24T13:56:12.690Z"
   },
   "planet-zoo": {
     "slug": "planet-zoo",
@@ -4456,12 +4513,12 @@
   "armored-core-vi-fires-of-rubicon": {
     "slug": "armored-core-vi-fires-of-rubicon",
     "title": "Armored Core VI: Fires of Rubicon",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1880840/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1880840/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888160/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1888160/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1880840,
-    "lastChecked": "2026-09-12T19:24:33.558Z"
+    "appId": 1888160,
+    "lastChecked": "2026-12-24T13:56:07.353Z"
   },
   "the-binding-of-isaac-rebirth": {
     "slug": "the-binding-of-isaac-rebirth",
@@ -4706,12 +4763,12 @@
   "the-division-2": {
     "slug": "the-division-2",
     "title": "The Division 2",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2229850/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2229850/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/87574ac35f14b6c7d35471eba96ed1f4506c745c/capsule_616x353_alt_assets_15.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2221490/e9799d3ab7d370e4a901a56b3422a919cba3c469/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2229850,
-    "lastChecked": "2026-09-12T19:24:43.840Z"
+    "appId": 2221490,
+    "lastChecked": "2026-12-24T13:56:09.474Z"
   },
   "split-fiction": {
     "slug": "split-fiction",
@@ -4766,12 +4823,10 @@
   "plants-vs-zombies-garden-warfare": {
     "slug": "plants-vs-zombies-garden-warfare",
     "title": "Plants vs. Zombies: Garden Warfare",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1922560/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1922560/library_hero.jpg",
-    "source": "steam",
-    "verified": true,
-    "appId": 1922560,
-    "lastChecked": "2026-09-12T19:24:47.490Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:36.013Z"
   },
   "plants-vs-zombies-garden-warfare-2": {
     "slug": "plants-vs-zombies-garden-warfare-2",
@@ -4786,20 +4841,20 @@
   "diablo-ii-resurrected": {
     "slug": "diablo-ii-resurrected",
     "title": "Diablo II: Resurrected",
-    "coverImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2536520/221061a6fab4d787dfa936d6f6b38b448b074a63/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2536520/a06b367f20fae83aa5d7d533dae5ee9385dde866/library_hero.jpg",
+    "source": "steam",
     "verified": true,
-    "lastChecked": "2026-09-12T19:24:47.734Z"
+    "appId": 2536520,
+    "lastChecked": "2026-12-24T13:56:17.612Z"
   },
   "diablo-iii": {
     "slug": "diablo-iii",
     "title": "Diablo III",
-    "coverImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:24:47.749Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "diablo-iv": {
     "slug": "diablo-iv",
@@ -4814,20 +4869,18 @@
   "world-of-warcraft-classic": {
     "slug": "world-of-warcraft-classic",
     "title": "World of Warcraft Classic",
-    "coverImage": "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:24:47.851Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "world-of-warcraft": {
     "slug": "world-of-warcraft",
     "title": "World of Warcraft",
-    "coverImage": "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1579373903781-fd5c0c30c4cd?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:24:47.852Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "battlefield-hardline": {
     "slug": "battlefield-hardline",
@@ -4842,29 +4895,26 @@
   "starcraft-remastered": {
     "slug": "starcraft-remastered",
     "title": "StarCraft Remastered",
-    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:24:49.755Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "starcraft-ii": {
     "slug": "starcraft-ii",
     "title": "StarCraft II",
-    "coverImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:24:49.761Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "warcraft-iii-reforged": {
     "slug": "warcraft-iii-reforged",
     "title": "Warcraft III: Reforged",
-    "coverImage": "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1563089145-599997674d42?auto=format&fit=crop&w=1920&q=80",
-    "source": "battlenet",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:24:49.800Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "hearthstone": {
     "slug": "hearthstone",
@@ -4947,10 +4997,12 @@
   "grounded-2": {
     "slug": "grounded-2",
     "title": "Grounded 2",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:24:54.365Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2661300/ef9cb7d528aa498ff6f3ea46ab856da19c019e5f/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2661300/00619e045aba4c3ab072f9ab35bb5f94cda37f9f/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2661300,
+    "lastChecked": "2026-12-24T13:56:22.096Z"
   },
   "left-4-dead": {
     "slug": "left-4-dead",
@@ -4975,12 +5027,12 @@
   "helldivers": {
     "slug": "helldivers",
     "title": "Helldivers",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/553850/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394510/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/394510/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 553850,
-    "lastChecked": "2026-09-12T19:24:55.087Z"
+    "appId": 394510,
+    "lastChecked": "2026-12-24T13:56:11.485Z"
   },
   "warhammer-vermintide-2": {
     "slug": "warhammer-vermintide-2",
@@ -4995,12 +5047,12 @@
   "world-war-z-aftermath": {
     "slug": "world-war-z-aftermath",
     "title": "World War Z: Aftermath",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2243210/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2243210/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/699130/312f7a491b3b773dcee4f6ac13da41a872afc003/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/699130/eb278dad7c4801b8975fd7e08c11bf0bf96f0531/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2243210,
-    "lastChecked": "2026-09-12T19:24:55.978Z"
+    "appId": 699130,
+    "lastChecked": "2026-12-24T13:56:09.553Z"
   },
   "warhammer-40-000-darktide": {
     "slug": "warhammer-40-000-darktide",
@@ -5075,12 +5127,12 @@
   "warhammer-40-000-space-marine": {
     "slug": "warhammer-40-000-space-marine",
     "title": "Warhammer 40,000: Space Marine",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2183900/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55150/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/55150/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2183900,
-    "lastChecked": "2026-09-12T19:24:59.571Z"
+    "appId": 55150,
+    "lastChecked": "2026-12-24T13:56:15.133Z"
   },
   "green-hell": {
     "slug": "green-hell",
@@ -5253,10 +5305,12 @@
   "empyrion-galactic-survival": {
     "slug": "empyrion-galactic-survival",
     "title": "Empyrion - Galactic Survival",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:06.436Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383120/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/383120/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 383120,
+    "lastChecked": "2026-12-24T13:56:19.320Z"
   },
   "no-mans-sky": {
     "slug": "no-mans-sky",
@@ -5311,11 +5365,10 @@
   "roblox": {
     "slug": "roblox",
     "title": "Roblox",
-    "coverImage": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1593305841991-05c297ba4575?auto=format&fit=crop&w=1920&q=80",
-    "source": "publisher",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:25:08.780Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "goat-simulator": {
     "slug": "goat-simulator",
@@ -5568,12 +5621,12 @@
   "civilization-v": {
     "slug": "civilization-v",
     "title": "Civilization V",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/16868/header.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/16868/header.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8930/aa07868d4832422ab72f40b0ae667ea396d7ae37/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/8930/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 16868,
-    "lastChecked": "2026-09-12T19:25:19.937Z"
+    "appId": 8930,
+    "lastChecked": "2026-12-24T13:56:08.114Z"
   },
   "company-of-heroes": {
     "slug": "company-of-heroes",
@@ -5668,11 +5721,10 @@
   "demons-souls": {
     "slug": "demons-souls",
     "title": "Demon's Souls",
-    "coverImage": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1534447677768-be436bb09401?auto=format&fit=crop&w=1920&q=80",
-    "source": "publisher",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:25:22.334Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "assassins-creed-iii-remastered": {
     "slug": "assassins-creed-iii-remastered",
@@ -5737,20 +5789,22 @@
   "rainbow-six-vegas": {
     "slug": "rainbow-six-vegas",
     "title": "Rainbow Six Vegas",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/15120/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/15120/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/13540/header.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/13540/header.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 15120,
-    "lastChecked": "2026-09-12T19:25:25.139Z"
+    "appId": 13540,
+    "lastChecked": "2026-12-24T13:56:13.178Z"
   },
   "the-division": {
     "slug": "the-division",
     "title": "The Division",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:25.833Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/365590/9be422e09ef38adc0d5116a24e0cddfef9042138/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/365590/dddf558c1fc5d2a6a7b0050357e0b30de91c0b6b/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 365590,
+    "lastChecked": "2026-12-24T13:56:34.190Z"
   },
   "far-cry": {
     "slug": "far-cry",
@@ -5893,20 +5947,22 @@
   "ashen": {
     "slug": "ashen",
     "title": "Ashen",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937380/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/937380/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/649950/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/649950/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 937380,
-    "lastChecked": "2026-09-12T19:25:31.570Z"
+    "appId": 649950,
+    "lastChecked": "2026-12-24T13:56:07.550Z"
   },
   "mortal-shell-enhanced-edition": {
     "slug": "mortal-shell-enhanced-edition",
     "title": "Mortal Shell: Enhanced Edition",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:31.938Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1110910/ab4faca6c2f6729294939d5a542b549c580ee573/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1110910/50c794d662f549518a98fe59d703d215f1ffdccf/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1110910,
+    "lastChecked": "2026-12-24T13:56:24.922Z"
   },
   "salt-and-sacrifice": {
     "slug": "salt-and-sacrifice",
@@ -6051,12 +6107,12 @@
   "star-wars-the-force-unleashed": {
     "slug": "star-wars-the-force-unleashed",
     "title": "Star Wars: The Force Unleashed",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32500/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32500/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32430/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/32430/header.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 32500,
-    "lastChecked": "2026-09-12T19:25:39.175Z"
+    "appId": 32430,
+    "lastChecked": "2026-12-24T13:56:13.215Z"
   },
   "star-wars-the-force-unleashed-ii": {
     "slug": "star-wars-the-force-unleashed-ii",
@@ -6149,32 +6205,32 @@
   "crysis": {
     "slug": "crysis",
     "title": "Crysis",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1715130/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1715130/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/17300/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/17300/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1715130,
-    "lastChecked": "2026-09-12T19:25:42.965Z"
+    "appId": 17300,
+    "lastChecked": "2026-12-24T13:56:10.217Z"
   },
   "crysis-3": {
     "slug": "crysis-3",
     "title": "Crysis 3",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2096610/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2096610/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282690/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1282690/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2096610,
-    "lastChecked": "2026-09-12T19:25:43.022Z"
+    "appId": 1282690,
+    "lastChecked": "2026-12-24T13:56:10.756Z"
   },
   "crysis-2": {
     "slug": "crysis-2",
     "title": "Crysis 2",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2096600/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2096600/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108800/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/108800/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2096600,
-    "lastChecked": "2026-09-12T19:25:43.258Z"
+    "appId": 108800,
+    "lastChecked": "2026-12-24T13:56:10.685Z"
   },
   "mirrors-edge": {
     "slug": "mirrors-edge",
@@ -6207,28 +6263,32 @@
   "need-for-speed-shift": {
     "slug": "need-for-speed-shift",
     "title": "Need for Speed Shift",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:44.283Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24870/header.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24870/header.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 24870,
+    "lastChecked": "2026-12-24T13:56:26.591Z"
   },
   "need-for-speed-shift-2-unleashed": {
     "slug": "need-for-speed-shift-2-unleashed",
     "title": "Need for Speed Shift 2 Unleashed",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:44.309Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/47920/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/47920/header.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 47920,
+    "lastChecked": "2026-12-24T13:56:27.921Z"
   },
   "need-for-speed-hot-pursuit": {
     "slug": "need-for-speed-hot-pursuit",
     "title": "Need for Speed Hot Pursuit",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328660/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1328660/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/47870/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/47870/header.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1328660,
-    "lastChecked": "2026-09-12T19:25:44.452Z"
+    "appId": 47870,
+    "lastChecked": "2026-12-24T13:56:13.198Z"
   },
   "simcity-4-deluxe-edition": {
     "slug": "simcity-4-deluxe-edition",
@@ -6243,22 +6303,20 @@
   "simcity": {
     "slug": "simcity",
     "title": "SimCity",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24780/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/24780/library_hero.jpg",
-    "source": "steam",
-    "verified": true,
-    "appId": 24780,
-    "lastChecked": "2026-09-12T19:25:45.398Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:36.013Z"
   },
   "mafia-ii": {
     "slug": "mafia-ii",
     "title": "Mafia II",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030830/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1030830/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/50130/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/50130/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1030830,
-    "lastChecked": "2026-09-12T19:25:45.872Z"
+    "appId": 50130,
+    "lastChecked": "2026-12-24T13:56:12.687Z"
   },
   "mafia-iii": {
     "slug": "mafia-iii",
@@ -6303,12 +6361,12 @@
   "mafia": {
     "slug": "mafia",
     "title": "Mafia",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1941540/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1941540/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/40990/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/40990/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1941540,
-    "lastChecked": "2026-09-12T19:25:47.384Z"
+    "appId": 40990,
+    "lastChecked": "2026-12-24T13:56:12.679Z"
   },
   "saints-row-gat-out-of-hell": {
     "slug": "saints-row-gat-out-of-hell",
@@ -6401,10 +6459,12 @@
   "control": {
     "slug": "control",
     "title": "Control",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:51.337Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/4276f1547eeda445312ef44655cf1b66c917a5e8/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/870780/63bafa99ba970320663e1117c0068db326a3ef1f/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 870780,
+    "lastChecked": "2026-12-24T13:56:16.540Z"
   },
   "lara-croft-and-the-temple-of-osiris": {
     "slug": "lara-croft-and-the-temple-of-osiris",
@@ -6489,34 +6549,42 @@
   "s-t-a-l-k-e-r-shadow-of-chernobyl": {
     "slug": "s-t-a-l-k-e-r-shadow-of-chernobyl",
     "title": "S.T.A.L.K.E.R.: Shadow of Chernobyl",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:55.421Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4500/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/4500/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 4500,
+    "lastChecked": "2026-12-24T13:56:33.052Z"
   },
   "metro-exodus-enhanced-edition": {
     "slug": "metro-exodus-enhanced-edition",
     "title": "Metro Exodus Enhanced Edition",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:55.456Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449560/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1449560/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1449560,
+    "lastChecked": "2026-12-24T13:56:23.336Z"
   },
   "s-t-a-l-k-e-r-call-of-pripyat": {
     "slug": "s-t-a-l-k-e-r-call-of-pripyat",
     "title": "S.T.A.L.K.E.R.: Call of Pripyat",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:55.590Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/41700/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/41700/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 41700,
+    "lastChecked": "2026-12-24T13:56:33.982Z"
   },
   "s-t-a-l-k-e-r-clear-sky": {
     "slug": "s-t-a-l-k-e-r-clear-sky",
     "title": "S.T.A.L.K.E.R.: Clear Sky",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:25:55.987Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/20510/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/20510/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 20510,
+    "lastChecked": "2026-12-24T13:56:32.046Z"
   },
   "thief-deadly-shadows": {
     "slug": "thief-deadly-shadows",
@@ -6601,10 +6669,12 @@
   "greedfall-2": {
     "slug": "greedfall-2",
     "title": "GreedFall 2",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:01.001Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997660/4869b00b3c8d2f962631d76c40b2f17b9c7778cd/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1997660/d652e6cf351d9a5e53ef8c2ee266d46b9220ac46/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1997660,
+    "lastChecked": "2026-12-24T13:56:21.710Z"
   },
   "elex-ii": {
     "slug": "elex-ii",
@@ -6629,12 +6699,12 @@
   "outward": {
     "slug": "outward",
     "title": "Outward",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849490/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2849490/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/794260/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/794260/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2849490,
-    "lastChecked": "2026-09-12T19:26:03.114Z"
+    "appId": 794260,
+    "lastChecked": "2026-12-24T13:56:13.190Z"
   },
   "elex": {
     "slug": "elex",
@@ -6659,20 +6729,22 @@
   "divinity-original-sin": {
     "slug": "divinity-original-sin",
     "title": "Divinity: Original Sin",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/435150/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/373420/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/373420/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 435150,
-    "lastChecked": "2026-09-12T19:26:04.115Z"
+    "appId": 373420,
+    "lastChecked": "2026-12-24T13:56:11.445Z"
   },
   "the-witcher": {
     "slug": "the-witcher",
     "title": "The Witcher",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:05.095Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/20900/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/20900/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 20900,
+    "lastChecked": "2026-12-24T13:56:33.536Z"
   },
   "tyranny": {
     "slug": "tyranny",
@@ -6717,28 +6789,32 @@
   "the-witcher-3-wild-hunt-blood-and-wine": {
     "slug": "the-witcher-3-wild-hunt-blood-and-wine",
     "title": "The Witcher 3: Wild Hunt – Blood and Wine",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:06.315Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/378648/3db47d9672e10b1d413cc17b162ffcf119db082a/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/378648/88bcde3e71414240678d5591088a7ebfb5e0aaf2/header.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 378648,
+    "lastChecked": "2026-12-24T13:56:34.903Z"
   },
   "the-witcher-3-wild-hunt-hearts-of-stone": {
     "slug": "the-witcher-3-wild-hunt-hearts-of-stone",
     "title": "The Witcher 3: Wild Hunt – Hearts of Stone",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:06.332Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/378649/d5d0c25a6512ff932d4136af4b3822f504e429f0/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/378649/48e242724931e89a71474b9f5ca080243e3ac772/header.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 378649,
+    "lastChecked": "2026-12-24T13:56:35.613Z"
   },
   "the-elder-scrolls-v-skyrim": {
     "slug": "the-elder-scrolls-v-skyrim",
     "title": "The Elder Scrolls V: Skyrim",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/489830/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/72850/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/72850/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 489830,
-    "lastChecked": "2026-09-12T19:26:06.535Z"
+    "appId": 72850,
+    "lastChecked": "2026-12-24T13:56:13.904Z"
   },
   "fallout-76": {
     "slug": "fallout-76",
@@ -6893,10 +6969,12 @@
   "devil-may-cry-3-special-edition": {
     "slug": "devil-may-cry-3-special-edition",
     "title": "Devil May Cry 3 Special Edition",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:13.501Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6550/header.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/6550/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 6550,
+    "lastChecked": "2026-12-24T13:56:17.901Z"
   },
   "metal-gear-solid-3-snake-eater": {
     "slug": "metal-gear-solid-3-snake-eater",
@@ -7031,12 +7109,12 @@
   "life-is-strange": {
     "slug": "life-is-strange",
     "title": "Life is Strange",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/532210/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/532210/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/319630/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/319630/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 532210,
-    "lastChecked": "2026-09-12T19:26:19.968Z"
+    "appId": 319630,
+    "lastChecked": "2026-12-24T13:56:12.684Z"
   },
   "life-is-strange-2": {
     "slug": "life-is-strange-2",
@@ -7071,10 +7149,12 @@
   "little-hope": {
     "slug": "little-hope",
     "title": "Little Hope",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:21.259Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1194630/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1194630,
+    "lastChecked": "2026-12-24T13:56:21.845Z"
   },
   "counter-strike-source": {
     "slug": "counter-strike-source",
@@ -7149,12 +7229,12 @@
   "post-scriptum": {
     "slug": "post-scriptum",
     "title": "Post Scriptum",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1189650/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1189650/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/1fba0d3c6d467ee4c3439c9425e677d68ea42d09/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/736220/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 1189650,
-    "lastChecked": "2026-09-12T19:26:25.067Z"
+    "appId": 736220,
+    "lastChecked": "2026-12-24T13:56:09.194Z"
   },
   "rising-storm-2-vietnam": {
     "slug": "rising-storm-2-vietnam",
@@ -7247,19 +7327,20 @@
   "xdefiant": {
     "slug": "xdefiant",
     "title": "XDefiant",
-    "coverImage": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=800&q=80",
-    "heroImage": "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?auto=format&fit=crop&w=1920&q=80",
-    "source": "ubisoft",
-    "verified": true,
-    "lastChecked": "2026-09-12T19:26:28.524Z"
+    "coverImage": "",
+    "source": "fallback",
+    "verified": false,
+    "lastChecked": "2026-12-24T13:56:39.287Z"
   },
   "splitgate-2": {
     "slug": "splitgate-2",
     "title": "Splitgate 2",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:28.692Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2918300/7e3d0db417ea5e16866f32bb0ba3e9ea81bb9ac9/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2918300/0d503ad6f2e80b794bec3720fda5c874cf6c0a2f/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2918300,
+    "lastChecked": "2026-12-24T13:56:31.413Z"
   },
   "paladins": {
     "slug": "paladins",
@@ -7364,18 +7445,22 @@
   "fall-guys": {
     "slug": "fall-guys",
     "title": "Fall Guys",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:34.136Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1097150/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1097150/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1097150,
+    "lastChecked": "2026-12-24T13:56:20.380Z"
   },
   "rocket-league": {
     "slug": "rocket-league",
     "title": "Rocket League",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:34.149Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/545f6f8348731b2a627c89b81446807206ae969f/capsule_616x353_alt_assets_18.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/252950/cbf768c3d0badac692919e5021b62bef056f6ab3/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 252950,
+    "lastChecked": "2026-12-24T13:56:32.346Z"
   },
   "among-us": {
     "slug": "among-us",
@@ -7510,12 +7595,12 @@
   "jackbox-party-pack": {
     "slug": "jackbox-party-pack",
     "title": "Jackbox Party Pack",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/434170/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/434170/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/331670/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/331670/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 434170,
-    "lastChecked": "2026-09-12T19:26:39.741Z"
+    "appId": 331670,
+    "lastChecked": "2026-12-24T13:56:11.971Z"
   },
   "jackbox-party-pack-4": {
     "slug": "jackbox-party-pack-4",
@@ -7660,18 +7745,22 @@
   "demonologist": {
     "slug": "demonologist",
     "title": "Demonologist",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:46.028Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929610/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1929610/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1929610,
+    "lastChecked": "2026-12-24T13:56:17.487Z"
   },
   "friday-the-13th-the-game": {
     "slug": "friday-the-13th-the-game",
     "title": "Friday the 13th: The Game",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:46.028Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438740/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/438740/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 438740,
+    "lastChecked": "2026-12-24T13:56:21.490Z"
   },
   "labyrinthine": {
     "slug": "labyrinthine",
@@ -7716,20 +7805,22 @@
   "dirt-4": {
     "slug": "dirt-4",
     "title": "Dirt 4",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:47.949Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/421020/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/421020/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 421020,
+    "lastChecked": "2026-12-24T13:56:18.411Z"
   },
   "dirt-rally": {
     "slug": "dirt-rally",
     "title": "Dirt Rally",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690790/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/690790/library_hero.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/310560/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/310560/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 690790,
-    "lastChecked": "2026-09-12T19:26:48.192Z"
+    "appId": 310560,
+    "lastChecked": "2026-12-24T13:56:11.447Z"
   },
   "bus-simulator-21": {
     "slug": "bus-simulator-21",
@@ -7773,34 +7864,42 @@
   "nba-2k23": {
     "slug": "nba-2k23",
     "title": "NBA 2K23",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:50.299Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1919590/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1919590/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1919590,
+    "lastChecked": "2026-12-24T13:56:26.192Z"
   },
   "wwe-2k23": {
     "slug": "wwe-2k23",
     "title": "WWE 2K23",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:50.305Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1942660/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1942660/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1942660,
+    "lastChecked": "2026-12-24T13:56:35.856Z"
   },
   "motogp-22": {
     "slug": "motogp-22",
     "title": "MotoGP 22",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:50.348Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1710580/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1710580/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 1710580,
+    "lastChecked": "2026-12-24T13:56:24.306Z"
   },
   "motogp-23": {
     "slug": "motogp-23",
     "title": "MotoGP 23",
-    "coverImage": "",
-    "source": "fallback",
-    "verified": false,
-    "lastChecked": "2026-09-12T19:26:50.355Z"
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2100160/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2100160/library_hero.jpg",
+    "source": "steam",
+    "verified": true,
+    "appId": 2100160,
+    "lastChecked": "2026-12-24T13:56:25.684Z"
   },
   "slay-the-spire-2": {
     "slug": "slay-the-spire-2",
@@ -7815,12 +7914,12 @@
   "f1-22": {
     "slug": "f1-22",
     "title": "F1 22",
-    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056900/capsule_616x353.jpg",
-    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2056900/capsule_616x353.jpg",
+    "coverImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1692250/capsule_616x353.jpg",
+    "heroImage": "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1692250/library_hero.jpg",
     "source": "steam",
     "verified": true,
-    "appId": 2056900,
-    "lastChecked": "2026-09-12T19:26:51.214Z"
+    "appId": 1692250,
+    "lastChecked": "2026-12-24T13:56:08.375Z"
   },
   "dredge": {
     "slug": "dredge",

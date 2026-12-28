@@ -20,9 +20,13 @@ export const EnquirySuccess: React.FC<EnquirySuccessProps> = ({
   const [copied, setCopied] = React.useState(false);
 
   const handleCopyReference = () => {
-    navigator.clipboard.writeText(referenceNumber);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
+    navigator.clipboard?.writeText(referenceNumber).then(
+      () => {
+        setCopied(true);
+        setTimeout(() => setCopied(false), 2000);
+      },
+      () => undefined
+    );
   };
 
   return (
@@ -91,7 +95,7 @@ export const EnquirySuccess: React.FC<EnquirySuccessProps> = ({
           <span>Payment and final confirmation are handled manually.</span>
         </div>
         <p className="text-[11px] text-slate-400 leading-relaxed">
-          This is an enquiry submission, not an automated charge or completed purchase. Our support desk will reach out via your preferred contact channel during business hours ({contactConfig.businessHours}).
+          This is an enquiry submission, not an automated charge or completed purchase. We will reply using the contact details you gave us{contactConfig.businessHours && ` (${contactConfig.businessHours})`}. Please keep your reference code.
         </p>
       </div>
 

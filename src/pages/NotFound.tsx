@@ -7,7 +7,7 @@ import { SEO } from '../components/common/SEO';
 export const NotFound: React.FC = () => {
   return (
     <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-4 py-16">
-      <SEO title="Page Not Found (404)" description="The requested page could not be found on GameVault." />
+      <SEO title="Page Not Found (404)" description="The requested page could not be found on GameVault." noIndex />
       <div className="w-20 h-20 rounded-2xl bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 mb-6">
         <ShieldAlert className="w-10 h-10" />
       </div>

@@ -23,6 +23,7 @@ import { Enquiry, EnquiryStatus } from '../../types/enquiry';
 import { PlatformId } from '../../types/game';
 import { PlatformBadge } from '../../components/common/Badge';
 import { EnquiryDetailModal } from '../../components/admin/EnquiryDetailModal';
+import { useToast } from '../../context/ToastContext';
 
 const STATUS_OPTIONS: EnquiryStatus[] = ['NEW', 'CONTACTED', 'COMPLETED', 'CANCELLED'];
 const ITEMS_PER_PAGE = 15;
@@ -34,14 +35,19 @@ export const AdminEnquiries: React.FC = () => {
   const [statusFilter, setStatusFilter] = useState<string>('ALL');
   const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
   const [copiedRef, setCopiedRef] = useState<string | null>(null);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [requestedPage, setCurrentPage] = useState(1);
+  const [loadFailed, setLoadFailed] = useState(false);
+  const { showToast } = useToast();
 
   // Load enquiries from service
   const loadEnquiries = async () => {
     setLoading(true);
+    setLoadFailed(false);
     try {
       const items = await enquiryService.getAllEnquiries();
       setEnquiries(items);
+    } catch {
+      setLoadFailed(true);
     } finally {
       setLoading(false);
     }
@@ -71,6 +77,7 @@ export const AdminEnquiries: React.FC = () => {
 
   // Pagination calculation
   const totalPages = Math.ceil(filteredEnquiries.length / ITEMS_PER_PAGE) || 1;
+  const currentPage = Math.min(requestedPage, totalPages);
   const paginatedEnquiries = useMemo(() => {
     const start = (currentPage - 1) * ITEMS_PER_PAGE;
     return filteredEnquiries.slice(start, start + ITEMS_PER_PAGE);
@@ -86,9 +93,15 @@ export const AdminEnquiries: React.FC = () => {
     return { total, newCount, contactedCount, completedCount, cancelledCount };
   }, [enquiries]);
 
-  // Handle status update
+  const reportNotSaved = () =>
+    showToast('Not Saved', 'The change was not saved. Check your connection, or sign in again.', 'warning');
+
+  // Handle status update. The list only changes after the database has accepted it.
   const handleStatusChange = async (id: string, newStatus: EnquiryStatus) => {
-    await enquiryService.updateEnquiryStatus(id, newStatus);
+    if (!(await enquiryService.updateEnquiryStatus(id, newStatus))) {
+      reportNotSaved();
+      return;
+    }
     setEnquiries((prev) =>
       prev.map((e) => (e.id === id ? { ...e, status: newStatus } : e))
     );
@@ -98,20 +111,39 @@ export const AdminEnquiries: React.FC = () => {
   };
 
   // Handle notes update
-  const handleNotesChange = async (id: string, notes: string) => {
-    await enquiryService.updateEnquiryNotes(id, notes);
+  const handleNotesChange = async (id: string, notes: string): Promise<boolean> => {
+    if (!(await enquiryService.updateEnquiryNotes(id, notes))) {
+      reportNotSaved();
+      return false;
+    }
     setEnquiries((prev) =>
       prev.map((e) => (e.id === id ? { ...e, adminNotes: notes } : e))
     );
     if (selectedEnquiry && selectedEnquiry.id === id) {
       setSelectedEnquiry((prev) => (prev ? { ...prev, adminNotes: notes } : null));
     }
+    return true;
+  };
+
+  // Handle permanent deletion, for example when a customer asks for their details to be removed
+  const handleDelete = async (id: string) => {
+    if (!(await enquiryService.deleteEnquiry(id))) {
+      showToast('Not Deleted', 'The enquiry was not deleted. Check your connection, or sign in again.', 'warning');
+      return;
+    }
+    setEnquiries((prev) => prev.filter((e) => e.id !== id));
+    setSelectedEnquiry(null);
+    showToast('Enquiry Deleted', 'The enquiry and its contact details were removed.', 'success');
   };
 
   const handleCopy = (refNumber: string) => {
-    navigator.clipboard.writeText(refNumber);
-    setCopiedRef(refNumber);
-    setTimeout(() => setCopiedRef(null), 2000);
+    navigator.clipboard.writeText(refNumber).then(
+      () => {
+        setCopiedRef(refNumber);
+        setTimeout(() => setCopiedRef(null), 2000);
+      },
+      () => showToast('Copy this code', refNumber, 'info')
+    );
   };
 
   return (
@@ -295,11 +327,15 @@ export const AdminEnquiries: React.FC = () => {
                   <tr>
                     <td colSpan={7} className="py-12 text-center text-slate-400">
                       <Inbox className="w-8 h-8 text-slate-600 mx-auto mb-2" />
-                      <p className="font-semibold text-slate-300">No enquiries found</p>
+                      <p className="font-semibold text-slate-300">
+                        {loading ? 'Loading enquiries...' : loadFailed ? 'The enquiries could not be loaded' : 'No enquiries found'}
+                      </p>
                       <p className="text-[11px] text-slate-500 mt-1">
-                        {searchQuery || statusFilter !== 'ALL'
-                          ? 'Try adjusting your search query or status filter.'
-                          : 'Customer booking requests submitted on the storefront will appear here.'}
+                        {loadFailed
+                          ? 'Check your connection, then press Refresh.'
+                          : searchQuery || statusFilter !== 'ALL'
+                            ? 'Try adjusting your search query or status filter.'
+                            : 'Customer booking requests submitted on the storefront will appear here.'}
                       </p>
                     </td>
                   </tr>
@@ -457,7 +493,7 @@ export const AdminEnquiries: React.FC = () => {
             <div className="flex items-center gap-2">
               <button
                 disabled={currentPage === 1}
-                onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                onClick={() => setCurrentPage(currentPage - 1)}
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 aria-label="Previous page"
               >
@@ -470,7 +506,7 @@ export const AdminEnquiries: React.FC = () => {
 
               <button
                 disabled={currentPage === totalPages}
-                onClick={() => setCurrentPage((p) => Math.min(totalPages, p + 1))}
+                onClick={() => setCurrentPage(currentPage + 1)}
                 className="p-2 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 hover:text-white disabled:opacity-30 disabled:cursor-not-allowed cursor-pointer"
                 aria-label="Next page"
               >
@@ -487,6 +523,7 @@ export const AdminEnquiries: React.FC = () => {
           onClose={() => setSelectedEnquiry(null)}
           onStatusChange={handleStatusChange}
           onNotesChange={handleNotesChange}
+          onDelete={handleDelete}
         />
       </div>
     </AdminLayout>

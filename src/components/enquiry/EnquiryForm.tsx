@@ -3,7 +3,8 @@ import { MessageSquare, Mail, Phone, Send, Loader2, ShieldCheck } from 'lucide-r
 import { Game } from '../../types/game';
 import { ContactMethod, EnquiryFormData, EnquiryFormErrors, EnquirySubmissionResult } from '../../types/enquiry';
 import { enquiryService } from '../../services/enquiryService';
-import { PLATFORMS, getPlatformName } from '../../data/platforms';
+import { getPlatformName } from '../../data/platforms';
+import { EnquiriesClosedNotice } from './EnquiriesClosedNotice';
 
 interface EnquiryFormProps {
   game: Game;
@@ -23,11 +24,12 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
     contactMethod: 'whatsapp',
     contactValue: '',
     message: '',
-    platform: platform || game.platform || 'steam',
+    platform,
   });
 
   const [errors, setErrors] = useState<EnquiryFormErrors>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const isOpen = enquiryService.isOpen();
 
   // Available platforms for this game
   const availablePlatforms = game.platforms && game.platforms.length > 0 ? game.platforms : [game.platform];
@@ -129,6 +131,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
 
   return (
     <form onSubmit={handleSubmit} className="space-y-4 text-left" noValidate>
+      {!isOpen && <EnquiriesClosedNotice />}
       {errors.general && (
         <div
           role="alert"
@@ -334,7 +337,7 @@ export const EnquiryForm: React.FC<EnquiryFormProps> = ({
       {/* Submit Button */}
       <button
         type="submit"
-        disabled={isSubmitting}
+        disabled={isSubmitting || !isOpen}
         className="w-full mt-2 py-3 px-4 rounded-xl font-bold text-sm bg-gradient-to-r from-cyan-500 to-teal-500 hover:from-cyan-400 hover:to-teal-400 text-slate-950 shadow-lg shadow-cyan-500/20 hover:shadow-cyan-500/30 transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
       >
         {isSubmitting ? (

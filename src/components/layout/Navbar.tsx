@@ -1,29 +1,20 @@
 import React, { useState } from 'react';
 import { Link, NavLink, useNavigate } from 'react-router-dom';
-import {
-  Heart,
-  ShoppingCart,
-  User,
-  Menu,
-  X,
-  Search,
-  Shield,
-  Sparkles,
-} from 'lucide-react';
-import { useCart } from '../../context/CartContext';
+import { Heart, Menu, Search, Shield } from 'lucide-react';
 import { useWishlist } from '../../context/WishlistContext';
-import { Button } from '../common/Button';
+import { catalogService } from '../../services/catalogService';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 interface NavbarProps {
   onOpenMobileMenu: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
-  const { totalCount, setIsCartOpen } = useCart();
-  const { wishlistIds, setIsWishlistOpen } = useWishlist();
-  const [showAccountNotice, setShowAccountNotice] = useState(false);
+  const { wishlistGames, setIsWishlistOpen } = useWishlist();
   const [navSearch, setNavSearch] = useState('');
   const navigate = useNavigate();
+  useCatalogVersion();
+  const gameCount = catalogService.getAllGames().length;
 
   const handleSearchSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -37,7 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
     { name: 'Home', path: '/' },
     { name: 'Store', path: '/store' },
     { name: 'Categories', path: '/categories' },
-    { name: 'Deals', path: '/deals' },
+    { name: 'Highlights', path: '/highlights' },
     { name: 'Support', path: '/support' },
   ];
 
@@ -47,7 +38,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-20">
             {/* Left: Brand Logo & Wordmark */}
-            <div className="flex items-center gap-8">
+            <div className="flex items-center gap-4 xl:gap-8">
               <Link
                 to="/"
                 className="group flex items-center gap-3 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 rounded-lg p-1"
@@ -74,7 +65,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
                     key={link.path}
                     to={link.path}
                     className={({ isActive }) =>
-                      `px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
+                      `px-2.5 xl:px-3.5 py-2 rounded-lg text-sm font-medium transition-colors ${
                         isActive
                           ? 'text-cyan-400 bg-cyan-950/40 border border-cyan-800/40 shadow-sm'
                           : 'text-slate-300 hover:text-white hover:bg-slate-800/40'
@@ -88,12 +79,12 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
             </div>
 
             {/* Middle: Quick Search Input (Desktop) */}
-            <div className="hidden lg:flex flex-1 max-w-xs mx-8">
+            <div className="hidden lg:flex flex-1 max-w-xs mx-4 xl:mx-8">
               <form onSubmit={handleSearchSubmit} className="relative w-full">
                 <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
                 <input
                   type="text"
-                  placeholder="Search 805 PC games..."
+                  placeholder={`Search ${gameCount} PC games...`}
                   value={navSearch}
                   onChange={(e) => setNavSearch(e.target.value)}
                   className="w-full pl-9 pr-4 py-2 text-xs rounded-lg bg-slate-900/80 border border-slate-700/60 text-slate-200 placeholder-slate-400 focus:outline-none focus:border-cyan-500/80 focus:ring-1 focus:ring-cyan-500/40 transition-all"
@@ -108,13 +99,13 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
               <button
                 onClick={() => setIsWishlistOpen(true)}
                 className="relative p-2.5 rounded-lg text-slate-300 hover:text-white hover:bg-slate-800/60 border border-transparent hover:border-slate-700/60 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 cursor-pointer"
-                aria-label={`Wishlist (${wishlistIds.length} items)`}
+                aria-label={`Wishlist (${wishlistGames.length} ${wishlistGames.length === 1 ? 'item' : 'items'})`}
                 title="View Wishlist"
               >
                 <Heart className="w-5 h-5 text-slate-300 hover:text-rose-400 transition-colors" />
-                {wishlistIds.length > 0 && (
+                {wishlistGames.length > 0 && (
                   <span className="absolute top-1 right-1 flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold text-white bg-gradient-to-r from-rose-500 to-pink-600 rounded-full shadow-sm animate-in zoom-in">
-                    {wishlistIds.length}
+                    {wishlistGames.length}
                   </span>
                 )}
               </button>
@@ -122,11 +113,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenMobileMenu }) => {
               {/* Catalog Total Pill */}
               <Link
                 to="/store"
-                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 hover:bg-cyan-900/50 hover:border-cyan-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
-                title="Explore all 805 PC games in catalog"
+                className="hidden sm:inline-flex lg:hidden xl:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-mono font-semibold text-cyan-400 bg-cyan-950/40 border border-cyan-800/50 hover:bg-cyan-900/50 hover:border-cyan-600 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400"
+                title={`Explore all ${gameCount} PC games in the catalog`}
               >
                 <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-                <span>805 Games</span>
+                <span>{gameCount} Games</span>
               </Link>
 
               {/* Mobile Menu Toggle Button */}

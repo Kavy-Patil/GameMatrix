@@ -174,8 +174,10 @@ export function parseAndValidateCatalogCsv(
     };
   }
 
-  const platformIdx = headers.findIndex((h) => h === 'platform' || h === 'launcher' || h === 'platforms');
-  const genreIdx = headers.findIndex((h) => h === 'genre' || h === 'category' || h === 'genres');
+  // An exported file has both columns, and the plural one holds the full list, so that one goes first
+  const findColumn = (...names: string[]) => names.map((name) => headers.indexOf(name)).find((index) => index !== -1) ?? -1;
+  const platformIdx = findColumn('platforms', 'platform', 'launcher');
+  const genreIdx = findColumn('genres', 'genre', 'category');
   const idIdx = headers.findIndex((h) => h === 'id' || h === 'gameid');
   const slugIdx = headers.findIndex((h) => h === 'slug');
   const descIdx = headers.findIndex((h) => h === 'description' || h === 'desc');

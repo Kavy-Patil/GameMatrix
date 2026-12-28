@@ -66,9 +66,9 @@ export function validateGameImport(candidate: any, index: number): { valid: bool
     }
   }
 
-  // 6. Cover and Media
-  if (!candidate.coverImage || typeof candidate.coverImage !== 'string') {
-    errors.push(`${ref}: Missing or invalid "coverImage" URL.`);
+  // 6. Cover and Media (optional: titles without artwork get the branded placeholder)
+  if (candidate.coverImage && typeof candidate.coverImage !== 'string') {
+    errors.push(`${ref}: Invalid "coverImage" URL.`);
   }
 
   if (errors.length > 0) {
@@ -91,19 +91,19 @@ export function validateGameImport(candidate: any, index: number): { valid: bool
     platforms: platforms as PlatformId[],
     genre: primaryGenre,
     genres: genres as GenreId[],
-    developer: candidate.developer || 'Independent Studio',
-    publisher: candidate.publisher || 'GameVault Showcase',
-    releaseDate: candidate.releaseDate || '2026',
-    coverImage: candidate.coverImage,
-    heroImage: candidate.heroImage || candidate.coverImage,
-    screenshots: Array.isArray(candidate.screenshots) && candidate.screenshots.length > 0 ? candidate.screenshots : [candidate.coverImage],
+    developer: candidate.developer || '',
+    publisher: candidate.publisher || '',
+    releaseDate: candidate.releaseDate || '',
+    coverImage: candidate.coverImage || '',
+    heroImage: candidate.heroImage || candidate.coverImage || '',
+    screenshots: Array.isArray(candidate.screenshots) ? candidate.screenshots : [],
     systemRequirements: candidate.systemRequirements,
     status: candidate.status || 'Available',
     badges: Array.isArray(candidate.badges) ? candidate.badges : candidate.badge ? [candidate.badge] : [],
     badge: candidate.badge || (Array.isArray(candidate.badges) && candidate.badges[0]) || undefined,
     featured: Boolean(candidate.featured),
     popular: Boolean(candidate.popular),
-    rating: typeof candidate.rating === 'number' ? candidate.rating : 4.8,
+    rating: typeof candidate.rating === 'number' ? candidate.rating : 0,
     searchableTags: Array.isArray(candidate.searchableTags) ? candidate.searchableTags : [primaryGenre, primaryPlatform],
     tags: Array.isArray(candidate.tags) ? candidate.tags : Array.isArray(candidate.searchableTags) ? candidate.searchableTags : [primaryGenre],
   };

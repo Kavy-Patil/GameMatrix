@@ -1,8 +1,10 @@
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Filter, RotateCcw, Check, Sparkles, Flame, Clock } from 'lucide-react';
 import { Platform, Genre } from '../../types/game';
 import { PLATFORMS } from '../../data/platforms';
 import { GENRES } from '../../data/genres';
+import { catalogService } from '../../services/catalogService';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 interface FilterSidebarProps {
   selectedPlatforms: Platform[];
@@ -25,6 +27,12 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
   onResetFilters,
   className = '',
 }) => {
+  // Launchers and genres with no games are left out, unless they are already selected
+  const catalogVersion = useCatalogVersion();
+  const { platformDistribution, genreDistribution } = useMemo(() => catalogService.getCatalogStats(), [catalogVersion]);
+  const platforms = PLATFORMS.filter((p) => platformDistribution[p.id] > 0 || selectedPlatforms.includes(p.id));
+  const genres = GENRES.filter((g) => genreDistribution[g.id] > 0 || selectedGenres.includes(g.id));
+
   const hasActiveFilters =
     selectedPlatforms.length > 0 || selectedGenres.length > 0 || statusFilter !== 'all';
 
@@ -55,7 +63,8 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
         </h4>
         <div className="grid grid-cols-2 gap-1.5">
           <button
-            onClick={() => onStatusFilterChange(statusFilter === 'all' ? 'all' : 'all')}
+            onClick={() => onStatusFilterChange('all')}
+            aria-pressed={statusFilter === 'all'}
             className={`px-3 py-2 rounded-lg text-xs font-medium text-left transition-all ${
               statusFilter === 'all'
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
@@ -66,36 +75,39 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           </button>
           <button
             onClick={() => onStatusFilterChange(statusFilter === 'featured' ? 'all' : 'featured')}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-left transition-all ${
+            aria-pressed={statusFilter === 'featured'}
+            className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-left transition-all ${
               statusFilter === 'featured'
                 ? 'bg-cyan-500/20 text-cyan-300 border border-cyan-500/40'
                 : 'bg-slate-900/60 text-slate-300 hover:bg-slate-800 border border-slate-800/80'
             }`}
           >
-            <Sparkles className="w-3.5 h-3.5 text-cyan-400" />
+            <Sparkles className="w-3.5 h-3.5 shrink-0 text-cyan-400" />
             <span>Featured</span>
           </button>
           <button
             onClick={() => onStatusFilterChange(statusFilter === 'popular' ? 'all' : 'popular')}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-left transition-all ${
+            aria-pressed={statusFilter === 'popular'}
+            className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-left transition-all ${
               statusFilter === 'popular'
                 ? 'bg-purple-500/20 text-purple-300 border border-purple-500/40'
                 : 'bg-slate-900/60 text-slate-300 hover:bg-slate-800 border border-slate-800/80'
             }`}
           >
-            <Flame className="w-3.5 h-3.5 text-purple-400" />
+            <Flame className="w-3.5 h-3.5 shrink-0 text-purple-400" />
             <span>Popular</span>
           </button>
           <button
             onClick={() => onStatusFilterChange(statusFilter === 'new' ? 'all' : 'new')}
-            className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-medium text-left transition-all ${
+            aria-pressed={statusFilter === 'new'}
+            className={`flex items-center gap-1.5 px-2.5 py-2 rounded-lg text-xs font-medium text-left transition-all ${
               statusFilter === 'new'
                 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
                 : 'bg-slate-900/60 text-slate-300 hover:bg-slate-800 border border-slate-800/80'
             }`}
           >
-            <Clock className="w-3.5 h-3.5 text-emerald-400" />
-            <span>Newest</span>
+            <Clock className="w-3.5 h-3.5 shrink-0 text-emerald-400" />
+            <span>New</span>
           </button>
         </div>
       </div>
@@ -113,12 +125,13 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           )}
         </div>
         <div className="space-y-1">
-          {PLATFORMS.map((platform) => {
+          {platforms.map((platform) => {
             const isSelected = selectedPlatforms.includes(platform.id);
             return (
               <button
                 key={platform.id}
                 onClick={() => onTogglePlatform(platform.id)}
+                aria-pressed={isSelected}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all ${
                   isSelected
                     ? 'bg-cyan-500/15 text-cyan-300 font-semibold border border-cyan-500/40'
@@ -138,7 +151,7 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   <span>{platform.name}</span>
                 </div>
                 <span className="text-[10px] text-slate-400 font-mono">
-                  {platform.shortCode}
+                  {platformDistribution[platform.id]}
                 </span>
               </button>
             );
@@ -159,12 +172,13 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
           )}
         </div>
         <div className="space-y-1">
-          {GENRES.map((genre) => {
+          {genres.map((genre) => {
             const isSelected = selectedGenres.includes(genre.id);
             return (
               <button
                 key={genre.id}
                 onClick={() => onToggleGenre(genre.id)}
+                aria-pressed={isSelected}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-xs transition-all ${
                   isSelected
                     ? 'bg-cyan-500/15 text-cyan-300 font-semibold border border-cyan-500/40'
@@ -183,6 +197,9 @@ export const FilterSidebar: React.FC<FilterSidebarProps> = ({
                   </div>
                   <span>{genre.name}</span>
                 </div>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  {genreDistribution[genre.id]}
+                </span>
               </button>
             );
           })}

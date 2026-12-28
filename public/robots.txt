@@ -1,6 +1,5 @@
-﻿User-agent: *
+User-agent: *
 Allow: /
 Disallow: /admin
-Disallow: /admin/
 
-Sitemap: https://gamevault.local/sitemap.xml
+Sitemap: https://gamematrix-app.web.app/sitemap.xml

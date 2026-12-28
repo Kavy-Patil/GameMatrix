@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { User, Session } from '@supabase/supabase-js';
 import { supabase, isSupabaseConfigured } from '../lib/supabaseClient';
+import { auditService } from '../services/auditService';
 
 interface AuthContextType {
   user: User | null;
@@ -14,66 +15,53 @@ interface AuthContextType {
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
+/** Checks the admin_users table. Signing in alone does not make someone an administrator. */
+async function verifyAdminRole(userId: string | undefined): Promise<boolean> {
+  if (!userId) return false;
+  try {
+    const { data, error } = await supabase
+      .from('admin_users')
+      .select('role')
+      .eq('id', userId)
+      .maybeSingle();
+
+    if (error || !data) return false;
+    return data.role === 'admin';
+  } catch {
+    return false;
+  }
+}
+
 export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
+  const isBackendConnected = isSupabaseConfigured();
   const [user, setUser] = useState<User | null>(null);
   const [session, setSession] = useState<Session | null>(null);
   const [isAdmin, setIsAdmin] = useState<boolean>(false);
-  const [loading, setLoading] = useState<boolean>(true);
-  const isBackendConnected = isSupabaseConfigured();
-
-  // Helper to verify admin role against admin_users table
-  const verifyAdminRole = async (userId: string | undefined): Promise<boolean> => {
-    if (!userId || !isBackendConnected) return false;
-    try {
-      const { data, error } = await supabase
-        .from('admin_users')
-        .select('role')
-        .eq('id', userId)
-        .single();
-
-      if (error || !data) return false;
-      return data.role === 'admin';
-    } catch {
-      return false;
-    }
-  };
+  const [loading, setLoading] = useState<boolean>(isBackendConnected);
 
   useEffect(() => {
-    if (!isBackendConnected) {
-      // Offline/local fallback: allow prototype inspection
-      setLoading(false);
-      return;
-    }
+    if (!isBackendConnected) return;
+    let active = true;
 
-    // 1. Initial Session Check
-    supabase.auth.getSession().then(async ({ data: { session } }) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        const hasAdminRole = await verifyAdminRole(session.user.id);
-        setIsAdmin(hasAdminRole);
-      } else {
-        setIsAdmin(false);
-      }
+    const applySession = async (nextSession: Session | null) => {
+      const hasAdminRole = await verifyAdminRole(nextSession?.user.id);
+      if (!active) return;
+      setSession(nextSession);
+      setUser(nextSession?.user ?? null);
+      setIsAdmin(hasAdminRole);
       setLoading(false);
-    });
+    };
 
-    // 2. Auth State Change Listener
+    // Also fires once at the start, with the saved session if there is one
     const {
       data: { subscription },
-    } = supabase.auth.onAuthStateChange(async (_event, session) => {
-      setSession(session);
-      setUser(session?.user ?? null);
-      if (session?.user) {
-        const hasAdminRole = await verifyAdminRole(session.user.id);
-        setIsAdmin(hasAdminRole);
-      } else {
-        setIsAdmin(false);
-      }
-      setLoading(false);
+    } = supabase.auth.onAuthStateChange((_event, nextSession) => {
+      // Calling Supabase inside this callback can lock up the client, so do it straight afterwards
+      setTimeout(() => applySession(nextSession), 0);
     });
 
     return () => {
+      active = false;
       subscription.unsubscribe();
     };
   }, [isBackendConnected]);
@@ -86,18 +74,15 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       };
     }
 
-    setLoading(true);
     try {
       const { data, error } = await supabase.auth.signInWithPassword({ email, password });
       if (error) {
-        setLoading(false);
         return { success: false, error: error.message };
       }
 
       const hasAdminRole = await verifyAdminRole(data.user.id);
       if (!hasAdminRole) {
         await supabase.auth.signOut();
-        setLoading(false);
         return {
           success: false,
           error: 'Access Denied: Your account does not have administrator privileges in admin_users.',
@@ -108,9 +93,9 @@ export const AuthProvider: React.FC<{ children: React.ReactNode }> = ({ children
       setUser(data.user);
       setSession(data.session);
       setLoading(false);
+      await auditService.logAction({ action: 'ADMIN_LOGIN', entityType: 'session', entityId: data.user.id });
       return { success: true };
     } catch (err: any) {
-      setLoading(false);
       return { success: false, error: err.message || 'Authentication error occurred.' };
     }
   };

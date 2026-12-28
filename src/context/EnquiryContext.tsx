@@ -1,49 +1,29 @@
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useState, ReactNode } from 'react';
 import { Game } from '../types/game';
 import { EnquiryModal } from '../components/enquiry/EnquiryModal';
 
 interface EnquiryContextType {
-  isOpen: boolean;
-  selectedGame: Game | null;
-  defaultPlatform?: string;
   openEnquiry: (game: Game, platform?: string) => void;
-  closeEnquiry: () => void;
 }
 
 const EnquiryContext = createContext<EnquiryContextType | undefined>(undefined);
 
 export const EnquiryProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
-  const [isOpen, setIsOpen] = useState(false);
-  const [selectedGame, setSelectedGame] = useState<Game | null>(null);
-  const [defaultPlatform, setDefaultPlatform] = useState<string | undefined>(undefined);
+  const [enquiry, setEnquiry] = useState<{ game: Game; platform: string } | null>(null);
 
-  const openEnquiry = (game: Game, platform?: string) => {
-    setSelectedGame(game);
-    setDefaultPlatform(platform || game.platform || (game.platforms && game.platforms[0]));
-    setIsOpen(true);
-  };
+  const openEnquiry = useCallback((game: Game, platform?: string) => {
+    setEnquiry({ game, platform: platform || game.platform || game.platforms[0] });
+  }, []);
 
-  const closeEnquiry = () => {
-    setIsOpen(false);
-  };
+  const closeEnquiry = useCallback(() => setEnquiry(null), []);
 
   return (
-    <EnquiryContext.Provider
-      value={{
-        isOpen,
-        selectedGame,
-        defaultPlatform,
-        openEnquiry,
-        closeEnquiry,
-      }}
-    >
+    <EnquiryContext.Provider value={{ openEnquiry }}>
       {children}
-      <EnquiryModal
-        isOpen={isOpen}
-        game={selectedGame}
-        defaultPlatform={defaultPlatform}
-        onClose={closeEnquiry}
-      />
+      {/* Mounted only while open, so each enquiry starts with a fresh form for the right game */}
+      {enquiry && (
+        <EnquiryModal game={enquiry.game} defaultPlatform={enquiry.platform} onClose={closeEnquiry} />
+      )}
     </EnquiryContext.Provider>
   );
 };

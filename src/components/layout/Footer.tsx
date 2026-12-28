@@ -1,13 +1,41 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Sparkles } from 'lucide-react';
+import { Shield } from 'lucide-react';
+import { catalogService } from '../../services/catalogService';
+import { enquiryService } from '../../services/enquiryService';
+import { contactLinks } from '../../config/contact';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
+
+const COLUMNS = [
+  {
+    title: 'Catalog Navigation',
+    links: [
+      { name: 'Store Catalog', path: '/store' },
+      { name: 'Browse Categories', path: '/categories' },
+      { name: 'Catalog Highlights', path: '/highlights' },
+      { name: 'Support & FAQ', path: '/support' },
+      { name: 'Admin Gateway', path: '/admin/login' },
+    ],
+  },
+  {
+    title: 'Policies & Information',
+    links: [
+      { name: 'Terms of Service', path: '/terms' },
+      { name: 'Privacy Policy', path: '/privacy' },
+      { name: 'How Booking Works', path: '/#how-it-works' },
+    ],
+  },
+];
 
 export const Footer: React.FC = () => {
+  useCatalogVersion();
+  const isOpen = enquiryService.isOpen();
+
   return (
     <footer className="border-t border-white/[0.08] bg-[#06080d] text-slate-400 pt-16 pb-12 mt-20">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 pb-12 border-b border-slate-800/80">
-          {/* Col 1 & 2: Brand & Mission */}
+          {/* Col 1 & 2: Brand & Contact */}
           <div className="lg:col-span-2 flex flex-col gap-4">
             <Link to="/" className="flex items-center gap-3 w-fit">
               <div className="flex items-center justify-center w-9 h-9 rounded-xl bg-cyan-500/20 border border-cyan-500/40">
@@ -18,109 +46,48 @@ export const Footer: React.FC = () => {
               </span>
             </Link>
             <p className="text-sm text-slate-400 leading-relaxed max-w-sm">
-              The premier digital destination for PC gaming enthusiasts. Discover next-generation titles,
-              track wishlists, and explore games across premier platform ecosystems in one unified catalog.
+              A catalog of PC games across the major launchers. Keep a wishlist, check whether your PC can run a game
+              and enquire about the titles you like.
             </p>
-            <div className="flex items-center gap-3 pt-2">
-              <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 cursor-pointer transition-colors" title="Discord">
-                <span className="text-xs font-bold">DC</span>
-              </div>
-              <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 cursor-pointer transition-colors" title="X (Twitter)">
-                <span className="text-xs font-bold">𝕏</span>
-              </div>
-              <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 cursor-pointer transition-colors" title="YouTube">
-                <span className="text-xs font-bold">YT</span>
-              </div>
-              <div className="w-8 h-8 rounded-lg bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 hover:text-cyan-400 hover:border-cyan-500/40 cursor-pointer transition-colors" title="Twitch">
-                <span className="text-xs font-bold">TW</span>
-              </div>
+            {contactLinks.length > 0 && (
+              <ul className="space-y-1.5 text-sm">
+                {contactLinks.map((link) => (
+                  <li key={link.label}>
+                    {link.label}:{' '}
+                    <a href={link.href} className="text-cyan-400 hover:underline">
+                      {link.text}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+
+          {/* Col 3 & 4: Links */}
+          {COLUMNS.map((column) => (
+            <div key={column.title}>
+              <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase mb-4 font-mono">{column.title}</h4>
+              <ul className="space-y-2.5 text-sm">
+                {column.links.map((link) => (
+                  <li key={link.path}>
+                    <Link to={link.path} className="hover:text-cyan-400 transition-colors">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-          </div>
+          ))}
 
-          {/* Col 3: Navigation */}
+          {/* Col 5: Catalog Status */}
           <div>
-            <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase mb-4 font-mono">
-              Catalog Navigation
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/store" className="hover:text-cyan-400 transition-colors">
-                  Store Catalog
-                </Link>
-              </li>
-              <li>
-                <Link to="/categories" className="hover:text-cyan-400 transition-colors">
-                  Browse Categories
-                </Link>
-              </li>
-              <li>
-                <Link to="/deals" className="hover:text-cyan-400 transition-colors">
-                  Campaign Highlights
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="hover:text-cyan-400 transition-colors">
-                  Support & FAQ
-                </Link>
-              </li>
-              <li>
-                <Link to="/admin/login" className="hover:text-cyan-400 transition-colors flex items-center gap-1.5">
-                  <span>Admin Gateway</span>
-                  <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-cyan-950/60 text-cyan-400 border border-cyan-800/40">Secure</span>
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 4: Legal */}
-          <div>
-            <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase mb-4 font-mono">
-              Policies & Information
-            </h4>
-            <ul className="space-y-2.5 text-sm">
-              <li>
-                <Link to="/support" className="hover:text-cyan-400 transition-colors">
-                  Terms of Service
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="hover:text-cyan-400 transition-colors">
-                  Privacy Policy
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="hover:text-cyan-400 transition-colors">
-                  Manual Booking Guide
-                </Link>
-              </li>
-              <li>
-                <Link to="/support" className="hover:text-cyan-400 transition-colors">
-                  Platform Verification
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          {/* Col 5: Platform Status */}
-          <div>
-            <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase mb-4 font-mono">
-              Catalog Status
-            </h4>
-            <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800">
-              <div className="flex items-center gap-2 mb-1.5">
-                <span className="relative flex h-2 w-2">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
-                </span>
-                <span className="text-xs font-semibold text-slate-200">Catalog Online</span>
-              </div>
-              <p className="text-[11px] text-slate-400 leading-snug">
-                805 Canonical PC titles indexed. Resilient dual-mode active.
+            <h4 className="text-xs font-bold tracking-wider text-slate-200 uppercase mb-4 font-mono">Catalog Status</h4>
+            <div className="p-3.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs space-y-1.5">
+              <p className="font-semibold text-slate-200">{catalogService.getAllGames().length} PC titles listed</p>
+              <p className="flex items-center gap-2">
+                <span className={`h-2 w-2 rounded-full ${isOpen ? 'bg-emerald-500' : 'bg-amber-500'}`} />
+                <span>Online enquiries: {isOpen ? 'open' : 'not open yet'}</span>
               </p>
-              <div className="mt-2 text-[10px] text-cyan-400/90 font-mono flex items-center gap-1">
-                <Sparkles className="w-3 h-3" />
-                <span>Zero-Price Manual Showcase</span>
-              </div>
             </div>
           </div>
         </div>
@@ -129,7 +96,7 @@ export const Footer: React.FC = () => {
         <div className="pt-8 flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="max-w-3xl">
             <p className="text-xs text-slate-400/80 leading-relaxed text-center md:text-left">
-              <strong className="text-slate-300 font-medium">Platform Disclaimer:</strong> GameVault is an independent digital PC game catalog and manual booking showcase. It is not affiliated with, endorsed by, or sponsored by Valve Corporation (Steam), Epic Games, Rockstar Games, Electronic Arts, Ubisoft, CD PROJEKT RED, or any publisher. All game titles, trademarks, and logos are properties of their respective owners. Compatibility labels indicate launcher support only.
+              <strong className="text-slate-300 font-medium">Platform Disclaimer:</strong> GameVault is an independent digital PC game catalog and manual booking showcase. It is not affiliated with, endorsed by, or sponsored by Valve Corporation (Steam), Epic Games, Rockstar Games, Electronic Arts, Ubisoft, Blizzard Entertainment, or any publisher. All game titles, trademarks, and logos are properties of their respective owners. Compatibility labels indicate launcher support only.
             </p>
           </div>
           <div className="text-xs text-slate-400 whitespace-nowrap font-mono">

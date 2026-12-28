@@ -18,9 +18,10 @@ import { AdminLayout } from '../../components/admin/AdminLayout';
 import { catalogService } from '../../services/catalogService';
 import { PLATFORMS, getPlatformName } from '../../data/platforms';
 import { GENRES, getGenreName } from '../../data/genres';
-import { Game, PlatformId, GenreId, PromoBadge } from '../../types/game';
+import { PlatformId, GenreId, PromoBadge, SystemSpec } from '../../types/game';
 import { validateGameInput } from '../../utils/security';
 import { generateSlug } from '../../utils/csv';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 const AVAILABLE_BADGES: PromoBadge[] = ['LIMITED OFFER', 'POPULAR', 'BESTSELLER', 'NEW', 'FEATURED'];
 
@@ -74,8 +75,12 @@ export const AdminGameForm: React.FC<AdminGameFormProps> = ({ isNew = false }) =
   const [saving, setSaving] = useState(false);
   const [notFound, setNotFound] = useState(false);
 
+  // Wait for the database, so the form never shows (and saves) older built-in details
+  useCatalogVersion();
+  const loadState = catalogService.getLoadState();
+
   useEffect(() => {
-    if (isEditing && id) {
+    if (isEditing && id && loadState === 'ready') {
       const existing = catalogService.getGameByIdOrSlug(id);
       if (existing) {
         setTitle(existing.title);
@@ -124,7 +129,7 @@ export const AdminGameForm: React.FC<AdminGameFormProps> = ({ isNew = false }) =
         setNotFound(true);
       }
     }
-  }, [id, isEditing]);
+  }, [id, isEditing, loadState]);
 
   const handleTitleChange = (val: string) => {
     setTitle(val);
@@ -187,7 +192,9 @@ export const AdminGameForm: React.FC<AdminGameFormProps> = ({ isNew = false }) =
         publisher: publisher.trim(),
         releaseDate: releaseDate.trim(),
         shortDescription: shortDescription.trim(),
+        tagline: shortDescription.trim(),
         description: description.trim(),
+        detailedDescription: description.trim(),
         coverImage: coverImage.trim(),
         heroImage: heroImage.trim() || coverImage.trim(),
         searchableTags,
@@ -220,9 +227,16 @@ export const AdminGameForm: React.FC<AdminGameFormProps> = ({ isNew = false }) =
           const recSpec = buildSpec(recOs, recProcessor, recMemory, recGraphics, recDirectX, recStorage, recNotes);
 
           if (!minSpec && !recSpec) return undefined;
+
+          // The source is still right as long as the requirements themselves were not changed
+          const previous = isEditing && id ? catalogService.getGameByIdOrSlug(id)?.systemRequirements : undefined;
+          const comparable = (spec?: SystemSpec) => JSON.stringify(Object.entries(spec ?? {}).filter(([, value]) => value).sort());
+          const isUnchanged =
+            comparable(previous?.minimum) === comparable(minSpec) && comparable(previous?.recommended) === comparable(recSpec);
           return {
             minimum: minSpec,
             recommended: recSpec,
+            requirementsSource: isUnchanged ? previous?.requirementsSource : undefined,
           };
         })(),
       };
@@ -261,6 +275,18 @@ export const AdminGameForm: React.FC<AdminGameFormProps> = ({ isNew = false }) =
       setSaving(false);
     }
   };
+
+  if (loadState !== 'ready') {
+    return (
+      <AdminLayout>
+        <p role="status" className="p-8 text-center text-sm text-slate-400">
+          {loadState === 'loading'
+            ? 'Loading the catalog...'
+            : 'The catalog could not be read from the database, so games cannot be changed now. Reload the page to try again.'}
+        </p>
+      </AdminLayout>
+    );
+  }
 
   if (notFound) {
     return (

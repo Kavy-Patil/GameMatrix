@@ -5,16 +5,12 @@ import { validateGameImport, validateAndParseBatch } from './importer';
 import { PLATFORMS } from '../platforms';
 import { GENRES } from '../genres';
 import { VERIFIED_SYSTEM_REQUIREMENTS } from './systemRequirementsData';
+import { withFacts, withHighlights, isNewRelease } from './facts';
 
-// In-memory active catalog list initialized with the imported official GameVault catalog
-// Hydrate authentic system requirements where verified data exists
-const activeCatalog: Game[] = IMPORTED_GAMES.map((g) => {
-  const verifiedReq = VERIFIED_SYSTEM_REQUIREMENTS[g.slug];
-  if (verifiedReq) {
-    return { ...g, systemRequirements: verifiedReq };
-  }
-  return { ...g, systemRequirements: undefined };
-});
+// The built-in catalog, completed with published facts and system requirements where they exist
+const activeCatalog: Game[] = IMPORTED_GAMES.map((g) =>
+  withHighlights(withFacts({ ...g, systemRequirements: VERIFIED_SYSTEM_REQUIREMENTS[g.slug] }))
+);
 
 // Fast O(1) in-memory lookup maps
 const gamesById = new Map<string, Game>(activeCatalog.map((g) => [g.id, g]));
@@ -23,6 +19,15 @@ const gamesBySlug = new Map<string, Game>(activeCatalog.map((g) => [g.slug, g]))
 // Number of development baseline titles preserved vs imported real catalog
 const DEV_TITLES_COUNT = 0;
 let importedRealTitlesCount = IMPORTED_GAMES.length;
+
+// Pages re-render when this number changes
+let version = 0;
+const listeners = new Set<() => void>();
+
+function notifyChange(): void {
+  version++;
+  listeners.forEach((listener) => listener());
+}
 
 /**
  * Re-indexes the lookup maps after insertions or modifications.
@@ -40,6 +45,19 @@ function refreshIndexes(): void {
  * Central active catalog registry.
  */
 export const catalogRegistry = {
+  /** Calls `listener` whenever the catalog changes. Returns a function that stops it. */
+  subscribe(listener: () => void): () => void {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  },
+
+  getVersion(): number {
+    return version;
+  },
+
+  /** Makes the pages show the catalog again. */
+  notifyChange,
+
   /**
    * Get all games currently in the active catalog.
    */
@@ -74,9 +92,10 @@ export const catalogRegistry = {
   hydrateFromSupabase(games: Game[]): void {
     if (!games || games.length === 0) return;
     activeCatalog.length = 0;
-    activeCatalog.push(...games);
+    activeCatalog.push(...games.map(withFacts));
     refreshIndexes();
     importedRealTitlesCount = games.length;
+    notifyChange();
   },
 
   /**
@@ -88,7 +107,7 @@ export const catalogRegistry = {
       return { success: false, error: check.errors.join(' ') };
     }
 
-    const game = check.game;
+    const game = withFacts(check.game);
 
     if (gamesById.has(game.id)) {
       return { success: false, error: `A game with ID "${game.id}" already exists.` };
@@ -102,6 +121,7 @@ export const catalogRegistry = {
     gamesById.set(game.id, game);
     gamesBySlug.set(game.slug, game);
     importedRealTitlesCount++;
+    notifyChange();
 
     return { success: true, game };
   },
@@ -125,13 +145,13 @@ export const catalogRegistry = {
       return { success: false, error: `A game with slug "${updates.slug}" already exists.` };
     }
 
-    const updatedGame: Game = {
+    const updatedGame: Game = withFacts({
       ...existing,
       ...updates,
       id: existing.id, // ID remains immutable
       platforms: updates.platforms || (updates.platform ? [updates.platform] : existing.platforms),
       genres: updates.genres || (updates.genre ? [updates.genre] : existing.genres),
-    };
+    });
 
     // Update in array
     const idx = activeCatalog.findIndex((g) => g.id === id);
@@ -140,6 +160,7 @@ export const catalogRegistry = {
     }
 
     refreshIndexes();
+    notifyChange();
     return { success: true, game: updatedGame };
   },
 
@@ -154,6 +175,7 @@ export const catalogRegistry = {
 
     activeCatalog.splice(idx, 1);
     refreshIndexes();
+    notifyChange();
     return { success: true };
   },
 
@@ -173,6 +195,7 @@ export const catalogRegistry = {
         gamesBySlug.set(game.slug, game);
       }
       importedRealTitlesCount += validGames.length;
+      notifyChange();
     }
 
     return result;
@@ -217,7 +240,7 @@ export const catalogRegistry = {
     for (const g of activeCatalog) {
       if (g.featured) featuredCount++;
       if (g.popular) popularCount++;
-      if (g.badges?.includes('NEW') || g.badge === 'NEW') newCount++;
+      if (isNewRelease(g)) newCount++;
 
       for (const p of g.platforms) {
         if (p in platformDistribution) {

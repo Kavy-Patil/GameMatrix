@@ -1,9 +1,8 @@
 import fs from 'fs';
 import path from 'path';
-import { createClient } from '@supabase/supabase-js';
-import { IMPORTED_GAMES } from '../src/data/catalog/importedGames';
-import { GAME_ARTWORK_MAP } from '../src/data/artwork/gameArtwork';
-import { VERIFIED_SYSTEM_REQUIREMENTS } from '../src/data/catalog/systemRequirementsData';
+import { catalogRegistry } from '../src/data/catalog';
+import { toRow } from '../src/services/catalogService';
+import { artworkService } from '../src/services/artworkService';
 import { Game } from '../src/types/game';
 
 function sqlEscape(str: string): string {
@@ -13,8 +12,15 @@ function sqlEscape(str: string): string {
 
 function sqlArray(arr: string[]): string {
   if (!arr || arr.length === 0) return "'{}'";
-  const escaped = arr.map((item) => '"' + item.replace(/"/g, '\\"') + '"').join(',');
-  return "'{" + escaped + "}'";
+  const escaped = arr.map((item) => '"' + item.replace(/[\\"]/g, '\\$&') + '"').join(',');
+  return sqlEscape('{' + escaped + '}');
+}
+
+function sqlValue(value: unknown): string {
+  if (value === null || value === undefined) return 'NULL';
+  if (Array.isArray(value)) return sqlArray(value);
+  if (typeof value === 'object') return sqlEscape(JSON.stringify(value));
+  return typeof value === 'string' ? sqlEscape(value) : String(value);
 }
 
 async function main() {
@@ -22,7 +28,8 @@ async function main() {
   console.log('       GAMEVAULT SUPABASE CATALOG SEED & MIGRATION   ');
   console.log('=====================================================\n');
 
-  const games: Game[] = IMPORTED_GAMES;
+  // The completed catalog: developers, dates, review scores and highlights, not only the imported titles
+  const games: Game[] = catalogRegistry.getAll();
   const expectedTotal = 805;
 
   console.log(`Expected canonical games: ${expectedTotal}`);
@@ -30,7 +37,7 @@ async function main() {
 
   const seenIds = new Set<string>();
   const seenSlugs = new Set<string>();
-  const validatedGames: Array<Game & { cover_image: string; hero_image: string }> = [];
+  const validatedGames: Array<{ id: string } & ReturnType<typeof toRow>> = [];
   let duplicateCount = 0;
   let failedCount = 0;
 
@@ -62,16 +69,9 @@ async function main() {
       continue;
     }
 
-    const artwork = GAME_ARTWORK_MAP[game.slug];
-    const coverImage = artwork?.coverImage || game.coverImage || '';
-    const heroImage = artwork?.heroImage || game.heroImage || coverImage || '';
-    const sysReqs = VERIFIED_SYSTEM_REQUIREMENTS[game.slug] || undefined;
-
     validatedGames.push({
-      ...game,
-      cover_image: coverImage,
-      hero_image: heroImage,
-      systemRequirements: sysReqs,
+      id: game.id,
+      ...toRow({ ...game, coverImage: artworkService.getCoverUrl(game), heroImage: artworkService.getHeroUrl(game) }),
     });
   }
 
@@ -89,20 +89,12 @@ async function main() {
     'TRUNCATE TABLE public.games CASCADE;\n',
   ];
 
+  const columns = Object.keys(validatedGames[0]) as Array<keyof (typeof validatedGames)[number]>;
   const BATCH_SIZE = 50;
   for (let i = 0; i < validatedGames.length; i += BATCH_SIZE) {
     const chunk = validatedGames.slice(i, i + BATCH_SIZE);
-    sqlLines.push('INSERT INTO public.games (');
-    sqlLines.push('  id, slug, title, platforms, genres, description, short_description,');
-    sqlLines.push('  developer, publisher, release_date, rating, cover_image, hero_image,');
-    sqlLines.push('  screenshots, featured, popular, badges, searchable_tags, system_requirements');
-    sqlLines.push(') VALUES');
-
-    const valueRows = chunk.map((g) => {
-      const req = g.systemRequirements ? sqlEscape(JSON.stringify(g.systemRequirements)) : 'NULL';
-      return `  (${sqlEscape(g.id)}, ${sqlEscape(g.slug)}, ${sqlEscape(g.title)}, ${sqlArray(g.platforms)}, ${sqlArray(g.genres)}, ${sqlEscape(g.description || '')}, ${sqlEscape(g.shortDescription || '')}, ${sqlEscape(g.developer || '')}, ${sqlEscape(g.publisher || '')}, ${sqlEscape(g.releaseDate || '')}, ${g.rating || 4.5}, ${sqlEscape(g.cover_image)}, ${sqlEscape(g.hero_image)}, ${sqlArray(g.screenshots || [])}, ${g.featured ? 'true' : 'false'}, ${g.popular ? 'true' : 'false'}, ${sqlArray(g.badges || [])}, ${sqlArray(g.searchableTags || [])}, ${req})`;
-    });
-
+    sqlLines.push(`INSERT INTO public.games (${columns.join(', ')}) VALUES`);
+    const valueRows = chunk.map((row) => `  (${columns.map((column) => sqlValue(row[column])).join(', ')})`);
     sqlLines.push(valueRows.join(',\n') + ';\n');
   }
 

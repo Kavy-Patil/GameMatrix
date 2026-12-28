@@ -17,6 +17,7 @@ import {
 } from 'lucide-react';
 import { catalogService } from '../../services/catalogService';
 import { useAuth } from '../../context/AuthContext';
+import { useCatalogVersion } from '../../hooks/useCatalogVersion';
 
 interface AdminLayoutProps {
   children: React.ReactNode;
@@ -26,6 +27,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
   const location = useLocation();
   const { user, signOut } = useAuth();
+  useCatalogVersion();
   const stats = catalogService.getCatalogStats();
 
   const navItems = [
@@ -48,7 +50,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           </div>
           <div className="flex items-center gap-3 text-[11px] font-mono">
             <span className="text-slate-400 hidden sm:inline">
-              User: <strong className="text-cyan-300">{user?.email || 'admin@gamevault.com'}</strong>
+              User: <strong className="text-cyan-300">{user?.email || 'Administrator'}</strong>
             </span>
             <button
               onClick={() => signOut()}
@@ -60,6 +62,24 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           </div>
         </div>
       </aside>
+
+      {/* Mobile Header */}
+      <div className="md:hidden sticky top-0 z-30 bg-[#0b0e17] border-b border-slate-800 p-4 flex items-center justify-between">
+        <Link to="/admin" className="flex items-center gap-2">
+          <Shield className="w-5 h-5 text-cyan-400" />
+          <span className="font-extrabold text-sm font-display text-white">
+            GAMEVAULT <span className="text-cyan-400 font-mono text-xs">ADMIN</span>
+          </span>
+        </Link>
+        <button
+          onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
+          className="p-2 text-slate-400 hover:text-white rounded-lg bg-slate-900"
+          aria-label="Toggle admin menu"
+          aria-expanded={mobileSidebarOpen}
+        >
+          {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+        </button>
+      </div>
 
       {/* Main Admin Wrapper */}
       <div className="flex-1 flex">
@@ -131,26 +151,12 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
           </div>
         </aside>
 
-        {/* Mobile Header */}
-        <div className="md:hidden fixed top-[41px] left-0 right-0 z-30 bg-[#0b0e17] border-b border-slate-800 p-4 flex items-center justify-between">
-          <Link to="/admin" className="flex items-center gap-2">
-            <Shield className="w-5 h-5 text-cyan-400" />
-            <span className="font-extrabold text-sm font-display text-white">
-              GAMEVAULT <span className="text-cyan-400 font-mono text-xs">ADMIN</span>
-            </span>
-          </Link>
-          <button
-            onClick={() => setMobileSidebarOpen(!mobileSidebarOpen)}
-            className="p-2 text-slate-400 hover:text-white rounded-lg bg-slate-900"
-            aria-label="Toggle admin menu"
-          >
-            {mobileSidebarOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
-        </div>
-
         {/* Mobile Sidebar Overlay */}
         {mobileSidebarOpen && (
-          <div className="md:hidden fixed inset-0 z-40 bg-black/80 backdrop-blur-sm pt-28 px-6">
+          <div
+            className="md:hidden fixed inset-0 z-20 bg-black/80 backdrop-blur-sm pt-36 px-6 overflow-y-auto"
+            onClick={() => setMobileSidebarOpen(false)}
+          >
             <nav className="space-y-2">
               {navItems.map((item) => (
                 <Link
@@ -183,7 +189,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({ children }) => {
         )}
 
         {/* Main Content Area */}
-        <main className="flex-1 overflow-x-hidden p-4 sm:p-8 md:p-10 pt-20 md:pt-10">
+        <main className="flex-1 overflow-x-hidden p-4 sm:p-8 md:p-10">
           <div className="max-w-7xl mx-auto">{children}</div>
         </main>
       </div>
