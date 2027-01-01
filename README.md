@@ -113,3 +113,11 @@ npx tsc --noEmit
 # Production build
 npm run build
 ```
+
+---
+
+## License
+
+The code is released under the [MIT License](LICENSE).
+
+The license does not cover game artwork. Cover art, screenshots, game names, descriptions, logos and other third-party material shown or linked in the catalog belong to their respective owners, and no rights to them are granted here.
